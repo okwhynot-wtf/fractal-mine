@@ -59,6 +59,6 @@ const plugin={name:'local-loop-film-capture',configureServer(server){server.midd
     return json(res,405,{error:'Unsupported method'});
   }catch(error){json(res,400,{error:error.message});}
 });}};
-const server=await createServer({root,plugins:[plugin],server:{host:'127.0.0.1',port:5174,strictPort:true}});await server.listen();
+const server=await createServer({root,plugins:[plugin],server:{host:'127.0.0.1',port:5174,strictPort:true,open:process.argv.includes('--open')?'/film.html':false,watch:{ignored:['**/.local/**','**/dist/**']}}});await server.listen();
 console.log(`Recursive film studio: http://127.0.0.1:5174/film.html\nMP4 encoder: ${ffmpeg?'ready':'unavailable'}\nExports: ${outputRoot}`);
 async function stop(){for(const session of sessions.values())session.encoder?.kill();await server.close();process.exit(0);}process.on('SIGINT',stop);process.on('SIGTERM',stop);
