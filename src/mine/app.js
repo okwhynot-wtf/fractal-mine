@@ -12,7 +12,7 @@ const clone=structuredClone,asset=path=>new URL(path.replace(/^\/?(public\/)?/,'
 const mark='<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="16" ry="7" transform="rotate(-40 20 20)"/><ellipse cx="20" cy="20" rx="16" ry="7" transform="rotate(40 20 20)"/></svg>';
 let catalogue,saved=[],mined=[],selected,baseConfig,config,viewer,journey,searchWorker;
 let displayLimit=24,scope='curated',renderTicket=0,requestId=0,variationTimer,gifAbort,searchBusy=false,exportBusy=false,activeSettings={},sourceRecord=null;
-let renderPromise=Promise.resolve(),variationDirty=false,gifURL;
+let renderPromise=Promise.resolve(),variationDirty=false,gifURL,loadingShared=false;
 const cache=new Map(),pending=new Map();
 const worker=new Worker(new URL('../worker.js',import.meta.url),{type:'module'});
 worker.onmessage=({data})=>{const p=pending.get(data.id);if(!p)return;pending.delete(data.id);data.error?p.reject(new Error(data.error)):p.resolve(data.result);};
@@ -48,7 +48,7 @@ function go(next){
   for(const id of ['catalogue','explore','collection'])$(`#${id}-view`).hidden=id!==next;
   $$('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===next));
   if(next==='explore')viewer?.resize();if(next==='collection')renderSaved();
-  if(!location.hash.startsWith('#share='))history.replaceState(null,'',`#${next}`);
+  if(next!=='explore'||!location.hash.startsWith('#share='))history.replaceState(null,'',`#${next}`);
   window.scrollTo({top:0,behavior:'instant'});
 }
 $$('[data-nav]').forEach(b=>b.onclick=()=>go(b.dataset.nav));$('.brand').onclick=e=>{e.preventDefault();go('catalogue');};
@@ -74,6 +74,7 @@ function renderSaved(){
 function updateHeading(){$('#find-name').textContent=sourceRecord?.name??selected?.name??config.name;$('#find-family').textContent=config.family?.replaceAll('-',' ')||'RECURSIVE SPATIAL STRUCTURE';$('#find-tags').textContent=tagsFor(config).join(' · ');}
 async function openEntry(entry){
   if(!entry)throw new Error('This structure could not be found.');if(exportBusy)return notify('Finish or cancel the GIF before changing structure.');
+  if(!loadingShared&&location.hash.startsWith('#share='))history.replaceState(null,'','#explore');
   clearTimeout(variationTimer);variationDirty=false;++renderTicket;journey?.stop();selected=entry;sourceRecord=entry.schema?entry:null;baseConfig=clone(entry.config);config=clone(baseConfig);activeSettings=clone(entry.journeySettings??{});
   for(const [id,value]of [['twist',0],['scale',100],['spacing',100]])$('#'+id).value=value;updateVariationLabels();updateHeading();
   const connected=!!validateScaffold(config)?.valid;$('#scale-label').hidden=$('#spacing-label').hidden=connected;
@@ -84,7 +85,7 @@ async function openEntry(entry){
 }
 function selectValue(selector,value){const el=$(selector),text=String(value);if(![...el.options].some(o=>o.value===text)){const option=document.createElement('option');option.value=text;option.textContent=selector==='#duration'?`${text} seconds`:text;el.append(option);}el.value=text;}
 function updateVariationLabels(){$('#twist-value').textContent=$('#twist').value+'°';$('#scale-value').textContent=(+$('#scale').value/100).toFixed(2)+'×';$('#spacing-value').textContent=(+$('#spacing').value/100).toFixed(2)+'×';}
-async function applyVariation(){variationDirty=false;config=varyConfig(baseConfig,{twist:+$('#twist').value*Math.PI/180,scale:+$('#scale').value/100,spacing:+$('#spacing').value/100});sourceRecord=null;updateHeading();$('#find-name').textContent=`${selected.name} · variation`;await renderGeometry(false);}
+async function applyVariation(){variationDirty=false;if(location.hash.startsWith('#share='))history.replaceState(null,'','#explore');config=varyConfig(baseConfig,{twist:+$('#twist').value*Math.PI/180,scale:+$('#scale').value/100,spacing:+$('#spacing').value/100});sourceRecord=null;updateHeading();$('#find-name').textContent=`${selected.name} · variation`;await renderGeometry(false);}
 async function flushVariation(){clearTimeout(variationTimer);if(variationDirty)await applyVariation();else await renderPromise;}
 for(const id of ['twist','scale','spacing'])$('#'+id).oninput=()=>{variationDirty=true;updateVariationLabels();clearTimeout(variationTimer);variationTimer=setTimeout(safe(applyVariation),160);};
 $('#reset-variation').onclick=safe(()=>openEntry(selected));
@@ -142,9 +143,9 @@ $('#mine-button').onclick=safe(async()=>{
   searchWorker=new Worker(new URL('./search-worker.js',import.meta.url),{type:'module'});
   searchWorker.onerror=e=>{finishSearch();$('#mining-status').textContent='Search failed: '+(e.message||'Worker could not start');};
   searchWorker.onmessage=({data})=>{if(data.progress){const p=data.progress;$('#mining-status').textContent=`${p.phase} · ${p.completed??0} / ${p.total??0} · searching for structural differences`;return;}finishSearch();if(data.error){$('#mining-status').textContent='Search failed: '+data.error;notify(data.error);return;}const result=data.result;mined=[...result.candidates.map(c=>({...c,preview:null})),...mined].filter((r,i,a)=>a.findIndex(x=>x.id===r.id)===i).slice(0,120);$('#mining-status').textContent=`Found ${result.candidates.length} candidates · seed ${seed}. Open one to inspect and save it. Results remain here until reload.`;setScope('mined');$('#catalogue-grid').scrollIntoView({behavior:'smooth',block:'start'});};
-  searchWorker.postMessage({id:1,options:{parents,archive:{records:catalogue.candidates,evaluation:catalogue.metadata.evaluation},seed,rounds:+$('#mine-size').value,population:12,evaluation:catalogue.metadata.evaluation}});
+  searchWorker.postMessage({id:1,options:{parents,archive:{records:[...catalogue.candidates,...mined,...saved],evaluation:catalogue.metadata.evaluation},seed,rounds:+$('#mine-size').value,population:12,evaluation:catalogue.metadata.evaluation}});
 });
-async function loadShared(){if(!location.hash.startsWith('#share='))return false;const record=await decodeShare(location.hash);await openEntry(record);await prepareJourney();notify('Shared discovery opened. Play its recursive journey or make a variation.');return true;}
+async function loadShared(){if(!location.hash.startsWith('#share='))return false;const record=await decodeShare(location.hash);loadingShared=true;try{await openEntry(record);await prepareJourney();notify('Shared discovery opened. Explore its structure or play an available recursive journey.');return true;}finally{loadingShared=false;}}
 window.addEventListener('hashchange',safe(async()=>{if(location.hash.startsWith('#share='))await loadShared();}));document.addEventListener('visibilitychange',()=>{if(document.hidden&&!exportBusy)journey?.pause();});
 try{
   const requestedView=location.hash.slice(1);

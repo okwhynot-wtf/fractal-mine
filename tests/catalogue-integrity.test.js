@@ -10,6 +10,21 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const publicRoot=path.join(root,'public');
 const catalogue=JSON.parse(fs.readFileSync(path.join(publicRoot,'catalogue.json'),'utf8'));
 const records=catalogue.candidates,byId=new Map(records.map(record=>[record.id,record]));
+// libm/V8 builds can differ by a few ULPs (observed on Windows vs Linux).
+// Keep structure, strings and booleans exact; compare only numerical results
+// with a tight mixed tolerance. Recipe/source provenance stays byte-exact.
+function assertNumericalTree(actual,expected,label){
+  if(typeof expected==='number'){
+    assert.equal(typeof actual,'number',label);
+    assert.ok(Number.isFinite(actual)&&Math.abs(actual-expected)<=2e-12*Math.max(1,Math.abs(expected)),`${label}: ${actual} differs from ${expected}`);return;
+  }
+  if(expected&&typeof expected==='object'){
+    assert.equal(Array.isArray(actual),Array.isArray(expected),label);
+    assert.deepEqual(Object.keys(actual).sort(),Object.keys(expected).sort(),label);
+    for(const key of Object.keys(expected))assertNumericalTree(actual[key],expected[key],`${label}.${key}`);return;
+  }
+  assert.equal(actual,expected,label);
+}
 function publicFile(relative){
   assert.equal(typeof relative,'string');
   assert.ok(!/^[a-z]+:/i.test(relative)&&!path.isAbsolute(relative),`Expected a local relative artifact path: ${relative}`);
@@ -64,7 +79,7 @@ test('stored analyses revalidate with current code, and no mutation inherits a f
     assert.equal(fresh.boundedness.certified,true,`${record.id}: no numerical bounding certificate`);
     assert.ok(Number.isFinite(fresh.boundedness.radius),`${record.id}: nonfinite radius`);
     // JSON serialization intentionally normalizes negative zero, as the persisted record does.
-    assert.deepEqual(JSON.parse(JSON.stringify(fresh)),record.metrics.analysis,`${record.id}: stale stored analysis`);
+    assertNumericalTree(JSON.parse(JSON.stringify(fresh)),record.metrics.analysis,`${record.id}: stale stored analysis`);
     if(record.config.scaffold){
       const witness=validateScaffold(record.config);
       if(record.config.scaffoldConstraintsBroken){assert.equal(witness.valid,false);assert.notEqual(fresh.connectivity.pathConnected,true,`${record.id}: mutated scaffold retained theorem`);}
