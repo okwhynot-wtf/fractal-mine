@@ -31,6 +31,16 @@ npm run preview
 
 The `dist` directory is self-contained apart from optional web fonts, which have system-font fallbacks. Serve it over HTTP; JavaScript modules and workers cannot be opened reliably using `file://`.
 
+## Recursive portrait films
+
+Run `npm run film`, then open `http://127.0.0.1:5174/film.html`. The separate authoring page follows a proper-similarity return cycle through the selected structure. It supports three initial studies, a deterministic out-and-back camera path, fixed adaptive geometry, and soft translucent ancestor context. The original laboratory is still at `/`.
+
+MP4 export needs FFmpeg. The local server locates the installed Python `imageio-ffmpeg` package; alternatively set `LOOP_FILM_FFMPEG` to the encoder executable. Export evaluates every frame at an exact time and writes a 720×1280, 24 fps silent H.264 film. Files go to `.local/films/<capture-id>/`, together with all PNG frames, a complete recipe, source snapshots/hashes, encoding log and receipt. Those generated files are ignored by Git. Rendering can be slower in a background browser; keeping the studio visible is recommended.
+
+The camera interpolates a return similarity around its fixed point. At integer cycle depths it has the same relative pose around the selected child as around its parent. This does not promise identical pixels: other branches, finite approximation, material and lighting remain visible. A multi-type cycle can span several recursive rule steps. Deep magnifications can reach browser floating-point precision limits; start with three cycles.
+
+The public catalogue can keep its pages, descriptions, tags, posters and recipes on GitHub Pages while referencing videos stored separately as release assets or on a media host. Film metadata should use a `videoUrl` so changing storage does not require redesigning the catalogue. The 1 GB Pages publication limit does not force the whole video collection to fit in that space. See [GitHub release asset limits](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases).
+
 ## Research deliverables
 
 | Deliverable | Location |
@@ -92,6 +102,6 @@ Finite Betti numbers concern a sampled, tolerance-welded graph. Pairwise polygon
 
 The shortlist contains promising explicit recipes and known controls, not twenty proven new fractals. Structural novelty is distance within a chosen descriptor archive. Equivalent type equations, seed symmetries, different presentations of the same attractor, and numerical resolution can influence that distance. The reports discuss these limitations and compare the families to prior work.
 
-Unresolved work includes separation proofs, ambient isotopy, higher-order linking, complete infinite homology, and systematic certification of topology-changing parameter thresholds. The Gold Threaded Loops video recipe was not publicly available; the available 29-map Open Counterflow recipe is clearly identified as a different comparison baseline.
+Unresolved work includes separation proofs, ambient isotopy, higher-order linking, complete infinite homology, and systematic certification of topology-changing parameter thresholds. The initial survey did not have the Gold Threaded Loops video recipe; its 29-map Open Counterflow comparison is a different baseline. On 7 December 2026, the user supplied the local original archive. The Gold recipe, adaptive scene and master film there match the publication's SHA-256 provenance record. Those original files remain reference material; the new film workflow uses Three.js.
 
 Reference source and recipe licences are preserved in [ATTRIBUTION.md](public/research/ATTRIBUTION.md). This project does not redistribute the original reference films or images.

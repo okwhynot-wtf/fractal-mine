@@ -1,0 +1,20 @@
+{
+  "schema": "recursive-forms-catalogue-v1",
+  "entries": [{
+    "id": "SC-017",
+    "slug": "braided-theta",
+    "title": "Braided Theta",
+    "description": "A branching motif reproduces itself along its own edges, forming a delicate spatial weave. Follow three nested copies and watch the same form emerge again at each scale.",
+    "tags": ["self-similar", "spatial-graph", "connected", "recursive-zoom"],
+    "videoUrl": "media/braided-theta-portrait.mp4",
+    "posterUrl": "media/braided-theta-poster.png",
+    "configurationUrl": "configuration.json",
+    "filmRecipeUrl": "film-recipe.json",
+    "durationSeconds": 36,
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "status": "pilot",
+    "renderer": "Three.js"
+  }]
+}

@@ -1,0 +1,20 @@
+{
+  "file": "public\\gallery-preview\\media\\braided-theta-portrait.mp4",
+  "width": 720,
+  "height": 1280,
+  "fps": 24.0,
+  "durationSeconds": 36.0,
+  "decodedFrames": 864,
+  "uniqueDecodedFrames": 864,
+  "bytes": 29223376,
+  "sha256": "c41a7dccbc7ce3b25ead94d694b5f5c73857beb391f620378d93eca27d7d1155",
+  "passed": true,
+  "encode": {
+    "codec": "libx264",
+    "crf": 25,
+    "preset": "slow",
+    "pixelFormat": "yuv420p",
+    "faststart": true,
+    "source": "864 original lossless PNG frames"
+  }
+}
