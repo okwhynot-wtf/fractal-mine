@@ -1,6 +1,8 @@
 {
   "date": "2026-12-07",
   "scope": "Integrated Fractal Mine prototype",
+  "publishedURL": "https://okwhynot-wtf.github.io/fractal-mine/",
+  "publicBrowserChecks": ["catalogue and relative assets", "recursive playback", "share link reload with matching route", "complete production GIF export", "36-variation mining worker returned 12 candidates", "no browser console errors observed"],
   "unitTestsPassed": 97,
   "catalogueEntries": 631,
   "recursiveRouteAudit": {"supported":573,"unsupportedMaps":54,"precisionLimited":4,"completeWithinDefaultGeometryBudget":573},

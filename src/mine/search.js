@@ -87,6 +87,7 @@ export function mutateForMining(parent, rng, id) {
   // rule path rather than rebuilding it from stale ancestral scalar parameters.
   const safe = stripClaims(original);
   const config = mutate({ ...parent, id: parent.id ?? safe.id, family: safe.family, parameters: safe.parameters, config: safe }, rng, id);
+  config.name = config.name.replace(/^(?:Hybrid\s+)+/, 'Hybrid ');
   stripClaims(config); config.id = id; config.parameters.id = id;
   return { config, kind: config.lastMutation?.operations?.length ? 'affine-and-grammar' : 'affine-perturbation' };
 }
