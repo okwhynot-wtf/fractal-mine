@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Upright Loops research documentation. Results &amp; evidence.">
+  <meta name="theme-color" content="#080f11">
+  <meta property="og:title" content="Results &amp; evidence — Upright Loops">
+  <meta property="og:description" content="Upright Loops research documentation. Results &amp; evidence.">
+  <meta property="og:image" content="https://okwhynot-wtf.github.io/upright-loops/assets/media/whole.png">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://okwhynot-wtf.github.io/upright-loops/results.html">
+  <title>Results &amp; evidence — Upright Loops</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/site.js" defer></script>
+  <script src="assets/math.js"></script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body class="document">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="index.html" aria-label="Upright Loops home">UPRIGHT LOOPS</a>
+    <nav aria-label="Main navigation">
+      <a href="definition.html">Definition</a><a href="results.html">Results</a><a href="gallery.html">Gallery</a><a href="nested-infinities/">Nested Infinities</a><a href="reproduce.html">Reproduce</a>
+      <a class="repo-link" href="https://github.com/okwhynot-wtf/upright-loops">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main" class="document-shell wrap"><aside class="sidebar"><nav aria-label="Research pages"><a href="definition.html">Definition</a><a href="results.html" aria-current="page">Results &amp; evidence</a><a href="related.html">Published relatives</a><a href="reproduce.html">Reproduce</a><a href="media.html">Films &amp; TouchDesigner</a><a href="nested-infinities.html">Nested Infinities</a><a href="provenance.html">Credits &amp; AI</a></nav></aside><article class="article"><div class="source-link"><a href="https://github.com/okwhynot-wtf/upright-loops/blob/main/docs/results.md">Read or suggest a correction on GitHub ↗</a></div><h1 id="results-and-open-questions">Results and open questions</h1>
+<p>The research notes derive the results below for the fixed Upright Loops recipe and supply reproducible exact or outward-interval checks. They have been cross-checked within the development process. <strong>The original mathematical arguments await independent mathematical review; they are not peer reviewed or proof-assistant formalized.</strong> No historical novelty claim is made.</p>
+<h2 id="exact-hausdorff-dimension">Exact Hausdorff dimension</h2>
+<p>The derivation gives</p>
+<pre><code class="language-text">dim_H K = s = 1.706651480477435992805207868585662745171374...
+8(9/40)^s + 8(sqrt(11)/20)^s = 1.
+</code></pre>
+<p>This is not obtained by fitting a rendered image. An all-length argument proves that distinct finite words never define the same full affine map. One finite-field test distinguishes the half containing the final letter; a second test separates different letters within each half in an auxiliary inverse attractor. Right cancellation then proves freeness at every finite length. Algebraicity and an exact irreducibility check allow application of Hochman's Corollary 1.7. An outward interval calculation brackets s to width 10^-40.</p>
+<p>Read the <a href="https://github.com/okwhynot-wtf/upright-loops/blob/main/research/upright/intersections/arithmetic/ALL_LENGTH_FREENESS.md">full dimension proof</a>. A <a href="https://github.com/okwhynot-wtf/upright-loops/blob/main/research/upright/intersections/independent_certificate.py">separate implementation</a> reconstructs the finite premises from the rational edge formula. The analytical induction and theorem application remain part of the written argument; passing finite checks alone is not an all-length proof.</p>
+<h2 id="spatial-loops-and-separation">Spatial loops and separation</h2>
+<p>The construction is a connected, locally connected continuum with full affine span in R³. Two vertical cylinders, centred on (x,y)=(-1/2,0) and (1/2,0), with radius 1793/10000 avoid the whole infinite attractor. Two continuous loops in K have independent winding numbers about those axes.</p>
+<p>The <a href="https://github.com/okwhynot-wtf/upright-loops/blob/main/research/proofs/topology.md">topology note</a> explains why copied loop classes survive inside the full set, even where other copies overlap. Applying Eda's published theorem identifies the abstract first singular homology with that of the Hawaiian earring. This does not identify the spaces themselves: Upright has essential loops in every neighbourhood of every point.</p>
+<p>The specified similarities fail both the open set condition and weak separation. The rotation and separation argument gives Assouad dimension 3, using García's theorem. The gap between Hausdorff and Assouad dimensions also excludes an alternative finite similarity presentation satisfying weak separation. These are applications of established theorems to this example; see the <a href="https://github.com/okwhynot-wtf/upright-loops/blob/main/research/proofs/separation.md">separation note</a> and <a href="related.html">related work</a>.</p>
+<h2 id="copy-intersections-still-unresolved">Copy intersections: still unresolved</h2>
+<p>The first-level contact graph is completely classified: <strong>20 pairs meet and 100 pairs are disjoint</strong>. Every meeting pair contains its retained shared vertex. Whether any of these pairs share additional points remains open; no first-level contact has been proved to be a singleton.</p>
+<p>The exact-dimension argument does give all-scale restrictions: no intersection of incomparable generated cylinders contains an entire generated cylinder; those contacts are nowhere dense in K and in each incident copy. Uniquely addressed points form a dense residual subset. These statements do not bound the Hausdorff dimension or cardinality of a contact.</p>
+<p>The retained vertices have complete infinite address automata. Exact finite checks find no additional generated-endpoint coincidence through depth seven. Three pairs of actual fractal points in different first-level copies are less than 10^-44 apart away from their known vertex, but exact arithmetic proves the nominated points are distinct. They are evidence motivating the search, <strong>not additional intersection points</strong>.</p>
+<p>For the 4–15 pair, an all-length arithmetic argument rules out repetition of exact relative rotation states along any refining path. This prevents a finite graph of exact states from closing; a validated recurrence among regions of configurations could still work. Short periodic-tail searches have not supplied a common point. <a href="https://github.com/okwhynot-wtf/upright-loops/blob/main/research/upright/intersections/arithmetic/continuation/REPORT.md">Current continuation report</a></p>
+<h2 id="evidence-boundaries">Evidence boundaries</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it establishes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exact rational/radical checks</td>
+<td>Finite algebraic identities and strict inequalities</td>
+</tr>
+<tr>
+<td>Outward intervals</td>
+<td>Enclosures of specified quantities, including complete cylinder bounds</td>
+</tr>
+<tr>
+<td>Written induction and compactness arguments</td>
+<td>The stated all-length conclusions, conditional on their checked premises</td>
+</tr>
+<tr>
+<td>Finite near-contact addresses</td>
+<td>Very close, distinct points; no infinite continuation theorem</td>
+</tr>
+<tr>
+<td>Images and films</td>
+<td>Visualizations at finite resolution</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="reproduce.html">reproduction guide</a> identifies the commands and their scope. The complete homeomorphism type, fundamental group, contact cardinalities and contact dimensions remain unclassified here.</p></article></main>
+  <footer class="footer wrap">
+    <div><a class="wordmark" href="index.html">UPRIGHT LOOPS</a><p>An independent project by <a href="https://github.com/okwhynot-wtf">okwhynot-wtf</a>.</p></div>
+    <div class="footer-links"><a href="provenance.html">Credits &amp; AI assistance</a><a href="media.html">Films &amp; TouchDesigner</a><a href="https://okwhynot-wtf.github.io/sixfold/">Sixfold ↗</a><a href="https://github.com/okwhynot-wtf/upright-loops/blob/main/CONTENT-LICENSE.md">Reuse &amp; licences</a></div>
+  </footer>
+</body>
+</html>

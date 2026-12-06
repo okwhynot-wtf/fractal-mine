@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "id": "NOV-20261206-05-040",
+  "name": "Hybrid Linked exchange · 05.040",
+  "family": "linked-exchange",
+  "experiment": 10,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "torus-knot",
+        "p": 2,
+        "q": 3,
+        "majorRadius": 0.72,
+        "minorRadius": 0.28
+      },
+      "color": "#efc879"
+    },
+    {
+      "id": "B",
+      "label": "Loop B",
+      "seed": {
+        "type": "circle",
+        "radius": 1
+      },
+      "color": "#74d8cf"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-B-0",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        0.6038770884368568,
+        0,
+        0,
+        0,
+        3.697680717163099e-17,
+        0.6038770884368568,
+        0,
+        -0.6038770884368568,
+        3.697680717163099e-17
+      ],
+      "translation": [
+        0.5840961123369635,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "A-B-1",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        -0.4038597897076495,
+        0.316811562949023,
+        0,
+        -0.316811562949023,
+        -0.4038597897076495,
+        0,
+        0,
+        0,
+        0.5132955251713283
+      ],
+      "translation": [
+        0,
+        0.5354214363088832,
+        0
+      ]
+    },
+    {
+      "id": "B-A-2",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        0.6038770884368568,
+        0,
+        0,
+        0,
+        3.697680717163099e-17,
+        -0.6038770884368568,
+        0,
+        0.6038770884368568,
+        3.697680717163099e-17
+      ],
+      "translation": [
+        -0.5840961123369635,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "B-A-3",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        -0.3544036706846309,
+        -0.27801525104974345,
+        0,
+        0.27801525104974345,
+        -0.3544036706846309,
+        0,
+        0,
+        0,
+        0.4504380552428849
+      ],
+      "translation": [
+        0,
+        0.5776580040063067,
+        0
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "B",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        6.123233995736766e-17,
+        -1,
+        0,
+        1,
+        6.123233995736766e-17
+      ],
+      "translation": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.6210306940972805,
+    "twist": 2.0299320591337384,
+    "offset": 1.1502463700436056,
+    "count": 2,
+    "anisotropy": 0,
+    "seedType": "torus-knot",
+    "arrangement": "cyclic",
+    "id": "NOV-20261206-04-005"
+  },
+  "actualSeedTypes": [
+    "torus-knot",
+    "circle"
+  ],
+  "parameterNotes": [
+    "The parameters summarize the ancestral family and latest scalar perturbations; the explicit matrices and seeds define this hybrid."
+  ],
+  "symmetry": {
+    "label": "No global symmetry certified after graph mutation",
+    "status": "unresolved",
+    "order": 1
+  },
+  "notes": [
+    "A graph-mutated descendant of linked-exchange; its current type equations are authoritative.",
+    "Added, removed or redirected maps and heterogeneous seeds can invalidate properties of the original family. Convergence and topology must be checked on this configuration.",
+    "Affine maps retain their strict contraction; no global embedding or inter-copy separation is inferred."
+  ],
+  "grammarMutated": true,
+  "mutationHistory": [
+    {
+      "id": "NOV-20261206-04-005",
+      "parent": "RSL-10-020",
+      "operations": [
+        "change-seed"
+      ]
+    }
+  ],
+  "lastMutation": {
+    "operations": [],
+    "parent": "NOV-20261206-04-005"
+  }
+}

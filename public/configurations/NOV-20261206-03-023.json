@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "id": "NOV-20261206-03-023",
+  "name": "Linked exchange · 03.023",
+  "family": "linked-exchange",
+  "experiment": 10,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "torus-knot",
+        "p": 2,
+        "q": 3,
+        "majorRadius": 0.72,
+        "minorRadius": 0.28
+      },
+      "color": "#efc879"
+    },
+    {
+      "id": "B",
+      "label": "Loop B",
+      "seed": {
+        "type": "torus-knot",
+        "p": 2,
+        "q": 3,
+        "majorRadius": 0.72,
+        "minorRadius": 0.28
+      },
+      "color": "#74d8cf"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-B-0",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        0.6178974140947684,
+        0,
+        0,
+        0,
+        3.783530451862924e-17,
+        0.6178974140947684,
+        0,
+        -0.6178974140947684,
+        3.783530451862924e-17
+      ],
+      "translation": [
+        0.6693736116327346,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "A-B-1",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        -0.2750776782319649,
+        0.4474156437841387,
+        0,
+        -0.4474156437841387,
+        -0.2750776782319649,
+        0,
+        0,
+        0,
+        0.5252128019805531
+      ],
+      "translation": [
+        0,
+        0.6135924773300068,
+        0
+      ]
+    },
+    {
+      "id": "B-A-2",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        0.6178974140947684,
+        0,
+        0,
+        0,
+        3.783530451862924e-17,
+        -0.6178974140947684,
+        0,
+        0.6178974140947684,
+        3.783530451862924e-17
+      ],
+      "translation": [
+        -0.6693736116327346,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "B-A-3",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        -0.2750776782319649,
+        -0.4474156437841387,
+        0,
+        0.4474156437841387,
+        -0.2750776782319649,
+        0,
+        0,
+        0,
+        0.5252128019805531
+      ],
+      "translation": [
+        0,
+        0.6135924773300068,
+        0
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "B",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        6.123233995736766e-17,
+        -1,
+        0,
+        1,
+        6.123233995736766e-17
+      ],
+      "translation": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.6178974140947684,
+    "twist": 2.1220377727368254,
+    "offset": 1.1156226860545577,
+    "count": 2,
+    "anisotropy": 0.13060551155358555,
+    "seedType": "torus-knot",
+    "arrangement": "cyclic",
+    "id": "NOV-20261206-03-023"
+  },
+  "actualSeedTypes": [
+    "torus-knot"
+  ],
+  "parameterNotes": [],
+  "symmetry": {
+    "label": "No global symmetry certified",
+    "status": "not certified",
+    "order": 1
+  },
+  "notes": [
+    "The initial pair is a standard Hopf link only for the circular seed; substituted ellipses, splines, polygons and knots require a fresh linking check. Mutual type recursion is established prior art.",
+    "Topology statements about retained seeds do not automatically apply to the homogeneous replacement attractor."
+  ],
+  "lastMutation": {
+    "operations": [],
+    "parent": "RSL-10-020"
+  }
+}

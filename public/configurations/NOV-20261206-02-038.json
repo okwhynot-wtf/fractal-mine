@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "id": "NOV-20261206-02-038",
+  "name": "Hybrid Concentric shells · 02.038",
+  "family": "disjoint-nesting",
+  "experiment": 6,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "circle",
+        "radius": 1
+      },
+      "color": "#efc879"
+    },
+    {
+      "id": "T2",
+      "label": "Hybrid T2",
+      "seed": {
+        "type": "circle",
+        "radius": 1
+      },
+      "color": "#c9aeef"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-A-0",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        -0.06834906389902821,
+        -0.5305665619765652,
+        0,
+        0.5305665619765652,
+        -0.06834906389902821,
+        0,
+        0,
+        0,
+        0.5349509054329245
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "new-type-in-NOV-20261206-02-038",
+      "from": "A",
+      "to": "T2",
+      "matrix": [
+        -0.06834906389902821,
+        -0.5305665619765652,
+        0,
+        0.5305665619765652,
+        -0.06834906389902821,
+        0,
+        0,
+        0,
+        0.5349509054329245
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "new-type-out-NOV-20261206-02-038",
+      "from": "T2",
+      "to": "A",
+      "matrix": [
+        -0.06834906389902821,
+        -0.5305665619765652,
+        0,
+        0.5305665619765652,
+        -0.06834906389902821,
+        0,
+        0,
+        0,
+        0.5349509054329245
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.5349509054329246,
+    "twist": 1.6989135096690173,
+    "offset": 1.0804392726160585,
+    "count": 1,
+    "anisotropy": 0,
+    "seedType": "circle",
+    "arrangement": "cyclic",
+    "id": "NOV-20261206-02-038",
+    "requestedSeedType": "circle"
+  },
+  "actualSeedTypes": [
+    "circle"
+  ],
+  "parameterNotes": [
+    "The parameters summarize the ancestral family and latest scalar perturbations; the explicit matrices and seeds define this hybrid."
+  ],
+  "symmetry": {
+    "label": "No global symmetry certified after graph mutation",
+    "status": "unresolved",
+    "order": 1
+  },
+  "notes": [
+    "A graph-mutated descendant of disjoint-nesting; its current type equations are authoritative.",
+    "Added, removed or redirected maps and heterogeneous seeds can invalidate properties of the original family. Convergence and topology must be checked on this configuration.",
+    "Affine maps retain their strict contraction; no global embedding or inter-copy separation is inferred."
+  ],
+  "grammarMutated": true,
+  "mutationHistory": [
+    {
+      "id": "NOV-20261206-02-038",
+      "parent": "RSL-06-019",
+      "operations": [
+        "add-type"
+      ]
+    }
+  ],
+  "lastMutation": {
+    "operations": [
+      "add-type"
+    ],
+    "parent": "RSL-06-019"
+  }
+}

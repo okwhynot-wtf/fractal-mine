@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "id": "NOV-20261206-01-007",
+  "name": "Mutual dipole · 01.007",
+  "family": "mutual-pair",
+  "experiment": 1,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "torus-knot",
+        "p": 2,
+        "q": 3,
+        "majorRadius": 0.72,
+        "minorRadius": 0.28
+      },
+      "color": "#efc879"
+    },
+    {
+      "id": "B",
+      "label": "Loop B",
+      "seed": {
+        "type": "torus-knot",
+        "p": 2,
+        "q": 3,
+        "majorRadius": 0.72,
+        "minorRadius": 0.28
+      },
+      "color": "#74d8cf"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-B-0",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        -0.017464365423639713,
+        -1.9945514482240703e-17,
+        0.3257349710320976,
+        0.3257349710320976,
+        -1.0693839607600044e-18,
+        0.017464365423639713,
+        0,
+        0.32620281331241124,
+        1.99741615597953e-17
+      ],
+      "translation": [
+        0.7254111586064101,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "A-B-1",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        -0.01606721618974854,
+        0,
+        -0.2996761733495298,
+        0,
+        0.30010658824741837,
+        0,
+        0.2996761733495298,
+        0,
+        -0.01606721618974854
+      ],
+      "translation": [
+        -0.7254111586064101,
+        0,
+        0.18
+      ]
+    },
+    {
+      "id": "B-A-2",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        -0.017464365423639713,
+        -1.9945514482240703e-17,
+        0.3257349710320976,
+        0.3257349710320976,
+        -1.0693839607600044e-18,
+        0.017464365423639713,
+        0,
+        0.32620281331241124,
+        1.99741615597953e-17
+      ],
+      "translation": [
+        0.7254111586064101,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "B-A-3",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        -0.01606721618974854,
+        0,
+        -0.2996761733495298,
+        0,
+        0.30010658824741837,
+        0,
+        0.2996761733495298,
+        0,
+        -0.01606721618974854
+      ],
+      "translation": [
+        -0.7254111586064101,
+        0,
+        0.18
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "B",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        6.123233995736766e-17,
+        -1,
+        0,
+        1,
+        6.123233995736766e-17
+      ],
+      "translation": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.3262028133124113,
+    "twist": 1.624360301946603,
+    "offset": 1.2090185976773502,
+    "count": 2,
+    "anisotropy": 0,
+    "seedType": "torus-knot",
+    "arrangement": "cyclic",
+    "id": "NOV-20261206-01-007"
+  },
+  "actualSeedTypes": [
+    "torus-knot"
+  ],
+  "parameterNotes": [],
+  "symmetry": {
+    "label": "No global symmetry certified",
+    "status": "not certified",
+    "order": 1
+  },
+  "notes": [
+    "The initial pair is a standard Hopf link only for the circular seed; substituted ellipses, splines, polygons and knots require a fresh linking check. Mutual type recursion is established prior art.",
+    "Topology statements about retained seeds do not automatically apply to the homogeneous replacement attractor."
+  ],
+  "lastMutation": {
+    "operations": [],
+    "parent": "RSL-01-005"
+  }
+}

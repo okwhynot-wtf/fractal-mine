@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "id": "RSL-01-008",
+  "name": "Mutual dipole 8",
+  "family": "mutual-pair",
+  "experiment": 1,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "polygon",
+        "sides": 3,
+        "radius": 1
+      },
+      "color": "#efc879"
+    },
+    {
+      "id": "B",
+      "label": "Loop B",
+      "seed": {
+        "type": "polygon",
+        "sides": 4,
+        "radius": 1
+      },
+      "color": "#74d8cf"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-B-0",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        0.18000000000000002,
+        -1.9090354297048322e-17,
+        0.31176914536239786,
+        0.31176914536239786,
+        1.102182119232618e-17,
+        -0.18000000000000002,
+        0,
+        0.36,
+        2.2043642384652358e-17
+      ],
+      "translation": [
+        0.432,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "A-B-1",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        0.16560000000000002,
+        0,
+        -0.28682761373340604,
+        0,
+        0.3312,
+        0,
+        0.28682761373340604,
+        0,
+        0.16560000000000002
+      ],
+      "translation": [
+        -0.432,
+        0,
+        0.18
+      ]
+    },
+    {
+      "id": "B-A-2",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        0.18000000000000002,
+        -1.9090354297048322e-17,
+        0.31176914536239786,
+        0.31176914536239786,
+        1.102182119232618e-17,
+        -0.18000000000000002,
+        0,
+        0.36,
+        2.2043642384652358e-17
+      ],
+      "translation": [
+        0.432,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "B-A-3",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        0.16560000000000002,
+        0,
+        -0.28682761373340604,
+        0,
+        0.3312,
+        0,
+        0.28682761373340604,
+        0,
+        0.16560000000000002
+      ],
+      "translation": [
+        -0.432,
+        0,
+        0.18
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "B",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        6.123233995736766e-17,
+        -1,
+        0,
+        1,
+        6.123233995736766e-17
+      ],
+      "translation": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.36,
+    "twist": 1.0471975511965976,
+    "offset": 0.72,
+    "count": 2,
+    "anisotropy": 0,
+    "seedType": "polygon",
+    "arrangement": "cyclic",
+    "id": "RSL-01-008"
+  },
+  "actualSeedTypes": [
+    "polygon"
+  ],
+  "parameterNotes": [],
+  "symmetry": {
+    "label": "No global symmetry certified",
+    "status": "not certified",
+    "order": 1
+  },
+  "notes": [
+    "The initial pair is a standard Hopf link only for the circular seed; substituted ellipses, splines, polygons and knots require a fresh linking check. Mutual type recursion is established prior art.",
+    "Topology statements about retained seeds do not automatically apply to the homogeneous replacement attractor."
+  ]
+}

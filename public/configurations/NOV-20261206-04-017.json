@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 1,
+  "id": "NOV-20261206-04-017",
+  "name": "Hybrid Broken orbit · 04.017",
+  "family": "broken-symmetry",
+  "experiment": 12,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "circle",
+        "radius": 1
+      },
+      "color": "#efc879"
+    },
+    {
+      "id": "B",
+      "label": "Loop B",
+      "seed": {
+        "type": "circle",
+        "radius": 1
+      },
+      "color": "#74d8cf"
+    },
+    {
+      "id": "C",
+      "label": "Loop C",
+      "seed": {
+        "type": "circle",
+        "radius": 1
+      },
+      "color": "#da91c8"
+    },
+    {
+      "id": "D",
+      "label": "Loop D",
+      "seed": {
+        "type": "circle",
+        "radius": 1
+      },
+      "color": "#a5b5ff"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-D-1",
+      "from": "A",
+      "to": "D",
+      "matrix": [
+        0.15523901344959143,
+        0,
+        0,
+        0,
+        0.16628425058951884,
+        0.015955958593625117,
+        0,
+        -0.01825624553046352,
+        0.14533243501523946
+      ],
+      "translation": [
+        -0.12377475389093161,
+        0,
+        -0.19
+      ]
+    },
+    {
+      "id": "B-C-2",
+      "from": "B",
+      "to": "C",
+      "matrix": [
+        -0.04314713143299194,
+        -0.16606121855405517,
+        0.051048629098210216,
+        0.18781830228896715,
+        -0.05144759534452282,
+        -0.07524586191690713,
+        0.09411823602091994,
+        0.026538266091475114,
+        0.17355990336503135
+      ],
+      "translation": [
+        0.040226795014552785,
+        0.309436884727329,
+        0.17
+      ]
+    },
+    {
+      "id": "B-A-3",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        0.15523901344959143,
+        0,
+        0,
+        0,
+        0.16628425058951884,
+        0.015955958593625117,
+        0,
+        -0.01825624553046352,
+        0.14533243501523946
+      ],
+      "translation": [
+        -0.12377475389093161,
+        0.11,
+        -0.19
+      ]
+    },
+    {
+      "id": "C-D-4",
+      "from": "C",
+      "to": "D",
+      "matrix": [
+        -0.17568170764920465,
+        0.03549570394021766,
+        0.10519407483473749,
+        -0.10716732735710494,
+        -0.12497716649289767,
+        -0.0970380339861909,
+        0.060388190251818276,
+        -0.11852521165865233,
+        0.13382364852395265
+      ],
+      "translation": [
+        -0.22898329469822346,
+        3.7895089041945194e-17,
+        0.34
+      ]
+    },
+    {
+      "id": "C-B-5",
+      "from": "C",
+      "to": "B",
+      "matrix": [
+        0.15523901344959143,
+        0,
+        0,
+        0,
+        0.16628425058951884,
+        0.015955958593625117,
+        0,
+        -0.01825624553046352,
+        0.14533243501523946
+      ],
+      "translation": [
+        -0.12377475389093161,
+        0.22,
+        -0.19
+      ]
+    },
+    {
+      "id": "D-A-6",
+      "from": "D",
+      "to": "A",
+      "matrix": [
+        0.019677826062165667,
+        0.1073859118775536,
+        0.15412056964926427,
+        -0.11739738316124759,
+        0.12148373228463415,
+        -0.0925616999409784,
+        -0.17839918600053553,
+        -0.06809869060382147,
+        0.07791100076065288
+      ],
+      "translation": [
+        0.12068038504365826,
+        -0.309436884727329,
+        0.51
+      ]
+    },
+    {
+      "id": "D-C-7",
+      "from": "D",
+      "to": "C",
+      "matrix": [
+        0.15523901344959143,
+        0,
+        0,
+        0,
+        0.16628425058951884,
+        0.015955958593625117,
+        0,
+        -0.01825624553046352,
+        0.14533243501523946
+      ],
+      "translation": [
+        -0.12377475389093161,
+        0.33,
+        -0.19
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0.309436884727329,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "B",
+      "matrix": [
+        6.123233995736766e-17,
+        -6.123233995736766e-17,
+        1,
+        1,
+        3.749399456654644e-33,
+        -6.123233995736766e-17,
+        0,
+        1,
+        6.123233995736766e-17
+      ],
+      "translation": [
+        1.8947544520972597e-17,
+        0.309436884727329,
+        0.15
+      ]
+    },
+    {
+      "type": "C",
+      "matrix": [
+        -1,
+        -1.2246467991473532e-16,
+        0,
+        1.2246467991473532e-16,
+        -1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        -0.309436884727329,
+        3.7895089041945194e-17,
+        0
+      ]
+    },
+    {
+      "type": "D",
+      "matrix": [
+        -1.8369701987210297e-16,
+        6.123233995736766e-17,
+        -1,
+        -1,
+        -1.1248198369963932e-32,
+        1.8369701987210297e-16,
+        0,
+        1,
+        6.123233995736766e-17
+      ],
+      "translation": [
+        -5.684263356291779e-17,
+        -0.309436884727329,
+        0.15
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.21446592264808717,
+    "twist": 0.17926463037729262,
+    "offset": 0.309436884727329,
+    "count": 4,
+    "anisotropy": 0.18,
+    "seedType": "circle",
+    "arrangement": "cyclic",
+    "id": "NOV-20261206-04-017"
+  },
+  "actualSeedTypes": [
+    "circle"
+  ],
+  "parameterNotes": [
+    "The parameters summarize the ancestral family and latest scalar perturbations; the explicit matrices and seeds define this hybrid."
+  ],
+  "symmetry": {
+    "label": "No global symmetry certified after graph mutation",
+    "status": "unresolved",
+    "order": 1
+  },
+  "notes": [
+    "A graph-mutated descendant of broken-symmetry; its current type equations are authoritative.",
+    "Added, removed or redirected maps and heterogeneous seeds can invalidate properties of the original family. Convergence and topology must be checked on this configuration.",
+    "Affine maps retain their strict contraction; no global embedding or inter-copy separation is inferred."
+  ],
+  "grammarMutated": true,
+  "mutationHistory": [
+    {
+      "id": "NOV-20261206-04-017",
+      "parent": "NOV-20261206-01-033",
+      "operations": [
+        "remove-edge"
+      ]
+    }
+  ],
+  "lastMutation": {
+    "operations": [
+      "remove-edge"
+    ],
+    "parent": "NOV-20261206-01-033"
+  }
+}

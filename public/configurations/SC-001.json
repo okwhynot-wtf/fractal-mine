@@ -1,0 +1,463 @@
+{
+  "id": "SC-001",
+  "name": "Braided theta 2 · aligned 0.35",
+  "family": "edge-scaffold",
+  "experiment": 13,
+  "constructionMode": "replacement",
+  "components": [
+    {
+      "id": "scaffold",
+      "label": "Connected scaffold",
+      "seed": {
+        "type": "graph",
+        "vertices": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            -0.5,
+            0.2474873734152916,
+            0
+          ],
+          [
+            0,
+            0.35,
+            0
+          ],
+          [
+            0.5,
+            0.24748737341529164,
+            0
+          ],
+          [
+            -0.5,
+            -0.12374368670764574,
+            0.21433035249352805
+          ],
+          [
+            0,
+            -0.1749999999999999,
+            0.30310889132455354
+          ],
+          [
+            0.5,
+            -0.12374368670764577,
+            0.2143303524935281
+          ],
+          [
+            -0.5,
+            -0.1237436867076459,
+            -0.214330352493528
+          ],
+          [
+            0,
+            -0.17500000000000016,
+            -0.30310889132455343
+          ],
+          [
+            0.5,
+            -0.12374368670764593,
+            -0.21433035249352805
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            2,
+            3,
+            4,
+            1
+          ],
+          [
+            0,
+            5,
+            6,
+            7,
+            1
+          ],
+          [
+            0,
+            8,
+            9,
+            10,
+            1
+          ]
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "edge-0",
+      "from": "scaffold",
+      "to": "scaffold",
+      "matrix": [
+        0.25,
+        0,
+        0.1237436867076458,
+        0.1237436867076458,
+        0,
+        -0.25,
+        0,
+        0.27894892005526745,
+        0
+      ],
+      "translation": [
+        -0.75,
+        0.1237436867076458,
+        0
+      ],
+      "scaffoldEdge": [
+        0,
+        2
+      ],
+      "roll": 0
+    },
+    {
+      "id": "edge-1",
+      "from": "scaffold",
+      "to": "scaffold",
+      "matrix": [
+        0.25,
+        0,
+        0.05125631329235419,
+        0.05125631329235419,
+        0,
+        -0.25,
+        0,
+        0.2552003323907004,
+        0
+      ],
+      "translation": [
+        -0.25,
+        0.2987436867076458,
+        0
+      ],
+      "scaffoldEdge": [
+        2,
+        3
+      ],
+      "roll": 0
+    },
+    {
+      "id": "edge-2",
+      "from": "scaffold",
+      "to": "scaffold",
+      "matrix": [
+        0.25,
+        0,
+        -0.05125631329235416,
+        -0.05125631329235416,
+        0,
+        -0.25,
+        0,
+        0.25520033239070034,
+        0
+      ],
+      "translation": [
+        0.25,
+        0.29874368670764584,
+        0
+      ],
+      "scaffoldEdge": [
+        3,
+        4
+      ],
+      "roll": 0
+    },
+    {
+      "id": "edge-3",
+      "from": "scaffold",
+      "to": "scaffold",
+      "matrix": [
+        0.24999999999999997,
+        0,
+        -0.12374368670764585,
+        -0.12374368670764582,
+        0,
+        -0.25000000000000006,
+        0,
+        0.27894892005526745,
+        0
+      ],
+      "translation": [
+        0.75,
+        0.12374368670764582,
+        0
+      ],
+      "scaffoldEdge": [
+        4,
+        1
+      ],
+      "roll": 0
+    },
+    {
+      "id": "edge-4",
+      "from": "scaffold",
+      "to": "scaffold",
+      "matrix": [
+        0.25,
+        0.05686735896198721,
+        -0.10990270007915405,
+        -0.06187184335382287,
+        0.2720006893373618,
+        0,
+        0.10716517624676403,
+        0.02437680218339742,
+        0.25638622528387034
+      ],
+      "translation": [
+        -0.75,
+        -0.06187184335382287,
+        0.10716517624676403
+      ],
+      "scaffoldEdge": [
+        0,
+        5
+      ],
+      "roll": 0
+    },
+    {
+      "id": "edge-5",
+      "from": "scaffold",
+      "to": "scaffold",
+      "matrix": [
+        0.25,
+        0.025233481318341883,
+        -0.04461480777590391,
+        -0.02562815664617708,
+        0.2539102346090897,
+        0,
+        0.044389269415512744,
+        0.0044803832021247415,
+        0.25127023018941796
+      ],
+      "translation": [
+        -0.25,
+        -0.1493718433538228,
+        0.2587196219090408
+      ],
+      "scaffoldEdge": [
+        5,
+        6
+      ],
+      "roll": 0
+    },
+    {
+      "id": "edge-6",
+      "from": "scaffold",
+      "to": "scaffold",
+      "matrix": [
+        0.25,
+        -0.025233481318341876,
+        0.04461480777590389,
+        0.02562815664617707,
+        0.2539102346090897,
+        0,
+        -0.04438926941551272,
+        0.004480383202124737,
+        0.251270230189418
+      ],
+      "translation": [
+        0.25,
+        -0.14937184335382284,
+        0.25871962190904085
+      ],
+      "scaffoldEdge": [
+        6,
+        7
+      ],
+      "roll": 0
+    },
+    {
+      "id": "edge-7",
+      "from": "scaffold",
+      "to": "scaffold",
+      "matrix": [
+        0.24999999999999997,
+        -0.056867358961987205,
+        0.10990270007915406,
+        0.061871843353822883,
+        0.2720006893373617,
+        0,
+        -0.10716517624676404,
+        0.024376802183397425,
+        0.25638622528387034
+      ],
+      "translation": [
+        0.75,
+        -0.061871843353822883,
+        0.10716517624676407
+      ],
+      "scaffoldEdge": [
+        7,
+        1
+      ],
+      "roll": 0
+    },
+    {
+      "id": "edge-8",
+      "from": "scaffold",
+      "to": "scaffold",
+      "matrix": [
+        0.25,
+        0.05686735896198729,
+        0.10990270007915402,
+        -0.06187184335382295,
+        0.2720006893373618,
+        0,
+        -0.107165176246764,
+        -0.024376802183397446,
+        0.25638622528387034
+      ],
+      "translation": [
+        -0.75,
+        -0.06187184335382295,
+        -0.107165176246764
+      ],
+      "scaffoldEdge": [
+        0,
+        8
+      ],
+      "roll": 0
+    },
+    {
+      "id": "edge-9",
+      "from": "scaffold",
+      "to": "scaffold",
+      "matrix": [
+        0.25,
+        0.025233481318341928,
+        0.04461480777590389,
+        -0.025628156646177125,
+        0.2539102346090897,
+        0,
+        -0.04438926941551272,
+        -0.004480383202124748,
+        0.251270230189418
+      ],
+      "translation": [
+        -0.25,
+        -0.14937184335382303,
+        -0.25871962190904074
+      ],
+      "scaffoldEdge": [
+        8,
+        9
+      ],
+      "roll": 0
+    },
+    {
+      "id": "edge-10",
+      "from": "scaffold",
+      "to": "scaffold",
+      "matrix": [
+        0.25,
+        -0.025233481318341914,
+        -0.04461480777590386,
+        0.025628156646177108,
+        0.2539102346090897,
+        0,
+        0.04438926941551269,
+        -0.0044803832021247415,
+        0.251270230189418
+      ],
+      "translation": [
+        0.25,
+        -0.14937184335382306,
+        -0.25871962190904074
+      ],
+      "scaffoldEdge": [
+        9,
+        10
+      ],
+      "roll": 0
+    },
+    {
+      "id": "edge-11",
+      "from": "scaffold",
+      "to": "scaffold",
+      "matrix": [
+        0.24999999999999997,
+        -0.056867358961987295,
+        -0.10990270007915405,
+        0.06187184335382297,
+        0.2720006893373618,
+        0,
+        0.10716517624676401,
+        -0.024376802183397456,
+        0.2563862252838704
+      ],
+      "translation": [
+        0.75,
+        -0.06187184335382297,
+        -0.10716517624676404
+      ],
+      "scaffoldEdge": [
+        10,
+        1
+      ],
+      "roll": 0
+    }
+  ],
+  "initial": [
+    {
+      "type": "scaffold"
+    }
+  ],
+  "depth": 2,
+  "exactScaffold": true,
+  "grammarMutated": true,
+  "parameters": {
+    "scale": 0.2789489200552675,
+    "twist": 0,
+    "offset": 0.35,
+    "count": 2,
+    "seedType": "graph",
+    "subfamily": "theta",
+    "height": 0.35,
+    "roll": 0
+  },
+  "symmetry": {
+    "declared": "C3 seed geometry; map equivariance not certified",
+    "verified": false
+  },
+  "notes": "2 independent cycles in the abstract seed graph. Several spatial paths share two ports, with optional half-turn braiding. Recursive maps replace each edge by the complete port-aligned graph. Connectedness and path-connectedness follow for the ideal construction; individual seed-loop persistence, knotting, limit Betti numbers and separation remain open.",
+  "scaffold": {
+    "construction": "port-aligned-similarities",
+    "component": "scaffold",
+    "ports": [
+      0,
+      1
+    ],
+    "rolls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "edgeCount": 12,
+    "vertexCount": 11,
+    "sourcePortDistance": 2,
+    "maxScale": 0.2789489200552675,
+    "seedCombinatorialBetti1": 2,
+    "proofScope": "The exact parametric port-alignment formulas define the mathematical family; stored matrices are floating evaluations of those formulas.",
+    "connectivityTheorem": "Connected finite endpoint graph + exact port alignment + strict contraction ⇒ connected attractor; connected finite IFS attractors are path-connected.",
+    "theoremURL": "https://arxiv.org/abs/1910.08850"
+  }
+}

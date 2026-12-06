@@ -1,0 +1,202 @@
+{
+  "description": "Curated original research code and evidence; no third-party papers. Source hashes record provenance before portable publication edits.",
+  "recipe_sha256": "fff4efb6b4edadab944d11b0c5e947318d26285631bed352d488c6b945e16a7a",
+  "files": [
+    {
+      "path": "research/variants/twin_upright.json",
+      "source_sha256": "fff4efb6b4edadab944d11b0c5e947318d26285631bed352d488c6b945e16a7a"
+    },
+    {
+      "path": "research/upright/contacts.py",
+      "source_sha256": "286f1293bb63ebd32d7cd6ae2596f557a0ca591b774cf2b13b74a7dded597c9e"
+    },
+    {
+      "path": "research/upright/contact_certificate.json",
+      "source_sha256": "3a1ab84d328be52264a559c925680a8154f0902c5ca136d390d2d2ce9563f9e3"
+    },
+    {
+      "path": "research/upright/mathematics/reference.json",
+      "source_sha256": "fff4efb6b4edadab944d11b0c5e947318d26285631bed352d488c6b945e16a7a"
+    },
+    {
+      "path": "research/upright/mathematics/exact_maps.py",
+      "source_sha256": "3212edd4587dfa96cb9929781d035c9376cec4099585de91eed3e596f6dc8ef8"
+    },
+    {
+      "path": "research/upright/mathematics/exact_field.py",
+      "source_sha256": "a31365b78a4cfb6e40aca32172ab0ddb7bddb1d1a83cbcea1323bb5062261889"
+    },
+    {
+      "path": "research/upright/mathematics/inverse_residues.py",
+      "source_sha256": "10f33914c7ec47f3a1a6daccb648486cba61897a56db8ac3a4275a6f10368046"
+    },
+    {
+      "path": "research/upright/mathematics/separation_obstruction.py",
+      "source_sha256": "3a1b3f7454345f1cd1f0a1d4e442d6584c54074cf51cd8597aebb1c8100def71"
+    },
+    {
+      "path": "research/upright/mathematics/separation_certificate.json",
+      "source_sha256": "ca2a6cba4877be62b540cdcd4d70616df44e176593c6ab99111e642cb73f6ee0"
+    },
+    {
+      "path": "research/upright/intersections/independent_certificate.py",
+      "source_sha256": "c42796e9351f36fc162912b336b59f56b26b16ca901d82b4bd90a8b5709e78ad"
+    },
+    {
+      "path": "research/upright/intersections/independent_certificate.json",
+      "source_sha256": "80822f789d3af039d95f779e7df5c510fcc850ec002bc917fdafdddbcf5e1b42"
+    },
+    {
+      "path": "research/upright/intersections/arithmetic/ALL_LENGTH_FREENESS.md",
+      "source_sha256": "355c5b9dd10a1313700301a1c895775e35f18895ae2f4b39bfea8b74ef6668a3"
+    },
+    {
+      "path": "research/upright/intersections/arithmetic/certify_freeness.py",
+      "source_sha256": "b27bc264c30c058330d1fcfd98a05dac30522a34d6e5d019c6178b5352528b9f"
+    },
+    {
+      "path": "research/upright/intersections/arithmetic/freeness_certificate.json",
+      "source_sha256": "120bdf55481756672e2f826ec94ba214ff29addab21d41fd4720f1af1f058457"
+    },
+    {
+      "path": "research/upright/intersections/arithmetic/certify_dimension.py",
+      "source_sha256": "a0bc5c4317fc73bf9458119cfc964c497ebfb276109cf593960a2cf7d67a99c0"
+    },
+    {
+      "path": "research/upright/intersections/arithmetic/dimension_certificate.json",
+      "source_sha256": "77f255f61b8b60bcbb0d7fce647fd697d81b740ce498f1082bc40e4cebae7c7f"
+    },
+    {
+      "path": "research/upright/intersections/arithmetic/contact_resolution_REPORT.md",
+      "source_sha256": "fb1a3977f19e00c560b0420a853de9b159f3a1c9b22cdfca7b0763e59b0ba4d2"
+    },
+    {
+      "path": "research/upright/intersections/arithmetic/contact_resolution_endpoints.py",
+      "source_sha256": "5592f170e89bf40fb2a49c9932c926e1894c8abbf402b8ee840bb042d73de76e"
+    },
+    {
+      "path": "research/upright/intersections/arithmetic/contact_resolution_endpoints.json",
+      "source_sha256": "469225ee4197a35d9d70ae64a1cd76909a39e37be21ac9b5f9ff8dab2b5371e2"
+    },
+    {
+      "path": "research/upright/intersections/arithmetic/contact_resolution_periodic.py",
+      "source_sha256": "a412de4a44ff01b2062d8848a6625d721f6b3960507b2f50f8242c356dfe9c44"
+    },
+    {
+      "path": "research/upright/intersections/arithmetic/contact_resolution_periodic.json",
+      "source_sha256": "9f0c12bb1ac9db0f310f632eee36b3213581a2cb2700fcbf352b452c79c8053f"
+    },
+    {
+      "path": "research/upright/intersections/arithmetic/continuation/REPORT.md",
+      "source_sha256": "61cc911e48028133396e349894d774a33485a11b20cf8675f01e5ec975822e77"
+    },
+    {
+      "path": "research/upright/intersections/arithmetic/continuation/rotation_obstruction.py",
+      "source_sha256": "1c1f43ff2e326a101ff18fc42873241f5ce6edd08f2ec5e45ddcdbcd328fd4e9"
+    },
+    {
+      "path": "research/upright/intersections/arithmetic/continuation/rotation_obstruction_certificate.json",
+      "source_sha256": "68b7013407298639c3863de8f0d309a67e65ce32d17fc67fc3ea880eec1e8624"
+    },
+    {
+      "path": "research/upright/intersections/arithmetic/continuation/periodic_tails.py",
+      "source_sha256": "28b030891d1e275c67872af8dad663d1c885c7f1560527136c1ba9cb9acb960b"
+    },
+    {
+      "path": "research/upright/intersections/arithmetic/continuation/periodic_tails_certificate.json",
+      "source_sha256": "0c95efecda8328ff773d4716c5dca347654a5bd48fe1f186b282f124dd7f12e1"
+    },
+    {
+      "path": "research/upright/intersections/geometry/certify_contacts.py",
+      "source_sha256": "09181b6998d4bafcfacb306d50c050d914537f2001fd44093807887a7b723696"
+    },
+    {
+      "path": "research/upright/intersections/geometry/contact_cover_certificate_depth7.json",
+      "source_sha256": "f752e762b5e6ed9fe8df3385b230f9f618242693f8d7eedf12ff08aea44a9acd"
+    },
+    {
+      "path": "research/upright/intersections/geometry/certified_contact_frontier_depth7.npz",
+      "source_sha256": "ab4431474eba5801789585810efaf629a27ea4186fc1a9788ea5b9125d2ae8e8"
+    },
+    {
+      "path": "research/upright/intersections/geometry/CONTACT_GEOMETRY.md",
+      "source_sha256": "c8b404c3b2ddc1d5e09b9d4fc46efed46fd25e97b3156808caf0b413bb01cdc3"
+    },
+    {
+      "path": "research/upright/intersections/geometry/certify_near_contacts.py",
+      "source_sha256": "b2df605045737d96c6ce4a9e14199df3d96283f8def36ec44bc518f5311dcc1d"
+    },
+    {
+      "path": "research/upright/intersections/geometry/near_contact_nomination_0_7_depth64.json",
+      "source_sha256": "93b9ee5dc6650d15a79383f4dc79e2a469c24790b4423a297fbb1bd49610fa9f"
+    },
+    {
+      "path": "research/upright/intersections/geometry/near_contact_certificate_0_7_depth64.json",
+      "source_sha256": "08a044b2088f4630b5fb2d80bbb2521a069a9e99eb8864be198014595287a641"
+    },
+    {
+      "path": "research/upright/intersections/contact_resolution/independent_near_contact_0_7_depth64.json",
+      "source_sha256": "f1a9bb73e290eb4ae8affbdfe1698ab1b4ab4d66b9da79150e42ae48d1f40479"
+    },
+    {
+      "path": "research/upright/intersections/geometry/near_contact_nomination_3_15_depth64.json",
+      "source_sha256": "909d2fdd03ecbcaedc14f80870adadb5c4b78adf628b248c1a6e913a91687f9e"
+    },
+    {
+      "path": "research/upright/intersections/geometry/near_contact_certificate_3_15_depth64.json",
+      "source_sha256": "e330ddeeacd31b1c5aa8ff5f0ac34875b4b2c591f88bc15b40fac4d4a516d153"
+    },
+    {
+      "path": "research/upright/intersections/contact_resolution/independent_near_contact_3_15_depth64.json",
+      "source_sha256": "fd51954c505b1ab20ad3d7d092b01ab26220510f65bdf1809c11aca344fcbbfa"
+    },
+    {
+      "path": "research/upright/intersections/geometry/near_contact_nomination_4_15_depth64.json",
+      "source_sha256": "32c5369e136fdb463530486ecf759a74f9381af4f692615410f0a46b755f5065"
+    },
+    {
+      "path": "research/upright/intersections/geometry/near_contact_certificate_4_15_depth64.json",
+      "source_sha256": "77a2c915cbf0e3bd2ccba59153dbbf9272e96870abe13ceaf8cabab0fb5ece83"
+    },
+    {
+      "path": "research/upright/intersections/contact_resolution/independent_near_contact_4_15_depth64.json",
+      "source_sha256": "61cfae8e034c8cd6f1f6b172eab2e6f1ff8651aa6819d88bec304a3652127875"
+    },
+    {
+      "path": "research/upright/intersections/contact_resolution/verify_near_contacts.py",
+      "source_sha256": "3e370fbaa1290e527366009aff37523a37ac3548dcd04d784e00b656b5059155"
+    },
+    {
+      "path": "research/upright/intersections/contact_resolution/endpoint_directions.py",
+      "source_sha256": "ad345dd07b5d086bac7829fb9cd7e07c9eadd8ae3851499286302dcd21736adf"
+    },
+    {
+      "path": "research/upright/intersections/contact_resolution/endpoint_directions_certificate.json",
+      "source_sha256": "fd7a09be9c5ae340d0b03eb2bab4f388170f1338684c85b16a7b50cc63bab023"
+    },
+    {
+      "path": "research/upright/intersections/continuation/certify_entry.py",
+      "source_sha256": "449f491ff02056ff715663d7fc5f69d9ed12019f717805e8b2ce5372ffafb348"
+    },
+    {
+      "path": "research/upright/intersections/continuation/entry_certificate.json",
+      "source_sha256": "4ef8dd0896dc24f92c87c3a1bd4f106b18610f512f9e3cff0d731dd92b5a9975"
+    },
+    {
+      "path": "research/upright/intersections/continuation/certify_nearby_hole.py",
+      "source_sha256": "d9be866c5700dd7e0aaad5bb77948ab6c6c7eb688ebb963aabfe4731d9385581"
+    },
+    {
+      "path": "research/upright/intersections/continuation/nearby_hole_certificate.json",
+      "source_sha256": "f09b041abf87254505fd78b7bbc67655b9e74201b0bafea752fc95710e79adf0"
+    },
+    {
+      "path": "research/upright/intersections/continuation/independent_rotation_check.py",
+      "source_sha256": "8b563d983aff71e076b00a61bdef6639a92f7648f224f1038986de169a0e7d30"
+    },
+    {
+      "path": "research/upright/intersections/continuation/independent_rotation_certificate.json",
+      "source_sha256": "7da0a157c432443da64a8a05d9ad900bc37f77c654089cd28c01ee4b8935e700"
+    }
+  ]
+}

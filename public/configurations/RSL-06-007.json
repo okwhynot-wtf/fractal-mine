@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "id": "RSL-06-007",
+  "name": "Concentric shells 7",
+  "family": "disjoint-nesting",
+  "experiment": 6,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "circle",
+        "radius": 1
+      },
+      "color": "#efc879"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-A-0",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        0.3117691453623979,
+        -0.17999999999999997,
+        0,
+        0.17999999999999997,
+        0.3117691453623979,
+        0,
+        0,
+        0,
+        0.36
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.36,
+    "twist": 0.5235987755982988,
+    "offset": 0.55,
+    "count": 1,
+    "anisotropy": 0,
+    "seedType": "circle",
+    "arrangement": "cyclic",
+    "id": "RSL-06-007",
+    "requestedSeedType": "ellipse"
+  },
+  "actualSeedTypes": [
+    "circle"
+  ],
+  "parameterNotes": [
+    "Requested seed ellipse is overridden by this family's fixed analytic seed construction."
+  ],
+  "symmetry": {
+    "label": "SO(2) axial symmetry",
+    "status": "proved from circular seed and axial map",
+    "order": 0
+  },
+  "notes": [
+    "The retained set is the union of circles of radii s^n and their limiting origin. It has countably infinitely many connected components, Hausdorff dimension 1, and no inter-circle linking. The homogeneous attractor is only the origin.",
+    "A baseline known concentric-loop accumulation, retained to calibrate discovery rather than to claim novelty.",
+    "Topology statements about retained seeds do not automatically apply to the homogeneous replacement attractor."
+  ]
+}

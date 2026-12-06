@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "id": "RSL-05-019",
+  "name": "Anchored bouquet 19",
+  "family": "shared-vertex",
+  "experiment": 5,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "circle",
+        "radius": 1,
+        "center": [
+          1,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "color": "#efc879"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-A-0",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        2.1746516848596933e-33,
+        -3.551475717527324e-17,
+        0.58,
+        0.58,
+        3.551475717527324e-17,
+        0,
+        -3.551475717527324e-17,
+        0.58,
+        3.551475717527324e-17
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "A-A-1",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        -0.5022947341949744,
+        -3.219646771412954e-17,
+        -0.28999999999999987,
+        -0.2899999999999998,
+        -4.8294701571194303e-17,
+        0.5022947341949744,
+        -6.439293542825907e-17,
+        0.58,
+        3.551475717527324e-17
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "A-A-2",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        0.5022947341949744,
+        6.439293542825907e-17,
+        -0.29000000000000026,
+        -0.29000000000000026,
+        0,
+        -0.5022947341949743,
+        -3.219646771412954e-17,
+        0.58,
+        3.551475717527324e-17
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.58,
+    "twist": 1.5707963267948966,
+    "offset": 0.9,
+    "count": 3,
+    "anisotropy": 0,
+    "seedType": "circle",
+    "arrangement": "cyclic",
+    "id": "RSL-05-019",
+    "requestedSeedType": "spline"
+  },
+  "actualSeedTypes": [
+    "circle"
+  ],
+  "parameterNotes": [
+    "Requested seed spline is overridden by this family's fixed analytic seed construction."
+  ],
+  "symmetry": {
+    "label": "cyclic map directions",
+    "status": "arrangement only",
+    "order": 3
+  },
+  "notes": [
+    "All maps fix 0; all seed circles contain 0. The homogeneous attractor is the single point 0; the retained-seed set is a connected bouquet of shrinking circles. Its Hausdorff dimension is exactly 1.",
+    "This is a proof-friendly control family, closely related to shrinking bouquets/Hawaiian earrings; it is not claimed to be a new topological space.",
+    "Topology statements about retained seeds do not automatically apply to the homogeneous replacement attractor."
+  ]
+}

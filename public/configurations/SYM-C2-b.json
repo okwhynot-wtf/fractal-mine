@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "id": "SYM-C2-b",
+  "name": "C2 orbit · quarter-turn",
+  "family": "pentagonal",
+  "experiment": 4,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "circle",
+        "radius": 1
+      },
+      "color": "#efc879"
+    },
+    {
+      "id": "B",
+      "label": "Loop B",
+      "seed": {
+        "type": "circle",
+        "radius": 1
+      },
+      "color": "#74d8cf"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-B-0",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        1.959434878635765e-17,
+        0.32,
+        0,
+        -0.32,
+        1.959434878635765e-17,
+        0,
+        0,
+        0,
+        0.32
+      ],
+      "translation": [
+        -0.396,
+        0,
+        0.18
+      ]
+    },
+    {
+      "id": "A-B-1",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        1.959434878635765e-17,
+        -0.32,
+        0,
+        0.32,
+        1.959434878635765e-17,
+        0,
+        0,
+        0,
+        0.32
+      ],
+      "translation": [
+        0.396,
+        0,
+        0.18
+      ]
+    },
+    {
+      "id": "B-A-2",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        1.959434878635765e-17,
+        0.32,
+        0,
+        -0.32,
+        1.959434878635765e-17,
+        0,
+        0,
+        0,
+        0.32
+      ],
+      "translation": [
+        -0.396,
+        0,
+        0.18
+      ]
+    },
+    {
+      "id": "B-A-3",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        1.959434878635765e-17,
+        -0.32,
+        0,
+        0.32,
+        1.959434878635765e-17,
+        0,
+        0,
+        0,
+        0.32
+      ],
+      "translation": [
+        0.396,
+        0,
+        0.18
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        6.123233995736766e-17,
+        -1,
+        0,
+        1,
+        6.123233995736766e-17
+      ],
+      "translation": [
+        0.88,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "B",
+      "matrix": [
+        -1,
+        -7.498798913309288e-33,
+        1.2246467991473532e-16,
+        1.2246467991473532e-16,
+        -6.123233995736766e-17,
+        1,
+        0,
+        1,
+        6.123233995736766e-17
+      ],
+      "translation": [
+        -0.88,
+        1.0776891832496708e-16,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.32,
+    "twist": 1.5707963267948966,
+    "offset": 0.88,
+    "count": 2,
+    "anisotropy": 0,
+    "seedType": "circle",
+    "arrangement": "cyclic",
+    "id": "SYM-C2-b"
+  },
+  "actualSeedTypes": [
+    "circle"
+  ],
+  "parameterNotes": [],
+  "symmetry": {
+    "label": "C2",
+    "status": "proved cyclic root orbit; identical geometric type equations",
+    "order": 2
+  },
+  "notes": [
+    "All type equations have the same geometry. The root placements form one complete cyclic orbit, so the retained root union has at least C_n symmetry. Additional symmetry is not excluded.",
+    "Topology statements about retained seeds do not automatically apply to the homogeneous replacement attractor."
+  ],
+  "survey": "cyclic 2–12"
+}

@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "id": "NOV-20261206-03-037",
+  "name": "Linked nursery · 03.037",
+  "family": "linked-pair-inside",
+  "experiment": 9,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "circle",
+        "radius": 1.65
+      },
+      "color": "#efc879"
+    },
+    {
+      "id": "B",
+      "label": "Loop B",
+      "seed": {
+        "type": "hopf-link",
+        "radius": 0.55
+      },
+      "color": "#74d8cf"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-B-0",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        0.23909637863747776,
+        0,
+        0,
+        0,
+        0.22166516053202948,
+        -0.08961938899515957,
+        0,
+        0.08961938899515957,
+        0.22166516053202948
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "B-A-1",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        0.18176543163626419,
+        0,
+        -0.07348789897603085,
+        0,
+        0.19605903048273177,
+        0,
+        0.07348789897603085,
+        0,
+        0.18176543163626419
+      ],
+      "translation": [
+        0.2272068126834929,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "B-A-2",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        0.18176543163626419,
+        0,
+        0.07348789897603085,
+        0,
+        0.19605903048273177,
+        0,
+        -0.07348789897603085,
+        0,
+        0.18176543163626419
+      ],
+      "translation": [
+        -0.2272068126834929,
+        0,
+        0
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.23909637863747776,
+    "twist": 0.3842084066709504,
+    "offset": 0.4131032957881689,
+    "count": 2,
+    "anisotropy": 0.1455972332507372,
+    "seedType": "circle",
+    "arrangement": "cyclic",
+    "id": "NOV-20261206-03-037",
+    "requestedSeedType": "graph"
+  },
+  "actualSeedTypes": [
+    "circle",
+    "hopf-link"
+  ],
+  "parameterNotes": [
+    "Requested seed graph is overridden by this family's fixed analytic seed construction."
+  ],
+  "symmetry": {
+    "label": "Uncertified",
+    "status": "arrangement only",
+    "order": 1
+  },
+  "notes": [
+    "Each retained image of the Hopf-pair seed carries a nonzero pairwise linking number under its own nonsingular affine map. This does not establish that different recursive copies avoid one another.",
+    "Containment refers to relative visual scale, not containment inside a solid torus; this construction is not certified as an Antoine necklace.",
+    "Topology statements about retained seeds do not automatically apply to the homogeneous replacement attractor."
+  ],
+  "lastMutation": {
+    "operations": [],
+    "parent": "RSL-09-001"
+  }
+}

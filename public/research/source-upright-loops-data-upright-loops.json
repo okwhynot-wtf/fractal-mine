@@ -1,0 +1,806 @@
+{
+  "id": "twin_upright",
+  "name": "Upright loops",
+  "family": "Spatial cyclic endpoint IFS",
+  "maps": [
+    {
+      "r": 0.22500000000000003,
+      "R": [
+        [
+          0.4444444444444444,
+          0.04969039949999532,
+          -0.8944271909999159
+        ],
+        [
+          -0.8888888888888888,
+          -0.09938079899999064,
+          -0.4472135954999579
+        ],
+        [
+          -0.1111111111111111,
+          0.9938079899999064,
+          0.0
+        ]
+      ],
+      "t": [
+        -0.9,
+        -0.2,
+        -0.025
+      ]
+    },
+    {
+      "r": 0.16583123951776998,
+      "R": [
+        [
+          0.9045340337332909,
+          -0.28603877677367767,
+          -0.31622776601683794
+        ],
+        [
+          -0.30151134457776363,
+          0.09534625892455924,
+          -0.9486832980505138
+        ],
+        [
+          0.30151134457776363,
+          0.9534625892455924,
+          0.0
+        ]
+      ],
+      "t": [
+        -0.65,
+        -0.45,
+        0.0
+      ]
+    },
+    {
+      "r": 0.16583123951776998,
+      "R": [
+        [
+          0.9045340337332909,
+          0.28603877677367767,
+          0.31622776601683794
+        ],
+        [
+          0.30151134457776363,
+          0.09534625892455924,
+          -0.9486832980505138
+        ],
+        [
+          -0.30151134457776363,
+          0.9534625892455924,
+          0.0
+        ]
+      ],
+      "t": [
+        -0.35,
+        -0.45,
+        0.0
+      ]
+    },
+    {
+      "r": 0.22500000000000003,
+      "R": [
+        [
+          0.4444444444444444,
+          -0.04969039949999532,
+          0.8944271909999159
+        ],
+        [
+          0.8888888888888888,
+          -0.09938079899999064,
+          -0.4472135954999579
+        ],
+        [
+          0.1111111111111111,
+          0.9938079899999064,
+          0.0
+        ]
+      ],
+      "t": [
+        -0.1,
+        -0.2,
+        -0.025
+      ]
+    },
+    {
+      "r": 0.22500000000000003,
+      "R": [
+        [
+          -0.4444444444444444,
+          -0.04969039949999532,
+          0.8944271909999159
+        ],
+        [
+          0.8888888888888888,
+          0.09938079899999064,
+          0.4472135954999579
+        ],
+        [
+          -0.1111111111111111,
+          0.9938079899999064,
+          0.0
+        ]
+      ],
+      "t": [
+        -0.1,
+        0.2,
+        -0.025
+      ]
+    },
+    {
+      "r": 0.16583123951776998,
+      "R": [
+        [
+          -0.9045340337332909,
+          0.28603877677367767,
+          0.31622776601683794
+        ],
+        [
+          0.30151134457776363,
+          -0.09534625892455924,
+          0.9486832980505138
+        ],
+        [
+          0.30151134457776363,
+          0.9534625892455924,
+          0.0
+        ]
+      ],
+      "t": [
+        -0.35,
+        0.45,
+        0.0
+      ]
+    },
+    {
+      "r": 0.16583123951776998,
+      "R": [
+        [
+          -0.9045340337332909,
+          -0.28603877677367767,
+          -0.31622776601683794
+        ],
+        [
+          -0.30151134457776363,
+          -0.09534625892455924,
+          0.9486832980505138
+        ],
+        [
+          -0.30151134457776363,
+          0.9534625892455924,
+          0.0
+        ]
+      ],
+      "t": [
+        -0.65,
+        0.45,
+        0.0
+      ]
+    },
+    {
+      "r": 0.22500000000000003,
+      "R": [
+        [
+          -0.4444444444444444,
+          0.04969039949999532,
+          -0.8944271909999159
+        ],
+        [
+          -0.8888888888888888,
+          0.09938079899999064,
+          0.4472135954999579
+        ],
+        [
+          0.1111111111111111,
+          0.9938079899999064,
+          0.0
+        ]
+      ],
+      "t": [
+        -0.9,
+        0.2,
+        -0.025
+      ]
+    },
+    {
+      "r": 0.22500000000000003,
+      "R": [
+        [
+          0.4444444444444444,
+          -0.04969039949999532,
+          -0.8944271909999159
+        ],
+        [
+          -0.8888888888888888,
+          0.09938079899999064,
+          -0.4472135954999579
+        ],
+        [
+          0.1111111111111111,
+          0.9938079899999064,
+          0.0
+        ]
+      ],
+      "t": [
+        0.1,
+        -0.2,
+        0.025
+      ]
+    },
+    {
+      "r": 0.16583123951776998,
+      "R": [
+        [
+          0.9045340337332909,
+          0.28603877677367767,
+          -0.31622776601683794
+        ],
+        [
+          -0.30151134457776363,
+          -0.09534625892455924,
+          -0.9486832980505138
+        ],
+        [
+          -0.30151134457776363,
+          0.9534625892455924,
+          0.0
+        ]
+      ],
+      "t": [
+        0.35,
+        -0.45,
+        0.0
+      ]
+    },
+    {
+      "r": 0.16583123951776998,
+      "R": [
+        [
+          0.9045340337332909,
+          -0.28603877677367767,
+          0.31622776601683794
+        ],
+        [
+          0.30151134457776363,
+          -0.09534625892455924,
+          -0.9486832980505138
+        ],
+        [
+          0.30151134457776363,
+          0.9534625892455924,
+          0.0
+        ]
+      ],
+      "t": [
+        0.65,
+        -0.45,
+        0.0
+      ]
+    },
+    {
+      "r": 0.22500000000000003,
+      "R": [
+        [
+          0.4444444444444444,
+          0.04969039949999532,
+          0.8944271909999159
+        ],
+        [
+          0.8888888888888888,
+          0.09938079899999064,
+          -0.4472135954999579
+        ],
+        [
+          -0.1111111111111111,
+          0.9938079899999064,
+          0.0
+        ]
+      ],
+      "t": [
+        0.9,
+        -0.2,
+        0.025
+      ]
+    },
+    {
+      "r": 0.22500000000000003,
+      "R": [
+        [
+          -0.4444444444444444,
+          0.04969039949999532,
+          0.8944271909999159
+        ],
+        [
+          0.8888888888888888,
+          -0.09938079899999064,
+          0.4472135954999579
+        ],
+        [
+          0.1111111111111111,
+          0.9938079899999064,
+          0.0
+        ]
+      ],
+      "t": [
+        0.9,
+        0.2,
+        0.025
+      ]
+    },
+    {
+      "r": 0.16583123951776998,
+      "R": [
+        [
+          -0.9045340337332909,
+          -0.28603877677367767,
+          0.31622776601683794
+        ],
+        [
+          0.30151134457776363,
+          0.09534625892455924,
+          0.9486832980505138
+        ],
+        [
+          -0.30151134457776363,
+          0.9534625892455924,
+          0.0
+        ]
+      ],
+      "t": [
+        0.65,
+        0.45,
+        0.0
+      ]
+    },
+    {
+      "r": 0.16583123951776998,
+      "R": [
+        [
+          -0.9045340337332909,
+          0.28603877677367767,
+          -0.31622776601683794
+        ],
+        [
+          -0.30151134457776363,
+          0.09534625892455924,
+          0.9486832980505138
+        ],
+        [
+          0.30151134457776363,
+          0.9534625892455924,
+          0.0
+        ]
+      ],
+      "t": [
+        0.35,
+        0.45,
+        0.0
+      ]
+    },
+    {
+      "r": 0.22500000000000003,
+      "R": [
+        [
+          -0.4444444444444444,
+          -0.04969039949999532,
+          -0.8944271909999159
+        ],
+        [
+          -0.8888888888888888,
+          -0.09938079899999064,
+          0.4472135954999579
+        ],
+        [
+          -0.1111111111111111,
+          0.9938079899999064,
+          0.0
+        ]
+      ],
+      "t": [
+        0.1,
+        0.2,
+        0.025
+      ]
+    }
+  ],
+  "construction": {
+    "description": "Every local roll is 90 degrees; the small loop planes turn out of the parent plane.",
+    "reference_endpoints": [
+      [
+        -1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "vertices_exact": [
+      [
+        "-1",
+        "0",
+        "0"
+      ],
+      [
+        "-4/5",
+        "-2/5",
+        "-1/20"
+      ],
+      [
+        "-1/2",
+        "-1/2",
+        "1/20"
+      ],
+      [
+        "-1/5",
+        "-2/5",
+        "-1/20"
+      ],
+      [
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "-1/5",
+        "2/5",
+        "-1/20"
+      ],
+      [
+        "-1/2",
+        "1/2",
+        "1/20"
+      ],
+      [
+        "-4/5",
+        "2/5",
+        "-1/20"
+      ],
+      [
+        "1/5",
+        "-2/5",
+        "1/20"
+      ],
+      [
+        "1/2",
+        "-1/2",
+        "-1/20"
+      ],
+      [
+        "4/5",
+        "-2/5",
+        "1/20"
+      ],
+      [
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "4/5",
+        "2/5",
+        "1/20"
+      ],
+      [
+        "1/2",
+        "1/2",
+        "-1/20"
+      ],
+      [
+        "1/5",
+        "2/5",
+        "1/20"
+      ]
+    ],
+    "vertices": [
+      [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        -0.8,
+        -0.4,
+        -0.05
+      ],
+      [
+        -0.5,
+        -0.5,
+        0.05
+      ],
+      [
+        -0.2,
+        -0.4,
+        -0.05
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        -0.2,
+        0.4,
+        -0.05
+      ],
+      [
+        -0.5,
+        0.5,
+        0.05
+      ],
+      [
+        -0.8,
+        0.4,
+        -0.05
+      ],
+      [
+        0.2,
+        -0.4,
+        0.05
+      ],
+      [
+        0.5,
+        -0.5,
+        -0.05
+      ],
+      [
+        0.8,
+        -0.4,
+        0.05
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.8,
+        0.4,
+        0.05
+      ],
+      [
+        0.5,
+        0.5,
+        -0.05
+      ],
+      [
+        0.2,
+        0.4,
+        0.05
+      ]
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        14,
+        4
+      ]
+    ],
+    "cycles": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    ],
+    "twist_half_angle_tangents": [
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1"
+    ],
+    "formula": "For edge U->V let e=V-U, L=|e|, v=e/L, w=(-v_y,v_x,0)/sqrt(v_x^2+v_y^2), n=v cross w. For rational q, c=(1-q^2)/(1+q^2), s=2q/(1+q^2). Set r=L/2, R=[v,c*w+s*n,-s*w+c*n] as columns, t=(U+V)/2. The exact maps use these radicals and rationals, not rounded JSON matrix entries.",
+    "certified_parameter_family": "Every edge twist angle can vary independently through a full turn, keeping vertices, r and t fixed. Connectedness, path connectedness, full affine span, all listed bore bounds and the winding conclusions hold uniformly for this whole family. The listed rational half-angle tangents select one reproducible snapshot.",
+    "endpoint_path": [
+      {
+        "map": 0,
+        "forward": true
+      },
+      {
+        "map": 1,
+        "forward": true
+      },
+      {
+        "map": 2,
+        "forward": true
+      },
+      {
+        "map": 3,
+        "forward": true
+      },
+      {
+        "map": 8,
+        "forward": true
+      },
+      {
+        "map": 9,
+        "forward": true
+      },
+      {
+        "map": 10,
+        "forward": true
+      },
+      {
+        "map": 11,
+        "forward": true
+      }
+    ]
+  },
+  "claims": [
+    {
+      "property": "Exact self-similarity at arbitrarily small scales",
+      "status": "analytic proof",
+      "detail": "Attractor of the exact fixed contracting similarities specified here."
+    },
+    {
+      "property": "Connected and path connected",
+      "status": "analytic proof",
+      "detail": "Endpoint graph is connected and contains both reference endpoints; recursive path construction gives paths through all retained vertices."
+    },
+    {
+      "property": "Full three-dimensional affine span",
+      "status": "exact arithmetic certificate",
+      "detail": "Four retained rational vertices have nonzero affine determinant."
+    },
+    {
+      "property": "All conclusions uniform over independent edge twists",
+      "status": "analytic proof",
+      "detail": "Endpoint incidences, enclosing-ball bounds, affine-span witnesses and winding matrix are independent of twist angles."
+    },
+    {
+      "property": "Positive-radius vertical through-bore(s)",
+      "status": "exact rational certificate",
+      "detail": "All first-level enclosing balls avoid each infinite vertical cylinder, including every recursive tail."
+    },
+    {
+      "property": "2 independent essential loop class(es)",
+      "status": "analytic proof with exact winding checks",
+      "detail": "Paths in cylinder copies close around the indicated cycles; homotopy inside the certified balls preserves the polygon winding matrix."
+    }
+  ],
+  "evidence": {
+    "common_scale_upper_bound": "9/40",
+    "translation_norm_upper_bound": "9223/10000",
+    "invariant_ball_radius": "9223/7750",
+    "bore_axes_xy": [
+      [
+        "-1/2",
+        "0"
+      ],
+      [
+        "1/2",
+        "0"
+      ]
+    ],
+    "bore_radii_lower_bounds": [
+      "1793/10000",
+      "1793/10000"
+    ],
+    "polygon_winding_matrix": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "affine_span_witness": {
+      "indices": [
+        0,
+        11,
+        1,
+        2
+      ],
+      "determinant": "-9/100"
+    },
+    "recipe_and_certificate": "generate.py",
+    "proof": "../../loops/MATH.md",
+    "reference_recipe": "../../loops/loop_03_twin_bore.json",
+    "development_note": "Inherited graph, scale, invariant-ball and winding premises are unchanged. All independent edge twists are covered by the original proof. Reference-only later dimension/topology claims must not be transferred without checking."
+  },
+  "caveats": [
+    "These are research candidates; historical novelty is unestablished.",
+    "Matrices in this JSON are numerical exports; the exact recipe defines the mathematical object.",
+    "Rendered thickness is finite-resolution visualization and is not part of the attractor.",
+    "The loops are proved essential in the full parent. Survival of all smaller copied loops as independent classes in the full parent has not been established.",
+    "Hausdorff dimension and complete topology are not established."
+  ],
+  "display": {
+    "azimuth": -65,
+    "elevation": 35
+  },
+  "zoom_word": [
+    2
+  ]
+}

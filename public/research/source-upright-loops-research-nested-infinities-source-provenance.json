@@ -1,0 +1,23 @@
+{
+  "selection": "Open Counterflow, factory-7835d4c2015e",
+  "sources": {
+    "L": {
+      "original_path": "threaded_factory/data/recipes/factory-7835d4c2015e.json",
+      "local_path": "source/open_counterflow.json",
+      "source_id": "factory-7835d4c2015e",
+      "source_name": "Open Counterflow",
+      "sha256": "11c8fd39e96d622c10fdc61d5463c30d1fc4c8d2b7abaa8963856c93ca899638",
+      "byte_length": 30658
+    },
+    "R": {
+      "original_path": "three_strand_rope/construction/rope_01_protected.json",
+      "local_path": "source/three_strand_rope.json",
+      "source_id": "rope_01_protected",
+      "source_name": "Three-strand Rope - protected full twist",
+      "sha256": "e6865374406df2e72991335dc847a3c639627ae73d062510981104881596e997",
+      "byte_length": 44307
+    }
+  },
+  "scope": "Byte-for-byte archival input copies. The coupled states are new attractors; source claims are not inherited without fresh checks. Originals and gallery collection are unchanged.",
+  "public_snapshot_note": "Original paths are logical study-relative locations, not required filesystem dependencies. The two source recipe files retain their original bytes and SHA-256 hashes."
+}

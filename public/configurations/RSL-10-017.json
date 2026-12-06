@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "id": "RSL-10-017",
+  "name": "Linked exchange 17",
+  "family": "linked-exchange",
+  "experiment": 10,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "ellipse",
+        "radii": [
+          1,
+          0.58
+        ]
+      },
+      "color": "#efc879"
+    },
+    {
+      "id": "B",
+      "label": "Loop B",
+      "seed": {
+        "type": "ellipse",
+        "radii": [
+          1,
+          0.6499999999999999
+        ]
+      },
+      "color": "#74d8cf"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-B-0",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        0.58,
+        0,
+        0,
+        0,
+        3.551475717527324e-17,
+        0.58,
+        0,
+        -0.58,
+        3.551475717527324e-17
+      ],
+      "translation": [
+        0.33,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "A-B-1",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        0.42695052406572825,
+        0.24649999999999994,
+        0,
+        -0.24649999999999994,
+        0.42695052406572825,
+        0,
+        0,
+        0,
+        0.49299999999999994
+      ],
+      "translation": [
+        0,
+        0.30250000000000005,
+        0
+      ]
+    },
+    {
+      "id": "B-A-2",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        0.58,
+        0,
+        0,
+        0,
+        3.551475717527324e-17,
+        -0.58,
+        0,
+        0.58,
+        3.551475717527324e-17
+      ],
+      "translation": [
+        -0.33,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "B-A-3",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        0.42695052406572825,
+        -0.24649999999999994,
+        0,
+        0.24649999999999994,
+        0.42695052406572825,
+        0,
+        0,
+        0,
+        0.49299999999999994
+      ],
+      "translation": [
+        0,
+        0.30250000000000005,
+        0
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "B",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        6.123233995736766e-17,
+        -1,
+        0,
+        1,
+        6.123233995736766e-17
+      ],
+      "translation": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.58,
+    "twist": 0.5235987755982988,
+    "offset": 0.55,
+    "count": 2,
+    "anisotropy": 0,
+    "seedType": "ellipse",
+    "arrangement": "cyclic",
+    "id": "RSL-10-017"
+  },
+  "actualSeedTypes": [
+    "ellipse"
+  ],
+  "parameterNotes": [],
+  "symmetry": {
+    "label": "No global symmetry certified",
+    "status": "not certified",
+    "order": 1
+  },
+  "notes": [
+    "The initial pair is a standard Hopf link only for the circular seed; substituted ellipses, splines, polygons and knots require a fresh linking check. Mutual type recursion is established prior art.",
+    "Topology statements about retained seeds do not automatically apply to the homogeneous replacement attractor."
+  ]
+}

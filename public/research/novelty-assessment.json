@@ -1,0 +1,1363 @@
+{
+  "catalogueGeneratedAt": "2026-12-06T12:35:25.416Z",
+  "searchDate": "2026-12-06",
+  "scope": "Targeted structural web searches and primary-source comparisons; no exhaustive equivalence or priority search.",
+  "assessments": [
+    {
+      "id": "RSL-01-001",
+      "name": "Mutual dipole 1",
+      "family": "mutual-pair",
+      "configuration": "configurations/RSL-01-001.json",
+      "seedTypes": [
+        "circle"
+      ],
+      "constructionMode": "condensation",
+      "types": 2,
+      "maps": 4,
+      "contractionRange": [
+        0.23920000000000002,
+        0.26
+      ],
+      "ruleHash": "f155e0217a57974ac0382ca93f30c2461f59dee8a34e24ea7b58d940480244a6",
+      "queries": [
+        "\"recursive\" \"linked loops\" fractal mutual",
+        "\"graph directed\" \"linked\" \"loops\" fractal"
+      ],
+      "nearestReferences": [
+        {
+          "title": "Nested Infinities coupled recipe",
+          "url": "https://github.com/okwhynot-wtf/upright-loops/blob/3e66787ca1862fbe2f1d1a9a937dd705618ad8b8/research/nested-infinities/construction/CONSTRUCTION.md"
+        },
+        {
+          "title": "Graph-directed constructions",
+          "url": "https://sites.math.unt.edu/~mauldin/papers/no67.pdf"
+        }
+      ],
+      "comparison": "The distinction to the reference is a small retained-seed graph-directed system rather than its connected port-matched 29/42-map loop/rope replacement. A type exchange alone is established machinery. Parent–descendant link persistence and distinctness of the type attractors require separate checks.",
+      "candidateSpecificObservation": null,
+      "hybrid": false,
+      "classification": "Variation or unverified combination of established mechanisms",
+      "historicalNoveltyConfidence": "low; exact recipe not located in this scoped search",
+      "exactEquivalenceToPublishedObject": "not determined",
+      "typeReduction": {
+        "originalTypes": 2,
+        "reducedTypes": 1,
+        "classes": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "reducedRules": [
+          {
+            "types": [
+              "A",
+              "B"
+            ],
+            "distinctImages": 2
+          }
+        ],
+        "sufficientReduction": true,
+        "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+      }
+    },
+    {
+      "id": "RSL-02-016",
+      "name": "Triadic relay 16",
+      "family": "mutual-triad",
+      "configuration": "configurations/RSL-02-016.json",
+      "seedTypes": [
+        "circle"
+      ],
+      "constructionMode": "condensation",
+      "types": 3,
+      "maps": 6,
+      "contractionRange": [
+        0.5336,
+        0.58
+      ],
+      "ruleHash": "44043c005e9b83e7d3d80c711a1c83a717a079d0ffe3d16189008831bb3ed9ea",
+      "queries": [
+        "\"fractal\" \"three\" \"mutually recursive\" loops",
+        "\"graph-directed\" \"knots\" fractal"
+      ],
+      "nearestReferences": [
+        {
+          "title": "Graph-directed constructions",
+          "url": "https://sites.math.unt.edu/~mauldin/papers/no67.pdf"
+        },
+        {
+          "title": "Three-dimensional self-similar knots",
+          "url": "https://archive.bridgesmathart.org/2010/bridges2010-103.pdf"
+        }
+      ],
+      "comparison": "The three-state relay extends an established graph-directed construction. Trefoil seeds, when present, are ordinary retained knots; reproducing them is different from replacing a strand to construct one wild knot. No higher-order linking invariant of this attractor has been computed.",
+      "candidateSpecificObservation": null,
+      "hybrid": false,
+      "classification": "Variation or unverified combination of established mechanisms",
+      "historicalNoveltyConfidence": "low; exact recipe not located in this scoped search",
+      "exactEquivalenceToPublishedObject": "not determined",
+      "typeReduction": {
+        "originalTypes": 3,
+        "reducedTypes": 1,
+        "classes": [
+          [
+            "A",
+            "B",
+            "C"
+          ]
+        ],
+        "reducedRules": [
+          {
+            "types": [
+              "A",
+              "B",
+              "C"
+            ],
+            "distinctImages": 2
+          }
+        ],
+        "sufficientReduction": true,
+        "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+      }
+    },
+    {
+      "id": "RSL-03-005",
+      "name": "Tetrahedral relay 5",
+      "family": "tetrahedral",
+      "configuration": "configurations/RSL-03-005.json",
+      "seedTypes": [
+        "torus-knot"
+      ],
+      "constructionMode": "condensation",
+      "types": 4,
+      "maps": 16,
+      "contractionRange": [
+        0.26,
+        0.26000000000000006
+      ],
+      "ruleHash": "352e4acb87c9de19c71548034a4f567ff5778ed802a277eabb125204e25a5abd",
+      "queries": [
+        "\"fractal\" \"tetrahedral\" \"circles\"",
+        "recursive trefoil knots icosahedral fractal"
+      ],
+      "nearestReferences": [
+        {
+          "title": "Three-dimensional self-similar knots",
+          "url": "https://archive.bridgesmathart.org/2010/bridges2010-103.pdf"
+        },
+        {
+          "title": "Graph-directed constructions",
+          "url": "https://sites.math.unt.edu/~mauldin/papers/no67.pdf"
+        }
+      ],
+      "comparison": "The distinguishing data are the chosen spatial orbit, local frames and transition matrix. Polyhedral placement and recursive knots already occur in prior work. An arrangement name does not certify equivariance of all recursive maps or the full symmetry group.",
+      "candidateSpecificObservation": "Four (2,3)-torus-knot seeds are placed on tetrahedral directions. Their local equations coincide, leaving one four-map local attractor and four placed copies. Neither tetrahedral equivariance of the full knot frames nor global linking is certified.",
+      "hybrid": false,
+      "classification": "Variation or unverified combination of established mechanisms",
+      "historicalNoveltyConfidence": "low; exact recipe not located in this scoped search",
+      "exactEquivalenceToPublishedObject": "not determined",
+      "typeReduction": {
+        "originalTypes": 4,
+        "reducedTypes": 1,
+        "classes": [
+          [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        ],
+        "reducedRules": [
+          {
+            "types": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "distinctImages": 4
+          }
+        ],
+        "sufficientReduction": true,
+        "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+      }
+    },
+    {
+      "id": "RSL-04-016",
+      "name": "Pentagonal crown 16",
+      "family": "pentagonal",
+      "configuration": "configurations/RSL-04-016.json",
+      "seedTypes": [
+        "circle"
+      ],
+      "constructionMode": "condensation",
+      "types": 5,
+      "maps": 10,
+      "contractionRange": [
+        0.58,
+        0.58
+      ],
+      "ruleHash": "53d679f71b35d2ec97f276174f7e466e54f987a5c1d4135fe18fb4083a3bad1d",
+      "queries": [
+        "\"fractal\" \"pentagonal\" \"circles\" recursive",
+        "\"fractal\" \"pentagonal\" \"loop\" symmetry"
+      ],
+      "nearestReferences": [
+        {
+          "title": "Sixfold reference recipe",
+          "url": "https://github.com/okwhynot-wtf/sixfold"
+        },
+        {
+          "title": "Inhomogeneous attractors",
+          "url": "https://arxiv.org/abs/1301.1881"
+        }
+      ],
+      "comparison": "A cyclic orbit of retained loop systems is a variation of an established rotational construction method. The local two-map recurrence and the number of placed roots are separate ingredients. A gap between roots is not a certified tunnel or complement invariant.",
+      "candidateSpecificObservation": null,
+      "hybrid": false,
+      "classification": "Variation or unverified combination of established mechanisms",
+      "historicalNoveltyConfidence": "low; exact recipe not located in this scoped search",
+      "exactEquivalenceToPublishedObject": "not determined",
+      "typeReduction": {
+        "originalTypes": 5,
+        "reducedTypes": 1,
+        "classes": [
+          [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        ],
+        "reducedRules": [
+          {
+            "types": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ],
+            "distinctImages": 2
+          }
+        ],
+        "sufficientReduction": true,
+        "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+      }
+    },
+    {
+      "id": "SYM-D12",
+      "name": "Reflected bouquet · 12",
+      "family": "shared-vertex",
+      "configuration": "configurations/SYM-D12.json",
+      "seedTypes": [
+        "circle"
+      ],
+      "constructionMode": "condensation",
+      "types": 1,
+      "maps": 24,
+      "contractionRange": [
+        0.37,
+        0.37000000000000005
+      ],
+      "ruleHash": "6d20fbf9ce758b9fb29eadab8008eb223199e2a3184501dd58fbace7a10a1a45",
+      "queries": [
+        "\"self similar\" \"Hawaiian earring\" circles",
+        "\"recursive\" \"dihedral\" \"loops\" fractal"
+      ],
+      "nearestReferences": [
+        {
+          "title": "Hawaiian earring topology",
+          "url": "https://math.iisc.ac.in/~subhojoy/public_html/CannonConner.pdf"
+        },
+        {
+          "title": "Inhomogeneous attractors",
+          "url": "https://arxiv.org/abs/1301.1881"
+        }
+      ],
+      "comparison": "For the unmutated origin-fixed family, the homogeneous limit is one point and the retained set is a shrinking bouquet of smooth loops with Hausdorff dimension one. This is a known mechanism. Extra intersections can prevent it from being homeomorphic to the standard Hawaiian earring; that identification is not asserted.",
+      "candidateSpecificObservation": null,
+      "hybrid": false,
+      "classification": "Established family / non-novel control",
+      "historicalNoveltyConfidence": "none claimed; high confidence that the mechanism is established",
+      "exactEquivalenceToPublishedObject": "not determined",
+      "typeReduction": {
+        "originalTypes": 1,
+        "reducedTypes": 1,
+        "classes": [
+          [
+            "A"
+          ]
+        ],
+        "reducedRules": [
+          {
+            "types": [
+              "A"
+            ],
+            "distinctImages": 24
+          }
+        ],
+        "sufficientReduction": false,
+        "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+      }
+    },
+    {
+      "id": "RSL-06-019",
+      "name": "Concentric shells 19",
+      "family": "disjoint-nesting",
+      "configuration": "configurations/RSL-06-019.json",
+      "seedTypes": [
+        "circle"
+      ],
+      "constructionMode": "condensation",
+      "types": 1,
+      "maps": 1,
+      "contractionRange": [
+        0.58,
+        0.58
+      ],
+      "ruleHash": "1f15a4524e05db1c84f0c6f1286a57747f0a451739afdb62c538f26c9866d578",
+      "queries": [
+        "\"inhomogeneous\" \"concentric circles\" fractal",
+        "\"self-similar fractal nest\" \"Example 4.26\""
+      ],
+      "nearestReferences": [
+        {
+          "title": "Self-similar fractal nest, Example 4.26",
+          "url": "https://arxiv.org/abs/1603.00946"
+        }
+      ],
+      "comparison": "The circle radii form a geometric progression, and rotation in the seed plane does not change the set. This is the published self-similar nest family after adjoining its limiting origin. It is a deliberately non-novel control, with Hausdorff dimension one and countably many connected components.",
+      "candidateSpecificObservation": null,
+      "hybrid": false,
+      "classification": "Established family / non-novel control",
+      "historicalNoveltyConfidence": "none claimed; high confidence that the mechanism is established",
+      "exactEquivalenceToPublishedObject": "same concentric-nest family, up to adding the limiting origin",
+      "typeReduction": {
+        "originalTypes": 1,
+        "reducedTypes": 1,
+        "classes": [
+          [
+            "A"
+          ]
+        ],
+        "reducedRules": [
+          {
+            "types": [
+              "A"
+            ],
+            "distinctImages": 1
+          }
+        ],
+        "sufficientReduction": false,
+        "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+      }
+    },
+    {
+      "id": "RSL-07-001",
+      "name": "Alternating meridians 1",
+      "family": "alternating",
+      "configuration": "configurations/RSL-07-001.json",
+      "seedTypes": [
+        "circle"
+      ],
+      "constructionMode": "condensation",
+      "types": 2,
+      "maps": 4,
+      "contractionRange": [
+        0.26,
+        0.26
+      ],
+      "ruleHash": "43301bbbef3e7a1d76744d3d9d43c6df76c4248bf35613236760354d1d688602",
+      "queries": [
+        "\"self-similar\" \"alternating\" \"loops\" spatial fractal",
+        "\"graph-directed\" \"spline\" fractal loops"
+      ],
+      "nearestReferences": [
+        {
+          "title": "Counterwound Helical Lace recipe",
+          "url": "https://github.com/okwhynot-wtf/counterwound-helical-lace/blob/codex/helical-lace/counterwound-helical-lace/REPORT.txt"
+        },
+        {
+          "title": "Graph-directed constructions",
+          "url": "https://sites.math.unt.edu/~mauldin/papers/no67.pdf"
+        }
+      ],
+      "comparison": "Alternating frames and chirality are established recursive ingredients. Here the exact seed choices and directed transitions determine whether the apparent two-state alternation has any geometric content. In a heterogeneous hybrid, an ellipse and a knotted seed can prevent the simplest identical-state reduction, but do not establish historical novelty.",
+      "candidateSpecificObservation": null,
+      "hybrid": false,
+      "classification": "Variation or unverified combination of established mechanisms",
+      "historicalNoveltyConfidence": "low; exact recipe not located in this scoped search",
+      "exactEquivalenceToPublishedObject": "not determined",
+      "typeReduction": {
+        "originalTypes": 2,
+        "reducedTypes": 1,
+        "classes": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "reducedRules": [
+          {
+            "types": [
+              "A",
+              "B"
+            ],
+            "distinctImages": 2
+          }
+        ],
+        "sufficientReduction": true,
+        "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+      }
+    },
+    {
+      "id": "NOV-20261206-01-011",
+      "name": "Screw cascade · 01.011",
+      "family": "screw",
+      "configuration": "configurations/NOV-20261206-01-011.json",
+      "seedTypes": [
+        "torus-knot"
+      ],
+      "constructionMode": "condensation",
+      "types": 1,
+      "maps": 2,
+      "contractionRange": [
+        0.6419795940397307,
+        0.6419795940397308
+      ],
+      "ruleHash": "39881e4f71b7018ee316f0b74373a92ac179ea1913e1f25c0422cfa359246445",
+      "queries": [
+        "\"fractal\" \"screw\" \"loops\" iterated",
+        "\"fractal\" \"screw\" \"graph\" \"loops\""
+      ],
+      "nearestReferences": [
+        {
+          "title": "Counterwound Helical Lace recipe",
+          "url": "https://github.com/okwhynot-wtf/counterwound-helical-lace/blob/codex/helical-lace/counterwound-helical-lace/REPORT.txt"
+        },
+        {
+          "title": "Inhomogeneous attractors",
+          "url": "https://arxiv.org/abs/1301.1881"
+        }
+      ],
+      "comparison": "The comparison case already combines axial arrangement, reflection, unequal contractions and endpoint attachment. These retained-seed screw cascades use a different finite map set. A compact bounded attractor cannot have a genuine nonzero-pitch Euclidean screw symmetry, because repeated screw actions produce an unbounded orbit; the term here describes the contracting maps.",
+      "candidateSpecificObservation": null,
+      "hybrid": false,
+      "classification": "Variation or unverified combination of established mechanisms",
+      "historicalNoveltyConfidence": "low; exact recipe not located in this scoped search",
+      "exactEquivalenceToPublishedObject": "not determined",
+      "typeReduction": {
+        "originalTypes": 1,
+        "reducedTypes": 1,
+        "classes": [
+          [
+            "A"
+          ]
+        ],
+        "reducedRules": [
+          {
+            "types": [
+              "A"
+            ],
+            "distinctImages": 2
+          }
+        ],
+        "sufficientReduction": false,
+        "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+      }
+    },
+    {
+      "id": "RSL-09-001",
+      "name": "Linked nursery 1",
+      "family": "linked-pair-inside",
+      "configuration": "configurations/RSL-09-001.json",
+      "seedTypes": [
+        "circle",
+        "hopf-link"
+      ],
+      "constructionMode": "condensation",
+      "types": 2,
+      "maps": 3,
+      "contractionRange": [
+        0.2132,
+        0.26
+      ],
+      "ruleHash": "16eefe808ea964c1bd58effa294a03cb99018837fb1b5c61c29cb78d6f7c2644",
+      "queries": [
+        "fractal recursive Hopf link linked rings construction",
+        "fractal linked Hopf pairs recursive toroidal necklace contraction"
+      ],
+      "nearestReferences": [
+        {
+          "title": "Recursive double-torus Cantor construction",
+          "url": "https://arxiv.org/abs/2009.12427"
+        },
+        {
+          "title": "Nested Infinities coupled recipe",
+          "url": "https://github.com/okwhynot-wtf/upright-loops/blob/3e66787ca1862fbe2f1d1a9a937dd705618ad8b8/research/nested-infinities/construction/CONSTRUCTION.md"
+        }
+      ],
+      "comparison": "A retained Hopf pair reproduces its internal link under every invertible affine copy. That fact concerns two curves within one address, not all pairs of descendant copies. Unlike the nested solid-torus necklace mechanism, condensation retains earlier loop curves. Whether parent and descendant loops have additional protected linking remains unresolved.",
+      "candidateSpecificObservation": null,
+      "hybrid": false,
+      "classification": "Variation or unverified combination of established mechanisms",
+      "historicalNoveltyConfidence": "low; exact recipe not located in this scoped search",
+      "exactEquivalenceToPublishedObject": "not determined",
+      "typeReduction": {
+        "originalTypes": 2,
+        "reducedTypes": 2,
+        "classes": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ]
+        ],
+        "reducedRules": [
+          {
+            "types": [
+              "A"
+            ],
+            "distinctImages": 1
+          },
+          {
+            "types": [
+              "B"
+            ],
+            "distinctImages": 2
+          }
+        ],
+        "sufficientReduction": false,
+        "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+      }
+    },
+    {
+      "id": "RSL-10-001",
+      "name": "Linked exchange 1",
+      "family": "linked-exchange",
+      "configuration": "configurations/RSL-10-001.json",
+      "seedTypes": [
+        "circle"
+      ],
+      "constructionMode": "condensation",
+      "types": 2,
+      "maps": 4,
+      "contractionRange": [
+        0.221,
+        0.26
+      ],
+      "ruleHash": "186baba51301a1cd9f1681efe64002d46a535559c6616b290a403b1e601e178b",
+      "queries": [
+        "\"self-similar\" \"Hopf link\" iterated function system",
+        "\"recursive\" \"linked loops\" fractal mutual"
+      ],
+      "nearestReferences": [
+        {
+          "title": "Nested Infinities coupled recipe",
+          "url": "https://github.com/okwhynot-wtf/upright-loops/blob/3e66787ca1862fbe2f1d1a9a937dd705618ad8b8/research/nested-infinities/construction/CONSTRUCTION.md"
+        },
+        {
+          "title": "Three-dimensional self-similar knots",
+          "url": "https://archive.bridgesmathart.org/2010/bridges2010-103.pdf"
+        }
+      ],
+      "comparison": "The reference already supplies coupled recursive loop/rope states with protected linking witnesses. This recipe distinguishes the exchanged seeds, scale asymmetry and placements. Its root Hopf configuration is meaningful only for the appropriate circle seed; a family name does not certify that arbitrary replacement seeds form the same link.",
+      "candidateSpecificObservation": null,
+      "hybrid": false,
+      "classification": "Variation or unverified combination of established mechanisms",
+      "historicalNoveltyConfidence": "low; exact recipe not located in this scoped search",
+      "exactEquivalenceToPublishedObject": "not determined",
+      "typeReduction": {
+        "originalTypes": 2,
+        "reducedTypes": 2,
+        "classes": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ]
+        ],
+        "reducedRules": [
+          {
+            "types": [
+              "A"
+            ],
+            "distinctImages": 2
+          },
+          {
+            "types": [
+              "B"
+            ],
+            "distinctImages": 2
+          }
+        ],
+        "sufficientReduction": false,
+        "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+      }
+    },
+    {
+      "id": "RSL-11-020",
+      "name": "Unequal-scale relay 20",
+      "family": "unequal-scales",
+      "configuration": "configurations/RSL-11-020.json",
+      "seedTypes": [
+        "torus-knot"
+      ],
+      "constructionMode": "condensation",
+      "types": 3,
+      "maps": 6,
+      "contractionRange": [
+        0.3016,
+        0.5683999999999999
+      ],
+      "ruleHash": "4f6b5092f059708d0cf26da4a9e1a27848c88dda819e02cd55dba9b61b3ac9e5",
+      "queries": [
+        "\"self-similar\" \"spatial graph\" tetrahedron",
+        "\"inhomogeneous\" \"self-affine\" \"reflection\" fractal"
+      ],
+      "nearestReferences": [
+        {
+          "title": "Graph-directed constructions",
+          "url": "https://sites.math.unt.edu/~mauldin/papers/no67.pdf"
+        },
+        {
+          "title": "Counterwound Helical Lace recipe",
+          "url": "https://github.com/okwhynot-wtf/counterwound-helical-lace/blob/codex/helical-lace/counterwound-helical-lace/REPORT.txt"
+        }
+      ],
+      "comparison": "Unequal graph-directed weights and unequal-ratio spatial zippers are established. The candidate combines particular junction geometry and weights. The pressure-root bound is a geometric estimate conditional on its numerical norm checks, and does not classify the limiting topology.",
+      "candidateSpecificObservation": null,
+      "hybrid": false,
+      "classification": "Variation or unverified combination of established mechanisms",
+      "historicalNoveltyConfidence": "low; exact recipe not located in this scoped search",
+      "exactEquivalenceToPublishedObject": "not determined",
+      "typeReduction": {
+        "originalTypes": 3,
+        "reducedTypes": 3,
+        "classes": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "C"
+          ]
+        ],
+        "reducedRules": [
+          {
+            "types": [
+              "A"
+            ],
+            "distinctImages": 2
+          },
+          {
+            "types": [
+              "B"
+            ],
+            "distinctImages": 2
+          },
+          {
+            "types": [
+              "C"
+            ],
+            "distinctImages": 2
+          }
+        ],
+        "sufficientReduction": false,
+        "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+      }
+    },
+    {
+      "id": "RSL-12-005",
+      "name": "Broken orbit 5",
+      "family": "broken-symmetry",
+      "configuration": "configurations/RSL-12-005.json",
+      "seedTypes": [
+        "torus-knot"
+      ],
+      "constructionMode": "condensation",
+      "types": 4,
+      "maps": 8,
+      "contractionRange": [
+        0.2028,
+        0.26000000000000006
+      ],
+      "ruleHash": "4c48c669473eae8fbc3c771073e5cf85096b750259c252869d4d747f21977630",
+      "queries": [
+        "\"self-affine\" \"knots\" condensation",
+        "\"inhomogeneous\" \"self-affine\" \"reflection\" fractal"
+      ],
+      "nearestReferences": [
+        {
+          "title": "Inhomogeneous self-affine sets",
+          "url": "https://arxiv.org/abs/1807.08694"
+        },
+        {
+          "title": "Three-dimensional self-similar knots",
+          "url": "https://archive.bridgesmathart.org/2010/bridges2010-103.pdf"
+        }
+      ],
+      "comparison": "Anisotropic affine contraction of retained loops falls within established inhomogeneous self-affine theory. The candidate varies orientation, scale and chirality without imposing a global orbit. A distinct rendering or a different singular-value spectrum is not proof of a new topological family.",
+      "candidateSpecificObservation": null,
+      "hybrid": false,
+      "classification": "Variation or unverified combination of established mechanisms",
+      "historicalNoveltyConfidence": "low; exact recipe not located in this scoped search",
+      "exactEquivalenceToPublishedObject": "not determined",
+      "typeReduction": {
+        "originalTypes": 4,
+        "reducedTypes": 4,
+        "classes": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "C"
+          ],
+          [
+            "D"
+          ]
+        ],
+        "reducedRules": [
+          {
+            "types": [
+              "A"
+            ],
+            "distinctImages": 2
+          },
+          {
+            "types": [
+              "B"
+            ],
+            "distinctImages": 2
+          },
+          {
+            "types": [
+              "C"
+            ],
+            "distinctImages": 2
+          },
+          {
+            "types": [
+              "D"
+            ],
+            "distinctImages": 2
+          }
+        ],
+        "sufficientReduction": false,
+        "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+      }
+    },
+    {
+      "id": "SC-017",
+      "name": "Braided theta 4 · aligned 0.85",
+      "family": "edge-scaffold",
+      "configuration": "configurations/SC-017.json",
+      "seedTypes": [
+        "graph"
+      ],
+      "constructionMode": "replacement",
+      "types": 1,
+      "maps": 20,
+      "contractionRange": [
+        0.2792761631367054,
+        0.39091239427779734
+      ],
+      "ruleHash": "a1432616d8d1e62e8d1881c2ac16b4e242628d2aac8cec123b03d5cf3c613836",
+      "queries": [
+        "\"self similar\" \"theta\" \"loops\" graph replacement",
+        "\"spatial\" \"multizipper\" fractal"
+      ],
+      "nearestReferences": [
+        {
+          "title": "Graph-directed arcs and multizippers",
+          "url": "https://www.mathnet.ru/eng/smj921"
+        },
+        {
+          "title": "Segerman, fractal graphs by iterated substitution",
+          "url": "https://math.okstate.edu/people/segerman/papers/fractal_graphs.pdf"
+        },
+        {
+          "title": "Upright Loops",
+          "url": "https://okwhynot-wtf.github.io/upright-loops/"
+        }
+      ],
+      "comparison": "The source-port-to-edge replacement is closely related to zipper and graph-substitution constructions, and is directly inspired by Upright Loops. Its distinctive parameters are the multi-path spatial scaffold and roll pattern. Ideal endpoint formulas prove path-connectedness, but embedded loop survival, linking, contact classification and exact dimension are not established.",
+      "candidateSpecificObservation": "The seed has five polygonal paths between two ports, giving four abstract graph cycles. Height is 0.85, twist and roll are zero, and twenty edge maps replace the whole graph. The name “Braided theta” names the survey family; this aligned member has no imposed half-turn braid.",
+      "hybrid": false,
+      "classification": "Variation or unverified combination of established mechanisms",
+      "historicalNoveltyConfidence": "low; exact recipe not located in this scoped search",
+      "exactEquivalenceToPublishedObject": "not determined",
+      "typeReduction": {
+        "originalTypes": 1,
+        "reducedTypes": 1,
+        "classes": [
+          [
+            "scaffold"
+          ]
+        ],
+        "reducedRules": [
+          {
+            "types": [
+              "scaffold"
+            ],
+            "distinctImages": 20
+          }
+        ],
+        "sufficientReduction": false,
+        "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+      }
+    },
+    {
+      "id": "SC-035",
+      "name": "Junction bouquet 4 · aligned 0.85",
+      "family": "edge-scaffold",
+      "configuration": "configurations/SC-035.json",
+      "seedTypes": [
+        "graph"
+      ],
+      "constructionMode": "replacement",
+      "types": 1,
+      "maps": 16,
+      "contractionRange": [
+        0.49307707308290044,
+        0.49307707308290055
+      ],
+      "ruleHash": "f717541663b4d37264c72f8ad4f811aee98673556aa0edd4c28ba7a631578190",
+      "queries": [
+        "\"fractal\" \"bouquet\" \"port\" graph replacement",
+        "\"edge-to-trail\" \"self-similar\" graph"
+      ],
+      "nearestReferences": [
+        {
+          "title": "Graph-directed arcs and multizippers",
+          "url": "https://www.mathnet.ru/eng/smj921"
+        },
+        {
+          "title": "Segerman, fractal graphs by iterated substitution",
+          "url": "https://math.okstate.edu/people/segerman/papers/fractal_graphs.pdf"
+        },
+        {
+          "title": "Upright Loops",
+          "url": "https://okwhynot-wtf.github.io/upright-loops/"
+        }
+      ],
+      "comparison": "The source-port-to-edge replacement is closely related to zipper and graph-substitution constructions, and is directly inspired by Upright Loops. Its distinctive parameters are the multi-path spatial scaffold and roll pattern. Ideal endpoint formulas prove path-connectedness, but embedded loop survival, linking, contact classification and exact dimension are not established.",
+      "candidateSpecificObservation": "Four diamond loops share one junction, with source ports at two outer vertices. Sixteen maps replace the whole graph. Unlike the origin-fixed condensation bouquet, this is homogeneous edge replacement; the straight diamond loops are not asserted to remain in the limit.",
+      "hybrid": false,
+      "classification": "Variation or unverified combination of established mechanisms",
+      "historicalNoveltyConfidence": "low; exact recipe not located in this scoped search",
+      "exactEquivalenceToPublishedObject": "not determined",
+      "typeReduction": {
+        "originalTypes": 1,
+        "reducedTypes": 1,
+        "classes": [
+          [
+            "scaffold"
+          ]
+        ],
+        "reducedRules": [
+          {
+            "types": [
+              "scaffold"
+            ],
+            "distinctImages": 16
+          }
+        ],
+        "sufficientReduction": false,
+        "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+      }
+    },
+    {
+      "id": "NOV-20261206-05-007",
+      "name": "Hybrid Anchored bouquet · 05.007",
+      "family": "shared-vertex",
+      "configuration": "configurations/NOV-20261206-05-007.json",
+      "seedTypes": [
+        "circle",
+        "graph"
+      ],
+      "constructionMode": "condensation",
+      "types": 2,
+      "maps": 14,
+      "contractionRange": [
+        0.36657695831730963,
+        0.3665769583173097
+      ],
+      "ruleHash": "c626179d757e59c08c7961e0a78386861b80346a797eb2ae92077974b00d03a9",
+      "queries": [
+        "recursive fractal circle bouquet tetrahedral graph condensation"
+      ],
+      "nearestReferences": [
+        {
+          "title": "Hawaiian earring topology",
+          "url": "https://math.iisc.ac.in/~subhojoy/public_html/CannonConner.pdf"
+        },
+        {
+          "title": "Segerman, fractal graphs by iterated substitution",
+          "url": "https://math.okstate.edu/people/segerman/papers/fractal_graphs.pdf"
+        },
+        {
+          "title": "Graph-directed constructions",
+          "url": "https://sites.math.unt.edu/~mauldin/papers/no67.pdf"
+        }
+      ],
+      "comparison": "This hybrid adds a connected tetrahedral junction graph to the origin-fixed circle bouquet through a two-way type transition. Both seeds contain the common fixed origin. The retained set is path-connected with Hausdorff dimension one. This combines established shrinking-bouquet and graph-seed mechanisms; the exact intersection pattern has not been classified.",
+      "candidateSpecificObservation": null,
+      "hybrid": true,
+      "classification": "Variation or unverified combination of established mechanisms",
+      "historicalNoveltyConfidence": "low; exact recipe not located in this scoped search",
+      "exactEquivalenceToPublishedObject": "not determined",
+      "typeReduction": {
+        "originalTypes": 2,
+        "reducedTypes": 2,
+        "classes": [
+          [
+            "A"
+          ],
+          [
+            "T2"
+          ]
+        ],
+        "reducedRules": [
+          {
+            "types": [
+              "A"
+            ],
+            "distinctImages": 13
+          },
+          {
+            "types": [
+              "T2"
+            ],
+            "distinctImages": 1
+          }
+        ],
+        "sufficientReduction": false,
+        "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+      }
+    },
+    {
+      "id": "NOV-20261206-07-032",
+      "name": "Hybrid Anchored bouquet · 07.032",
+      "family": "shared-vertex",
+      "configuration": "configurations/NOV-20261206-07-032.json",
+      "seedTypes": [
+        "circle",
+        "hopf-link"
+      ],
+      "constructionMode": "condensation",
+      "types": 2,
+      "maps": 13,
+      "contractionRange": [
+        0.34260144852567465,
+        0.3426014485256747
+      ],
+      "ruleHash": "c33116b48a39993386d8304eccb8edadc1c5e6d8060d6227ac343f5e09e30197",
+      "queries": [
+        "fractal anchored bouquet Hopf link self similar"
+      ],
+      "nearestReferences": [
+        {
+          "title": "Hawaiian earring topology",
+          "url": "https://math.iisc.ac.in/~subhojoy/public_html/CannonConner.pdf"
+        },
+        {
+          "title": "Recursive double-torus Cantor construction",
+          "url": "https://arxiv.org/abs/2009.12427"
+        },
+        {
+          "title": "Inhomogeneous attractors",
+          "url": "https://arxiv.org/abs/1301.1881"
+        }
+      ],
+      "comparison": "This hybrid adds a Hopf-pair state to the anchored-circle state. The inserted link prevents the common connected-seed argument from certifying path-connectedness. All maps still fix the origin, however, so the homogeneous limit collapses and the retained Hausdorff dimension remains one. Internal Hopf linking survives invertible copies; global connectedness and inter-copy links remain unresolved.",
+      "candidateSpecificObservation": null,
+      "hybrid": true,
+      "classification": "Variation or unverified combination of established mechanisms",
+      "historicalNoveltyConfidence": "low; exact recipe not located in this scoped search",
+      "exactEquivalenceToPublishedObject": "not determined",
+      "typeReduction": {
+        "originalTypes": 2,
+        "reducedTypes": 2,
+        "classes": [
+          [
+            "A"
+          ],
+          [
+            "T2"
+          ]
+        ],
+        "reducedRules": [
+          {
+            "types": [
+              "A"
+            ],
+            "distinctImages": 12
+          },
+          {
+            "types": [
+              "T2"
+            ],
+            "distinctImages": 1
+          }
+        ],
+        "sufficientReduction": false,
+        "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+      }
+    },
+    {
+      "id": "NOV-20261206-08-029",
+      "name": "Hybrid Broken orbit · 08.029",
+      "family": "broken-symmetry",
+      "configuration": "configurations/NOV-20261206-08-029.json",
+      "seedTypes": [
+        "torus-knot",
+        "graph"
+      ],
+      "constructionMode": "condensation",
+      "types": 6,
+      "maps": 12,
+      "contractionRange": [
+        0.4946013650575653,
+        0.6341043141763658
+      ],
+      "ruleHash": "9d75543fce466e4fa6549d1404dbafb84d7a285253b9c444899bedf511a79e83",
+      "queries": [
+        "self affine recursive trefoil graph heterogeneous iterated function system"
+      ],
+      "nearestReferences": [
+        {
+          "title": "Inhomogeneous self-affine sets",
+          "url": "https://arxiv.org/abs/1807.08694"
+        },
+        {
+          "title": "Three-dimensional self-similar knots",
+          "url": "https://archive.bridgesmathart.org/2010/bridges2010-103.pdf"
+        },
+        {
+          "title": "Segerman, fractal graphs by iterated substitution",
+          "url": "https://math.okstate.edu/people/segerman/papers/fractal_graphs.pdf"
+        }
+      ],
+      "comparison": "Five trefoil states interact with an added tetrahedral junction-graph state through twelve anisotropic maps, including one orientation-reversing map. This is a concrete heterogeneous affine grammar, rather than merely a new orbit parameter. Its contact and linking behaviour need validation beyond the finite preview.",
+      "candidateSpecificObservation": null,
+      "hybrid": true,
+      "classification": "Variation or unverified combination of established mechanisms",
+      "historicalNoveltyConfidence": "low; exact recipe not located in this scoped search",
+      "exactEquivalenceToPublishedObject": "not determined",
+      "typeReduction": {
+        "originalTypes": 6,
+        "reducedTypes": 6,
+        "classes": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "C"
+          ],
+          [
+            "D"
+          ],
+          [
+            "E"
+          ],
+          [
+            "T6"
+          ]
+        ],
+        "reducedRules": [
+          {
+            "types": [
+              "A"
+            ],
+            "distinctImages": 2
+          },
+          {
+            "types": [
+              "B"
+            ],
+            "distinctImages": 3
+          },
+          {
+            "types": [
+              "C"
+            ],
+            "distinctImages": 2
+          },
+          {
+            "types": [
+              "D"
+            ],
+            "distinctImages": 2
+          },
+          {
+            "types": [
+              "E"
+            ],
+            "distinctImages": 2
+          },
+          {
+            "types": [
+              "T6"
+            ],
+            "distinctImages": 1
+          }
+        ],
+        "sufficientReduction": false,
+        "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+      }
+    },
+    {
+      "id": "RSL-01-020",
+      "name": "Mutual dipole 20",
+      "family": "mutual-pair",
+      "configuration": "configurations/RSL-01-020.json",
+      "seedTypes": [
+        "torus-knot"
+      ],
+      "constructionMode": "condensation",
+      "types": 2,
+      "maps": 4,
+      "contractionRange": [
+        0.5336,
+        0.58
+      ],
+      "ruleHash": "e52287a5587c476ad0c7049cab6f81034baef93d5ab933cb56829f5b58d37d1a",
+      "queries": [
+        "\"recursive\" \"trefoil\" \"two\" knots self-similar"
+      ],
+      "nearestReferences": [
+        {
+          "title": "Three-dimensional self-similar knots",
+          "url": "https://archive.bridgesmathart.org/2010/bridges2010-103.pdf"
+        },
+        {
+          "title": "Nested Infinities coupled recipe",
+          "url": "https://github.com/okwhynot-wtf/upright-loops/blob/3e66787ca1862fbe2f1d1a9a937dd705618ad8b8/research/nested-infinities/construction/CONSTRUCTION.md"
+        }
+      ],
+      "comparison": "The distinction to the reference is a small retained-seed graph-directed system rather than its connected port-matched 29/42-map loop/rope replacement. A type exchange alone is established machinery. Parent–descendant link persistence and distinctness of the type attractors require separate checks.",
+      "candidateSpecificObservation": "The circular Hopf motif has been replaced by two retained trefoils. Their common local recurrence reduces to one two-map system; their different root placements remain. A pair of trefoils in these positions is not automatically a Hopf link or a wild knot.",
+      "hybrid": false,
+      "classification": "Variation or unverified combination of established mechanisms",
+      "historicalNoveltyConfidence": "low; exact recipe not located in this scoped search",
+      "exactEquivalenceToPublishedObject": "not determined",
+      "typeReduction": {
+        "originalTypes": 2,
+        "reducedTypes": 1,
+        "classes": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "reducedRules": [
+          {
+            "types": [
+              "A",
+              "B"
+            ],
+            "distinctImages": 2
+          }
+        ],
+        "sufficientReduction": true,
+        "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+      }
+    },
+    {
+      "id": "NOV-20261206-08-010",
+      "name": "Hybrid Alternating meridians · 08.010",
+      "family": "alternating",
+      "configuration": "configurations/NOV-20261206-08-010.json",
+      "seedTypes": [
+        "graph"
+      ],
+      "constructionMode": "condensation",
+      "types": 2,
+      "maps": 2,
+      "contractionRange": [
+        0.4922735705319792,
+        0.51591797609094
+      ],
+      "ruleHash": "858763f50741d2851688495dcedd3009d4fd140f6ad6069ba6d4e21f386e1f0d",
+      "queries": [
+        "graph directed fractal alternating graph two maps period two"
+      ],
+      "nearestReferences": [
+        {
+          "title": "Graph-directed constructions",
+          "url": "https://sites.math.unt.edu/~mauldin/papers/no67.pdf"
+        },
+        {
+          "title": "Segerman, fractal graphs by iterated substitution",
+          "url": "https://math.okstate.edu/people/segerman/papers/fractal_graphs.pdf"
+        },
+        {
+          "title": "Inhomogeneous attractors",
+          "url": "https://arxiv.org/abs/1301.1881"
+        }
+      ],
+      "comparison": "The final seeds are both tetrahedral junction graphs. Each type now has exactly one outgoing map, forming a deterministic two-cycle. Composing two steps gives one contraction per state, so the homogeneous states are singletons. Retaining the graph images gives Hausdorff dimension one. This is a useful collapse control; branching disappeared during grammar mutation.",
+      "candidateSpecificObservation": null,
+      "hybrid": true,
+      "classification": "Variation or unverified combination of established mechanisms",
+      "historicalNoveltyConfidence": "low; exact recipe not located in this scoped search",
+      "exactEquivalenceToPublishedObject": "not determined",
+      "typeReduction": {
+        "originalTypes": 2,
+        "reducedTypes": 2,
+        "classes": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ]
+        ],
+        "reducedRules": [
+          {
+            "types": [
+              "A"
+            ],
+            "distinctImages": 1
+          },
+          {
+            "types": [
+              "B"
+            ],
+            "distinctImages": 1
+          }
+        ],
+        "sufficientReduction": false,
+        "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+      }
+    },
+    {
+      "id": "NOV-20261206-06-026",
+      "name": "Hybrid Pentagonal crown · 06.026",
+      "family": "pentagonal",
+      "configuration": "configurations/NOV-20261206-06-026.json",
+      "seedTypes": [
+        "spline",
+        "graph"
+      ],
+      "constructionMode": "condensation",
+      "types": 7,
+      "maps": 14,
+      "contractionRange": [
+        0.5523431933717802,
+        0.5523431933717802
+      ],
+      "ruleHash": "de17e2dcf200828c0a31e4caf44d61551b42a04f85f5ab5941802d2aef3e0a10",
+      "queries": [
+        "recursive fractal closed spline spatial graph cyclic substitution"
+      ],
+      "nearestReferences": [
+        {
+          "title": "Graph-directed constructions",
+          "url": "https://sites.math.unt.edu/~mauldin/papers/no67.pdf"
+        },
+        {
+          "title": "Segerman, fractal graphs by iterated substitution",
+          "url": "https://math.okstate.edu/people/segerman/papers/fractal_graphs.pdf"
+        },
+        {
+          "title": "Inhomogeneous attractors",
+          "url": "https://arxiv.org/abs/1301.1881"
+        }
+      ],
+      "comparison": "The final object has six closed spline states plus one junction-graph state, with a fourteen-map directed grammar. It is a descendant of the pentagonal family but now has six root placements and no certified cyclic symmetry. The extra graph state breaks the simplest equal-state reduction. Its actual spline/graph contacts, rather than the inherited name, are the principal unresolved structural feature.",
+      "candidateSpecificObservation": null,
+      "hybrid": true,
+      "classification": "Variation or unverified combination of established mechanisms",
+      "historicalNoveltyConfidence": "low; exact recipe not located in this scoped search",
+      "exactEquivalenceToPublishedObject": "not determined",
+      "typeReduction": {
+        "originalTypes": 7,
+        "reducedTypes": 7,
+        "classes": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "C"
+          ],
+          [
+            "D"
+          ],
+          [
+            "E"
+          ],
+          [
+            "F"
+          ],
+          [
+            "T7"
+          ]
+        ],
+        "reducedRules": [
+          {
+            "types": [
+              "A"
+            ],
+            "distinctImages": 2
+          },
+          {
+            "types": [
+              "B"
+            ],
+            "distinctImages": 2
+          },
+          {
+            "types": [
+              "C"
+            ],
+            "distinctImages": 2
+          },
+          {
+            "types": [
+              "D"
+            ],
+            "distinctImages": 2
+          },
+          {
+            "types": [
+              "E"
+            ],
+            "distinctImages": 2
+          },
+          {
+            "types": [
+              "F"
+            ],
+            "distinctImages": 3
+          },
+          {
+            "types": [
+              "T7"
+            ],
+            "distinctImages": 1
+          }
+        ],
+        "sufficientReduction": false,
+        "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+      }
+    }
+  ]
+}

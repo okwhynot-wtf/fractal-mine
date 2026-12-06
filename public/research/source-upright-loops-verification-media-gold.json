@@ -1,0 +1,70 @@
+{
+  "schema": "threaded-loops-public-media-v1",
+  "status": "PASS",
+  "release_tag": "gold-lighting-2026-11-23",
+  "release_assets": [
+    {
+      "file": "Threaded-Loops-Gold-Lighting-9x16.mp4",
+      "sha256": "6af3234bd7d25b48473aa128252844d322d00cc4c3611065cbcd3ef8d7f15de0",
+      "bytes": 34744125,
+      "width": 810,
+      "height": 1440,
+      "fps": 24,
+      "frames": 1584,
+      "duration_seconds": 66,
+      "audio": false,
+      "derivation": "Byte-identical approved gold-lighting master; no re-encoding."
+    },
+    {
+      "file": "Threaded-Loops-Gold-Lighting-web.mp4",
+      "sha256": "1b51bc76e816c76190182c226932d9fb7bedc6347211335bee78073e6d415971",
+      "bytes": 17991557,
+      "width": 720,
+      "height": 1280,
+      "fps": 24,
+      "frames": 1584,
+      "duration_seconds": 66,
+      "audio": false,
+      "derivation": "Lanczos resize of approved master; H.264 CRF22, slow preset, yuv420p, faststart. No crop, retiming, overlays or audio."
+    }
+  ],
+  "poster": {
+    "file": "site/assets/media/threaded-gold.jpg",
+    "sha256": "6f0f65fb2e4f0d8166f8c3adc0382f15f41bb19a4570cd70874c26888b70a936",
+    "bytes": 115006,
+    "width": 810,
+    "height": 1440,
+    "format": "JPEG",
+    "quality": 90,
+    "source_frame": "frame-00000.png",
+    "source_frame_sha256": "e478ed303815c7b9bc2642dd041d1f868a253533bd3fb24d00edde93fdf75de4",
+    "derivation": "Actual first source PNG frame, JPEG conversion only; no crop, resize or added titles."
+  },
+  "source_validation": {
+    "media_validation_sha256": "8f2bba66163a4d00569dacd3d54f355fa35ab17e055cc3a78aaa9e4909888380",
+    "render_receipt_sha256": "dec053d8b6cf8b9ffa398ff0f2286df7b50777e52daf13ceabf0debd13baae82",
+    "all_1584_source_frames_decoded": true,
+    "recipe_file_sha256": "f004d213fa0466e1bd1b5fc367a113a4a6010c7619875874163a8f243eeea173",
+    "adaptive_scene_sha256": "3f5aedffaf6dfccb1ca8be093479614bc2ab41d7f8096d12ebf8f3aac85d922b",
+    "capsules": 6525,
+    "description": "Finite fixed adaptive opaque capsule solid, unified gold material, spatial studio-light emphasis, corrected perspective camera."
+  },
+  "web_validation": {
+    "all_passed": true,
+    "decoded_frames": 1584,
+    "unique_frames": 1584,
+    "unique_geometry_samples": 1584,
+    "empty_geometry_frames": 0,
+    "identical_geometry_transitions": 0,
+    "minimum_geometry_mean_absolute_change_0_255": 0.9950549121704522,
+    "geometry_measurement": "Image-only x44:676,y4:1132 every4pixels; ticker excluded.",
+    "duration_from_frames_seconds": 66.0,
+    "reported_duration_seconds": 66.0,
+    "dimensions": [
+      720,
+      1280
+    ],
+    "fps": 24.0
+  },
+  "rights": "Original film and poster: CC BY 4.0; release licensing follows repository CONTENT-LICENSE.md."
+}

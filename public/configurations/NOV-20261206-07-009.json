@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "id": "NOV-20261206-07-009",
+  "name": "Hybrid Mutual dipole · 07.009",
+  "family": "mutual-pair",
+  "experiment": 1,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "torus-knot",
+        "p": 2,
+        "q": 3,
+        "majorRadius": 0.72,
+        "minorRadius": 0.28
+      },
+      "color": "#efc879"
+    },
+    {
+      "id": "B",
+      "label": "Loop B",
+      "seed": {
+        "type": "torus-knot",
+        "p": 2,
+        "q": 3,
+        "majorRadius": 0.72,
+        "minorRadius": 0.28
+      },
+      "color": "#74d8cf"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-B-1",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        -0.4221720587941117,
+        0,
+        -0.3530587617635783,
+        0,
+        0.5503451067144052,
+        0,
+        0.3530587617635783,
+        0,
+        -0.4221720587941117
+      ],
+      "translation": [
+        -0.6862196686975658,
+        0,
+        0.18
+      ]
+    },
+    {
+      "id": "B-A-2",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        -0.45888267260229526,
+        -2.3498493614385547e-17,
+        0.38375952365606336,
+        0.38375952365606336,
+        -2.8098459809329185e-17,
+        0.45888267260229526,
+        0,
+        0.5982012029504403,
+        3.662925942196765e-17
+      ],
+      "translation": [
+        0.6862196686975658,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "B-A-3",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        -0.4221720587941117,
+        0,
+        -0.3530587617635783,
+        0,
+        0.5503451067144052,
+        0,
+        0.3530587617635783,
+        0,
+        -0.4221720587941117
+      ],
+      "translation": [
+        -0.6862196686975658,
+        0,
+        0.18
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "B",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        6.123233995736766e-17,
+        -1,
+        0,
+        1,
+        6.123233995736766e-17
+      ],
+      "translation": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.5982012029504403,
+    "twist": 2.4451113107337954,
+    "offset": 1.1436994478292763,
+    "count": 2,
+    "anisotropy": 0,
+    "seedType": "torus-knot",
+    "arrangement": "cyclic",
+    "id": "NOV-20261206-07-009"
+  },
+  "actualSeedTypes": [
+    "torus-knot"
+  ],
+  "parameterNotes": [
+    "The parameters summarize the ancestral family and latest scalar perturbations; the explicit matrices and seeds define this hybrid."
+  ],
+  "symmetry": {
+    "label": "No global symmetry certified after graph mutation",
+    "status": "unresolved",
+    "order": 1
+  },
+  "notes": [
+    "A graph-mutated descendant of mutual-pair; its current type equations are authoritative.",
+    "Added, removed or redirected maps and heterogeneous seeds can invalidate properties of the original family. Convergence and topology must be checked on this configuration.",
+    "Affine maps retain their strict contraction; no global embedding or inter-copy separation is inferred."
+  ],
+  "grammarMutated": true,
+  "mutationHistory": [
+    {
+      "id": "NOV-20261206-07-009",
+      "parent": "RSL-01-020",
+      "operations": [
+        "remove-edge"
+      ]
+    }
+  ],
+  "lastMutation": {
+    "operations": [
+      "remove-edge"
+    ],
+    "parent": "RSL-01-020"
+  }
+}

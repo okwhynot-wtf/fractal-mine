@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "id": "NOV-20261206-04-019",
+  "name": "Hybrid Linked nursery · 04.019",
+  "family": "linked-pair-inside",
+  "experiment": 9,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "circle",
+        "radius": 1.65
+      },
+      "color": "#efc879"
+    },
+    {
+      "id": "B",
+      "label": "Loop B",
+      "seed": {
+        "type": "hopf-link",
+        "radius": 0.55
+      },
+      "color": "#74d8cf"
+    },
+    {
+      "id": "T3",
+      "label": "Hybrid T3",
+      "seed": {
+        "type": "circle",
+        "radius": 1
+      },
+      "color": "#c9aeef"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-B-0",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        0.45987301031127575,
+        0,
+        0,
+        0,
+        0.30687018002375505,
+        -0.3425111359137728,
+        0,
+        0.3425111359137728,
+        0.30687018002375505
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "B-A-1",
+      "from": "B",
+      "to": "B",
+      "matrix": [
+        0.25163354761947915,
+        0,
+        -0.2808591314492937,
+        0,
+        0.3770958684552461,
+        0,
+        0.2808591314492937,
+        0,
+        0.25163354761947915
+      ],
+      "translation": [
+        0.4559996915319935,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "B-A-2",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        0.25163354761947915,
+        0,
+        0.2808591314492937,
+        0,
+        0.3770958684552461,
+        0,
+        -0.2808591314492937,
+        0,
+        0.25163354761947915
+      ],
+      "translation": [
+        -0.4559996915319935,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "new-type-in-NOV-20261206-01-038",
+      "from": "B",
+      "to": "T3",
+      "matrix": [
+        0.22194488117936878,
+        0,
+        0.2477223213969773,
+        0,
+        0.3326046884817342,
+        0,
+        -0.2477223213969773,
+        0,
+        0.22194488117936878
+      ],
+      "translation": [
+        -0.42184470533006463,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "new-type-out-NOV-20261206-01-038",
+      "from": "T3",
+      "to": "B",
+      "matrix": [
+        0.25163354761947915,
+        0,
+        0.2808591314492937,
+        0,
+        0.3770958684552461,
+        0,
+        -0.2808591314492937,
+        0,
+        0.25163354761947915
+      ],
+      "translation": [
+        -0.4559996915319935,
+        0,
+        0
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.4594524757703767,
+    "twist": 0.543491403185919,
+    "offset": 0.6400995965860784,
+    "count": 2,
+    "anisotropy": 0,
+    "seedType": "spline",
+    "arrangement": "cyclic",
+    "id": "NOV-20261206-01-038",
+    "requestedSeedType": "circle"
+  },
+  "actualSeedTypes": [
+    "circle",
+    "hopf-link"
+  ],
+  "parameterNotes": [
+    "The parameters summarize the ancestral family and latest scalar perturbations; the explicit matrices and seeds define this hybrid."
+  ],
+  "symmetry": {
+    "label": "No global symmetry certified after graph mutation",
+    "status": "unresolved",
+    "order": 1
+  },
+  "notes": [
+    "A graph-mutated descendant of linked-pair-inside; its current type equations are authoritative.",
+    "Added, removed or redirected maps and heterogeneous seeds can invalidate properties of the original family. Convergence and topology must be checked on this configuration.",
+    "Affine maps retain their strict contraction; no global embedding or inter-copy separation is inferred."
+  ],
+  "grammarMutated": true,
+  "mutationHistory": [
+    {
+      "id": "NOV-20261206-01-038",
+      "parent": "RSL-09-013",
+      "operations": [
+        "add-type"
+      ]
+    },
+    {
+      "id": "NOV-20261206-04-019",
+      "parent": "NOV-20261206-01-038",
+      "operations": [
+        "rewire"
+      ]
+    }
+  ],
+  "lastMutation": {
+    "operations": [
+      "rewire"
+    ],
+    "parent": "NOV-20261206-01-038"
+  }
+}

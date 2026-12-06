@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "id": "NOV-20261206-08-038",
+  "name": "Hybrid Screw cascade · 08.038",
+  "family": "screw",
+  "experiment": 8,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "spline",
+        "closed": true,
+        "points": [
+          [
+            1.16,
+            0,
+            0
+          ],
+          [
+            0.6271067811865475,
+            0.7071067811865475,
+            0.22
+          ],
+          [
+            6.123233995736766e-17,
+            1,
+            2.694222958124177e-17
+          ],
+          [
+            -0.7871067811865475,
+            0.7071067811865476,
+            -0.22
+          ],
+          [
+            -0.84,
+            1.2246467991473532e-16,
+            -5.388445916248354e-17
+          ],
+          [
+            -0.7871067811865475,
+            -0.7071067811865475,
+            0.22
+          ],
+          [
+            -1.8369701987210297e-16,
+            -1,
+            8.08266887437253e-17
+          ],
+          [
+            0.6271067811865474,
+            -0.7071067811865477,
+            -0.22
+          ]
+        ]
+      },
+      "color": "#efc879"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-A-0",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        -0.08157358681024998,
+        -0.2176811450419557,
+        0.09203411197089711,
+        0.2363373831475854,
+        -0.07513424895182949,
+        0.03176625095181835,
+        0,
+        0.09736206892730621,
+        0.23028294828825788
+      ],
+      "translation": [
+        0.8113910078071058,
+        0,
+        -0.36512595351319765
+      ]
+    },
+    {
+      "id": "A-A-2",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        0.24546097107487022,
+        0.04377240423442925,
+        -0.018506675678182285,
+        -0.04752389311830106,
+        0.22608452600713339,
+        -0.09558700445744758,
+        0,
+        0.09736206892730621,
+        0.23028294828825788
+      ],
+      "translation": [
+        -0.40569550390355325,
+        -0.7026852251632113,
+        0.36512595351319765
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.25001921673770994,
+    "twist": 1.9031504915237913,
+    "offset": 0.8113910078071058,
+    "count": 3,
+    "anisotropy": 0,
+    "seedType": "spline",
+    "arrangement": "cyclic",
+    "id": "NOV-20261206-08-038"
+  },
+  "actualSeedTypes": [
+    "spline"
+  ],
+  "parameterNotes": [
+    "The parameters summarize the ancestral family and latest scalar perturbations; the explicit matrices and seeds define this hybrid."
+  ],
+  "symmetry": {
+    "label": "No global symmetry certified after graph mutation",
+    "status": "unresolved",
+    "order": 1
+  },
+  "notes": [
+    "A graph-mutated descendant of screw; its current type equations are authoritative.",
+    "Added, removed or redirected maps and heterogeneous seeds can invalidate properties of the original family. Convergence and topology must be checked on this configuration.",
+    "Affine maps retain their strict contraction; no global embedding or inter-copy separation is inferred."
+  ],
+  "grammarMutated": true,
+  "mutationHistory": [
+    {
+      "id": "NOV-20261206-08-038",
+      "parent": "RSL-08-004",
+      "operations": [
+        "remove-edge"
+      ]
+    }
+  ],
+  "lastMutation": {
+    "operations": [
+      "remove-edge"
+    ],
+    "parent": "RSL-08-004"
+  }
+}

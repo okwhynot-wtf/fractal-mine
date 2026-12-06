@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "id": "NOV-20261206-07-006",
+  "name": "Screw cascade · 07.006",
+  "family": "screw",
+  "experiment": 8,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "torus-knot",
+        "p": 2,
+        "q": 3,
+        "majorRadius": 0.72,
+        "minorRadius": 0.28
+      },
+      "color": "#efc879"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-A-0",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        -0.006426689900345266,
+        -0.24617232730427058,
+        0.10407999062523682,
+        0.2672703858996546,
+        -0.005919373387760314,
+        0.0025026709275242,
+        0,
+        0.10411007545055789,
+        0.24624348460762294
+      ],
+      "translation": [
+        1.0847191947698593,
+        0,
+        -0.732185456469655
+      ]
+    },
+    {
+      "id": "A-A-1",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        -0.2672703858996546,
+        0.005919373387760298,
+        -0.0025026709275241935,
+        -0.00642668990034525,
+        -0.24617232730427058,
+        0.10407999062523682,
+        0,
+        0.10411007545055789,
+        0.24624348460762294
+      ],
+      "translation": [
+        6.641989449243013e-17,
+        1.0847191947698593,
+        -0.24406181882321837
+      ]
+    },
+    {
+      "id": "A-A-2",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        0.0064266899003452334,
+        0.24617232730427058,
+        -0.10407999062523682,
+        -0.2672703858996546,
+        0.005919373387760283,
+        -0.002502670927524187,
+        0,
+        0.10411007545055789,
+        0.24624348460762294
+      ],
+      "translation": [
+        -1.0847191947698593,
+        1.3283978898486025e-16,
+        0.24406181882321837
+      ]
+    },
+    {
+      "id": "A-A-3",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        0.2672703858996546,
+        -0.005919373387760269,
+        0.002502670927524181,
+        0.006426689900345217,
+        0.24617232730427058,
+        -0.10407999062523682,
+        0,
+        0.10411007545055789,
+        0.24624348460762294
+      ],
+      "translation": [
+        -1.9925968347729038e-16,
+        -1.0847191947698593,
+        0.732185456469655
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.2673476416990161,
+    "twist": 1.5948373431063594,
+    "offset": 1.0847191947698593,
+    "count": 4,
+    "anisotropy": 0,
+    "seedType": "torus-knot",
+    "arrangement": "cyclic",
+    "id": "NOV-20261206-07-006"
+  },
+  "actualSeedTypes": [
+    "torus-knot"
+  ],
+  "parameterNotes": [],
+  "symmetry": {
+    "label": "Screw-similarity recurrence",
+    "status": "not a global Euclidean screw symmetry",
+    "order": 1
+  },
+  "notes": [
+    "A bounded nonempty set cannot have a nonzero translation as an exact symmetry. Here “screw” names the rotation-plus-axial-translation maps followed by contraction.",
+    "Topology statements about retained seeds do not automatically apply to the homogeneous replacement attractor."
+  ],
+  "lastMutation": {
+    "operations": [],
+    "parent": "RSL-08-005"
+  }
+}

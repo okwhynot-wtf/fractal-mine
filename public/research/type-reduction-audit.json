@@ -1,0 +1,639 @@
+{
+  "generatedFrom": "2026-12-06T12:35:25.416Z",
+  "shortlist": [
+    {
+      "id": "RSL-01-001",
+      "name": "Mutual dipole 1",
+      "originalTypes": 2,
+      "reducedTypes": 1,
+      "classes": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "reducedRules": [
+        {
+          "types": [
+            "A",
+            "B"
+          ],
+          "distinctImages": 2
+        }
+      ],
+      "sufficientReduction": true,
+      "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+    },
+    {
+      "id": "RSL-02-016",
+      "name": "Triadic relay 16",
+      "originalTypes": 3,
+      "reducedTypes": 1,
+      "classes": [
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      "reducedRules": [
+        {
+          "types": [
+            "A",
+            "B",
+            "C"
+          ],
+          "distinctImages": 2
+        }
+      ],
+      "sufficientReduction": true,
+      "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+    },
+    {
+      "id": "RSL-03-005",
+      "name": "Tetrahedral relay 5",
+      "originalTypes": 4,
+      "reducedTypes": 1,
+      "classes": [
+        [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      ],
+      "reducedRules": [
+        {
+          "types": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "distinctImages": 4
+        }
+      ],
+      "sufficientReduction": true,
+      "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+    },
+    {
+      "id": "RSL-04-016",
+      "name": "Pentagonal crown 16",
+      "originalTypes": 5,
+      "reducedTypes": 1,
+      "classes": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ]
+      ],
+      "reducedRules": [
+        {
+          "types": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "distinctImages": 2
+        }
+      ],
+      "sufficientReduction": true,
+      "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+    },
+    {
+      "id": "SYM-D12",
+      "name": "Reflected bouquet · 12",
+      "originalTypes": 1,
+      "reducedTypes": 1,
+      "classes": [
+        [
+          "A"
+        ]
+      ],
+      "reducedRules": [
+        {
+          "types": [
+            "A"
+          ],
+          "distinctImages": 24
+        }
+      ],
+      "sufficientReduction": false,
+      "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+    },
+    {
+      "id": "RSL-06-019",
+      "name": "Concentric shells 19",
+      "originalTypes": 1,
+      "reducedTypes": 1,
+      "classes": [
+        [
+          "A"
+        ]
+      ],
+      "reducedRules": [
+        {
+          "types": [
+            "A"
+          ],
+          "distinctImages": 1
+        }
+      ],
+      "sufficientReduction": false,
+      "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+    },
+    {
+      "id": "RSL-07-001",
+      "name": "Alternating meridians 1",
+      "originalTypes": 2,
+      "reducedTypes": 1,
+      "classes": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "reducedRules": [
+        {
+          "types": [
+            "A",
+            "B"
+          ],
+          "distinctImages": 2
+        }
+      ],
+      "sufficientReduction": true,
+      "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+    },
+    {
+      "id": "NOV-20261206-01-011",
+      "name": "Screw cascade · 01.011",
+      "originalTypes": 1,
+      "reducedTypes": 1,
+      "classes": [
+        [
+          "A"
+        ]
+      ],
+      "reducedRules": [
+        {
+          "types": [
+            "A"
+          ],
+          "distinctImages": 2
+        }
+      ],
+      "sufficientReduction": false,
+      "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+    },
+    {
+      "id": "RSL-09-001",
+      "name": "Linked nursery 1",
+      "originalTypes": 2,
+      "reducedTypes": 2,
+      "classes": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "reducedRules": [
+        {
+          "types": [
+            "A"
+          ],
+          "distinctImages": 1
+        },
+        {
+          "types": [
+            "B"
+          ],
+          "distinctImages": 2
+        }
+      ],
+      "sufficientReduction": false,
+      "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+    },
+    {
+      "id": "RSL-10-001",
+      "name": "Linked exchange 1",
+      "originalTypes": 2,
+      "reducedTypes": 2,
+      "classes": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "reducedRules": [
+        {
+          "types": [
+            "A"
+          ],
+          "distinctImages": 2
+        },
+        {
+          "types": [
+            "B"
+          ],
+          "distinctImages": 2
+        }
+      ],
+      "sufficientReduction": false,
+      "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+    },
+    {
+      "id": "RSL-11-020",
+      "name": "Unequal-scale relay 20",
+      "originalTypes": 3,
+      "reducedTypes": 3,
+      "classes": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "reducedRules": [
+        {
+          "types": [
+            "A"
+          ],
+          "distinctImages": 2
+        },
+        {
+          "types": [
+            "B"
+          ],
+          "distinctImages": 2
+        },
+        {
+          "types": [
+            "C"
+          ],
+          "distinctImages": 2
+        }
+      ],
+      "sufficientReduction": false,
+      "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+    },
+    {
+      "id": "RSL-12-005",
+      "name": "Broken orbit 5",
+      "originalTypes": 4,
+      "reducedTypes": 4,
+      "classes": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ],
+        [
+          "C"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "reducedRules": [
+        {
+          "types": [
+            "A"
+          ],
+          "distinctImages": 2
+        },
+        {
+          "types": [
+            "B"
+          ],
+          "distinctImages": 2
+        },
+        {
+          "types": [
+            "C"
+          ],
+          "distinctImages": 2
+        },
+        {
+          "types": [
+            "D"
+          ],
+          "distinctImages": 2
+        }
+      ],
+      "sufficientReduction": false,
+      "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+    },
+    {
+      "id": "SC-017",
+      "name": "Braided theta 4 · aligned 0.85",
+      "originalTypes": 1,
+      "reducedTypes": 1,
+      "classes": [
+        [
+          "scaffold"
+        ]
+      ],
+      "reducedRules": [
+        {
+          "types": [
+            "scaffold"
+          ],
+          "distinctImages": 20
+        }
+      ],
+      "sufficientReduction": false,
+      "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+    },
+    {
+      "id": "SC-035",
+      "name": "Junction bouquet 4 · aligned 0.85",
+      "originalTypes": 1,
+      "reducedTypes": 1,
+      "classes": [
+        [
+          "scaffold"
+        ]
+      ],
+      "reducedRules": [
+        {
+          "types": [
+            "scaffold"
+          ],
+          "distinctImages": 16
+        }
+      ],
+      "sufficientReduction": false,
+      "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+    },
+    {
+      "id": "NOV-20261206-05-007",
+      "name": "Hybrid Anchored bouquet · 05.007",
+      "originalTypes": 2,
+      "reducedTypes": 2,
+      "classes": [
+        [
+          "A"
+        ],
+        [
+          "T2"
+        ]
+      ],
+      "reducedRules": [
+        {
+          "types": [
+            "A"
+          ],
+          "distinctImages": 13
+        },
+        {
+          "types": [
+            "T2"
+          ],
+          "distinctImages": 1
+        }
+      ],
+      "sufficientReduction": false,
+      "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+    },
+    {
+      "id": "NOV-20261206-07-032",
+      "name": "Hybrid Anchored bouquet · 07.032",
+      "originalTypes": 2,
+      "reducedTypes": 2,
+      "classes": [
+        [
+          "A"
+        ],
+        [
+          "T2"
+        ]
+      ],
+      "reducedRules": [
+        {
+          "types": [
+            "A"
+          ],
+          "distinctImages": 12
+        },
+        {
+          "types": [
+            "T2"
+          ],
+          "distinctImages": 1
+        }
+      ],
+      "sufficientReduction": false,
+      "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+    },
+    {
+      "id": "NOV-20261206-08-029",
+      "name": "Hybrid Broken orbit · 08.029",
+      "originalTypes": 6,
+      "reducedTypes": 6,
+      "classes": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ],
+        [
+          "C"
+        ],
+        [
+          "D"
+        ],
+        [
+          "E"
+        ],
+        [
+          "T6"
+        ]
+      ],
+      "reducedRules": [
+        {
+          "types": [
+            "A"
+          ],
+          "distinctImages": 2
+        },
+        {
+          "types": [
+            "B"
+          ],
+          "distinctImages": 3
+        },
+        {
+          "types": [
+            "C"
+          ],
+          "distinctImages": 2
+        },
+        {
+          "types": [
+            "D"
+          ],
+          "distinctImages": 2
+        },
+        {
+          "types": [
+            "E"
+          ],
+          "distinctImages": 2
+        },
+        {
+          "types": [
+            "T6"
+          ],
+          "distinctImages": 1
+        }
+      ],
+      "sufficientReduction": false,
+      "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+    },
+    {
+      "id": "RSL-01-020",
+      "name": "Mutual dipole 20",
+      "originalTypes": 2,
+      "reducedTypes": 1,
+      "classes": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "reducedRules": [
+        {
+          "types": [
+            "A",
+            "B"
+          ],
+          "distinctImages": 2
+        }
+      ],
+      "sufficientReduction": true,
+      "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+    },
+    {
+      "id": "NOV-20261206-08-010",
+      "name": "Hybrid Alternating meridians · 08.010",
+      "originalTypes": 2,
+      "reducedTypes": 2,
+      "classes": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "reducedRules": [
+        {
+          "types": [
+            "A"
+          ],
+          "distinctImages": 1
+        },
+        {
+          "types": [
+            "B"
+          ],
+          "distinctImages": 1
+        }
+      ],
+      "sufficientReduction": false,
+      "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+    },
+    {
+      "id": "NOV-20261206-06-026",
+      "name": "Hybrid Pentagonal crown · 06.026",
+      "originalTypes": 7,
+      "reducedTypes": 7,
+      "classes": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ],
+        [
+          "C"
+        ],
+        [
+          "D"
+        ],
+        [
+          "E"
+        ],
+        [
+          "F"
+        ],
+        [
+          "T7"
+        ]
+      ],
+      "reducedRules": [
+        {
+          "types": [
+            "A"
+          ],
+          "distinctImages": 2
+        },
+        {
+          "types": [
+            "B"
+          ],
+          "distinctImages": 2
+        },
+        {
+          "types": [
+            "C"
+          ],
+          "distinctImages": 2
+        },
+        {
+          "types": [
+            "D"
+          ],
+          "distinctImages": 2
+        },
+        {
+          "types": [
+            "E"
+          ],
+          "distinctImages": 2
+        },
+        {
+          "types": [
+            "F"
+          ],
+          "distinctImages": 3
+        },
+        {
+          "types": [
+            "T7"
+          ],
+          "distinctImages": 1
+        }
+      ],
+      "sufficientReduction": false,
+      "scope": "Exact equality of stored numeric seed/map descriptions, with union duplicates removed and target blocks refined. Under contraction, uniqueness proves equal type attractors inside each block. Distinct initial placements are preserved; missed equivalences and floating representations of algebraically equal formulas remain possible."
+    }
+  ],
+  "interpretation": "Sufficient type identifications only; no full topological classification or global affine-conjugacy search."
+}

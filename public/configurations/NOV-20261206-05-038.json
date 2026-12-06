@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "id": "NOV-20261206-05-038",
+  "name": "Hybrid Triadic relay · 05.038",
+  "family": "mutual-triad",
+  "experiment": 2,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "torus-knot",
+        "p": 2,
+        "q": 3,
+        "majorRadius": 0.72,
+        "minorRadius": 0.28
+      },
+      "color": "#efc879"
+    },
+    {
+      "id": "B",
+      "label": "Loop B",
+      "seed": {
+        "type": "torus-knot",
+        "p": 2,
+        "q": 3,
+        "majorRadius": 0.72,
+        "minorRadius": 0.28
+      },
+      "color": "#74d8cf"
+    },
+    {
+      "id": "C",
+      "label": "Loop C",
+      "seed": {
+        "type": "torus-knot",
+        "p": 2,
+        "q": 3,
+        "majorRadius": 0.72,
+        "minorRadius": 0.28
+      },
+      "color": "#da91c8"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-B-0",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        -0.019526286718121143,
+        -1.868333385064183e-17,
+        0.305121997030489,
+        0.305121997030489,
+        -1.1956402264290266e-18,
+        0.019526286718121143,
+        0,
+        0.3057461511529982,
+        1.8721552268057104e-17
+      ],
+      "translation": [
+        0.7542945731543004,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "A-C-1",
+      "from": "A",
+      "to": "C",
+      "matrix": [
+        -0.017964183780671453,
+        0,
+        -0.2807122372680499,
+        0,
+        0.28128645906075833,
+        0,
+        0.2807122372680499,
+        0,
+        -0.017964183780671453
+      ],
+      "translation": [
+        -0.7542945731543004,
+        0,
+        0.18
+      ]
+    },
+    {
+      "id": "B-C-2",
+      "from": "B",
+      "to": "C",
+      "matrix": [
+        -0.019526286718121143,
+        -1.868333385064183e-17,
+        0.305121997030489,
+        0.305121997030489,
+        -1.1956402264290266e-18,
+        0.019526286718121143,
+        0,
+        0.3057461511529982,
+        1.8721552268057104e-17
+      ],
+      "translation": [
+        0.7542945731543004,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "B-A-3",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        -0.017964183780671453,
+        0,
+        -0.2807122372680499,
+        0,
+        0.28128645906075833,
+        0,
+        0.2807122372680499,
+        0,
+        -0.017964183780671453
+      ],
+      "translation": [
+        -0.7542945731543004,
+        0,
+        0.18
+      ]
+    },
+    {
+      "id": "C-A-4",
+      "from": "C",
+      "to": "A",
+      "matrix": [
+        -0.019526286718121143,
+        -1.868333385064183e-17,
+        0.305121997030489,
+        0.305121997030489,
+        -1.1956402264290266e-18,
+        0.019526286718121143,
+        0,
+        0.3057461511529982,
+        1.8721552268057104e-17
+      ],
+      "translation": [
+        0.7542945731543004,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "C-B-5",
+      "from": "C",
+      "to": "B",
+      "matrix": [
+        -0.017964183780671453,
+        0,
+        -0.2807122372680499,
+        0,
+        0.28128645906075833,
+        0,
+        0.2807122372680499,
+        0,
+        -0.017964183780671453
+      ],
+      "translation": [
+        -0.7542945731543004,
+        0,
+        0.18
+      ]
+    },
+    {
+      "id": "new-edge-NOV-20261206-05-038",
+      "from": "A",
+      "to": "C",
+      "matrix": [
+        0.019526286718121143,
+        -1.868333385064183e-17,
+        0.305121997030489,
+        -0.305121997030489,
+        -1.1956402264290266e-18,
+        0.019526286718121143,
+        0,
+        0.3057461511529982,
+        1.8721552268057104e-17
+      ],
+      "translation": [
+        0.779255554491654,
+        -0.11248164715245365,
+        -0.05289783795364201
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        1.257157621923834,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "B",
+      "matrix": [
+        -0.4999999999999998,
+        -5.3028761936245346e-17,
+        0.8660254037844387,
+        0.8660254037844387,
+        -3.061616997868382e-17,
+        0.4999999999999998,
+        0,
+        1,
+        6.123233995736766e-17
+      ],
+      "translation": [
+        -0.6285788109619167,
+        1.0887304371472732,
+        0.15
+      ]
+    },
+    {
+      "type": "C",
+      "matrix": [
+        -0.5000000000000004,
+        0.8660254037844385,
+        0,
+        -0.8660254037844385,
+        -0.5000000000000004,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        -0.6285788109619176,
+        -1.0887304371472728,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.3057461511529982,
+    "twist": 1.6347041947258043,
+    "offset": 1.257157621923834,
+    "count": 3,
+    "anisotropy": 0.08195346109569074,
+    "seedType": "torus-knot",
+    "arrangement": "cyclic",
+    "id": "NOV-20261206-05-038"
+  },
+  "actualSeedTypes": [
+    "torus-knot"
+  ],
+  "parameterNotes": [
+    "The parameters summarize the ancestral family and latest scalar perturbations; the explicit matrices and seeds define this hybrid."
+  ],
+  "symmetry": {
+    "label": "No global symmetry certified after graph mutation",
+    "status": "unresolved",
+    "order": 1
+  },
+  "notes": [
+    "A graph-mutated descendant of mutual-triad; its current type equations are authoritative.",
+    "Added, removed or redirected maps and heterogeneous seeds can invalidate properties of the original family. Convergence and topology must be checked on this configuration.",
+    "Affine maps retain their strict contraction; no global embedding or inter-copy separation is inferred."
+  ],
+  "grammarMutated": true,
+  "mutationHistory": [
+    {
+      "id": "NOV-20261206-05-038",
+      "parent": "RSL-02-005",
+      "operations": [
+        "add-edge"
+      ]
+    }
+  ],
+  "lastMutation": {
+    "operations": [
+      "add-edge"
+    ],
+    "parent": "RSL-02-005"
+  }
+}

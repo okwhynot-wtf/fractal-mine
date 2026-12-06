@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "id": "NOV-20261206-03-036",
+  "name": "Hybrid Alternating meridians · 03.036",
+  "family": "alternating",
+  "experiment": 7,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "spline",
+        "closed": true,
+        "points": [
+          [
+            1.16,
+            0,
+            0
+          ],
+          [
+            0.6271067811865475,
+            0.7071067811865475,
+            0.22
+          ],
+          [
+            6.123233995736766e-17,
+            1,
+            2.694222958124177e-17
+          ],
+          [
+            -0.7871067811865475,
+            0.7071067811865476,
+            -0.22
+          ],
+          [
+            -0.84,
+            1.2246467991473532e-16,
+            -5.388445916248354e-17
+          ],
+          [
+            -0.7871067811865475,
+            -0.7071067811865475,
+            0.22
+          ],
+          [
+            -1.8369701987210297e-16,
+            -1,
+            8.08266887437253e-17
+          ],
+          [
+            0.6271067811865474,
+            -0.7071067811865477,
+            -0.22
+          ]
+        ]
+      },
+      "color": "#efc879"
+    },
+    {
+      "id": "B",
+      "label": "Loop B",
+      "seed": {
+        "type": "spline",
+        "closed": true,
+        "points": [
+          [
+            1.16,
+            0,
+            0
+          ],
+          [
+            0.6271067811865475,
+            0.7071067811865475,
+            0.22
+          ],
+          [
+            6.123233995736766e-17,
+            1,
+            2.694222958124177e-17
+          ],
+          [
+            -0.7871067811865475,
+            0.7071067811865476,
+            -0.22
+          ],
+          [
+            -0.84,
+            1.2246467991473532e-16,
+            -5.388445916248354e-17
+          ],
+          [
+            -0.7871067811865475,
+            -0.7071067811865475,
+            0.22
+          ],
+          [
+            -1.8369701987210297e-16,
+            -1,
+            8.08266887437253e-17
+          ],
+          [
+            0.6271067811865474,
+            -0.7071067811865477,
+            -0.22
+          ]
+        ]
+      },
+      "color": "#74d8cf"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-B-0",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        -0.40789578953563527,
+        0.4797818742001496,
+        0,
+        -2.937816682640657e-17,
+        -2.497641365202491e-17,
+        -0.6297377405967562,
+        -0.4797818742001496,
+        -0.40789578953563527,
+        3.8560315416205186e-17
+      ],
+      "translation": [
+        -0.8345504418015479,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "A-B-1",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        -0.40789578953563527,
+        -0.4797818742001496,
+        0,
+        2.937816682640657e-17,
+        -2.497641365202491e-17,
+        -0.6297377405967562,
+        0.4797818742001496,
+        -0.40789578953563527,
+        3.8560315416205186e-17
+      ],
+      "translation": [
+        0.8345504418015479,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "B-A-2",
+      "from": "B",
+      "to": "B",
+      "matrix": [
+        -0.40789578953563527,
+        0.4797818742001496,
+        0,
+        -2.937816682640657e-17,
+        -2.497641365202491e-17,
+        -0.6297377405967562,
+        -0.4797818742001496,
+        -0.40789578953563527,
+        3.8560315416205186e-17
+      ],
+      "translation": [
+        -0.8345504418015479,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "B-A-3",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        -0.40789578953563527,
+        -0.4797818742001496,
+        0,
+        2.937816682640657e-17,
+        -2.497641365202491e-17,
+        -0.6297377405967562,
+        0.4797818742001496,
+        -0.40789578953563527,
+        3.8560315416205186e-17
+      ],
+      "translation": [
+        0.8345504418015479,
+        0,
+        0
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0.8345504418015479,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "B",
+      "matrix": [
+        -1,
+        -7.498798913309288e-33,
+        1.2246467991473532e-16,
+        1.2246467991473532e-16,
+        -6.123233995736766e-17,
+        1,
+        0,
+        1,
+        6.123233995736766e-17
+      ],
+      "translation": [
+        -0.8345504418015479,
+        1.0220295272792752e-16,
+        0.15
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.6297377405967562,
+    "twist": 2.2753886331713313,
+    "offset": 0.8345504418015479,
+    "count": 2,
+    "anisotropy": 0,
+    "seedType": "spline",
+    "arrangement": "cyclic",
+    "id": "NOV-20261206-03-036"
+  },
+  "actualSeedTypes": [
+    "spline"
+  ],
+  "parameterNotes": [
+    "The parameters summarize the ancestral family and latest scalar perturbations; the explicit matrices and seeds define this hybrid."
+  ],
+  "symmetry": {
+    "label": "No global symmetry certified after graph mutation",
+    "status": "unresolved",
+    "order": 1
+  },
+  "notes": [
+    "A graph-mutated descendant of alternating; its current type equations are authoritative.",
+    "Added, removed or redirected maps and heterogeneous seeds can invalidate properties of the original family. Convergence and topology must be checked on this configuration.",
+    "Affine maps retain their strict contraction; no global embedding or inter-copy separation is inferred."
+  ],
+  "grammarMutated": true,
+  "mutationHistory": [
+    {
+      "id": "NOV-20261206-03-036",
+      "parent": "NOV-20261206-01-018",
+      "operations": [
+        "rewire"
+      ]
+    }
+  ],
+  "lastMutation": {
+    "operations": [
+      "rewire"
+    ],
+    "parent": "NOV-20261206-01-018"
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "id": "RSL-07-011",
+  "name": "Alternating meridians 11",
+  "family": "alternating",
+  "experiment": 7,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "circle",
+        "radius": 1
+      },
+      "color": "#efc879"
+    },
+    {
+      "id": "B",
+      "label": "Loop B",
+      "seed": {
+        "type": "circle",
+        "radius": 1
+      },
+      "color": "#74d8cf"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-B-0",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        0.46,
+        0,
+        0,
+        0,
+        2.816687638038912e-17,
+        -0.46,
+        0,
+        0.46,
+        2.816687638038912e-17
+      ],
+      "translation": [
+        -0.38,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "A-B-1",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        0.46,
+        0,
+        0,
+        0,
+        2.816687638038912e-17,
+        -0.46,
+        0,
+        0.46,
+        2.816687638038912e-17
+      ],
+      "translation": [
+        0.38,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "B-A-2",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        0.46,
+        0,
+        0,
+        0,
+        2.816687638038912e-17,
+        -0.46,
+        0,
+        0.46,
+        2.816687638038912e-17
+      ],
+      "translation": [
+        -0.38,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "B-A-3",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        0.46,
+        0,
+        0,
+        0,
+        2.816687638038912e-17,
+        -0.46,
+        0,
+        0.46,
+        2.816687638038912e-17
+      ],
+      "translation": [
+        0.38,
+        0,
+        0
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0.38,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "B",
+      "matrix": [
+        -1,
+        -7.498798913309288e-33,
+        1.2246467991473532e-16,
+        1.2246467991473532e-16,
+        -6.123233995736766e-17,
+        1,
+        0,
+        1,
+        6.123233995736766e-17
+      ],
+      "translation": [
+        -0.38,
+        4.6536578367599424e-17,
+        0.15
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.46,
+    "twist": 0,
+    "offset": 0.38,
+    "count": 2,
+    "anisotropy": 0,
+    "seedType": "circle",
+    "arrangement": "cyclic",
+    "id": "RSL-07-011"
+  },
+  "actualSeedTypes": [
+    "circle"
+  ],
+  "parameterNotes": [],
+  "symmetry": {
+    "label": "No global symmetry certified",
+    "status": "not certified",
+    "order": 1
+  },
+  "notes": [
+    "Topology statements about retained seeds do not automatically apply to the homogeneous replacement attractor."
+  ]
+}

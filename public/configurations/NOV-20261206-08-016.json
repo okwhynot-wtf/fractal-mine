@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "id": "NOV-20261206-08-016",
+  "name": "Hybrid Linked exchange · 08.016",
+  "family": "linked-exchange",
+  "experiment": 10,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "circle",
+        "radius": 1
+      },
+      "color": "#efc879"
+    },
+    {
+      "id": "B",
+      "label": "Loop B",
+      "seed": {
+        "type": "circle",
+        "radius": 1
+      },
+      "color": "#74d8cf"
+    },
+    {
+      "id": "T3",
+      "label": "Hybrid T3",
+      "seed": {
+        "type": "torus-knot",
+        "p": 2,
+        "q": 3,
+        "majorRadius": 0.72,
+        "minorRadius": 0.28
+      },
+      "color": "#c9aeef"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-B-0",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        0.6071841283096,
+        0,
+        0,
+        0,
+        3.717930496137137e-17,
+        0.6071841283096,
+        0,
+        -0.6071841283096,
+        3.717930496137137e-17
+      ],
+      "translation": [
+        0.24640000184252855,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "A-B-1",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        0.45628857563901,
+        -0.2411776615664999,
+        0,
+        0.2411776615664999,
+        0.45628857563901,
+        0,
+        0,
+        0,
+        0.51610650906316
+      ],
+      "translation": [
+        0,
+        0.2258666683556512,
+        0
+      ]
+    },
+    {
+      "id": "B-A-2",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        0.6071841283096,
+        0,
+        0,
+        0,
+        3.717930496137137e-17,
+        -0.6071841283096,
+        0,
+        0.6071841283096,
+        3.717930496137137e-17
+      ],
+      "translation": [
+        -0.24640000184252855,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "B-A-3",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        0.45628857563901,
+        0.2411776615664999,
+        0,
+        -0.2411776615664999,
+        0.45628857563901,
+        0,
+        0,
+        0,
+        0.51610650906316
+      ],
+      "translation": [
+        0,
+        0.2258666683556512,
+        0
+      ]
+    },
+    {
+      "id": "new-type-in-NOV-20261206-01-017",
+      "from": "B",
+      "to": "T3",
+      "matrix": [
+        0.6071841283096,
+        0,
+        0,
+        0,
+        3.717930496137137e-17,
+        -0.6071841283096,
+        0,
+        0.6071841283096,
+        3.717930496137137e-17
+      ],
+      "translation": [
+        -0.24640000184252855,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "new-type-out-NOV-20261206-01-017",
+      "from": "T3",
+      "to": "A",
+      "matrix": [
+        0.607029807741353,
+        0,
+        0,
+        0,
+        3.716985555187405e-17,
+        -0.607029807741353,
+        0,
+        0.607029807741353,
+        3.716985555187405e-17
+      ],
+      "translation": [
+        -0.2550188615702863,
+        0,
+        0
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "B",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        6.123233995736766e-17,
+        -1,
+        0,
+        1,
+        6.123233995736766e-17
+      ],
+      "translation": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.5804430738138034,
+    "twist": -1.0092409322736786,
+    "offset": 0.4878742950223386,
+    "count": 2,
+    "anisotropy": 0.13727081445977093,
+    "seedType": "circle",
+    "arrangement": "cyclic",
+    "id": "NOV-20261206-01-017"
+  },
+  "actualSeedTypes": [
+    "circle",
+    "torus-knot"
+  ],
+  "parameterNotes": [
+    "The parameters summarize the ancestral family and latest scalar perturbations; the explicit matrices and seeds define this hybrid."
+  ],
+  "symmetry": {
+    "label": "No global symmetry certified after graph mutation",
+    "status": "unresolved",
+    "order": 1
+  },
+  "notes": [
+    "A graph-mutated descendant of linked-exchange; its current type equations are authoritative.",
+    "Added, removed or redirected maps and heterogeneous seeds can invalidate properties of the original family. Convergence and topology must be checked on this configuration.",
+    "Affine maps retain their strict contraction; no global embedding or inter-copy separation is inferred."
+  ],
+  "grammarMutated": true,
+  "mutationHistory": [
+    {
+      "id": "NOV-20261206-01-017",
+      "parent": "RSL-10-016",
+      "operations": [
+        "add-type"
+      ]
+    }
+  ],
+  "lastMutation": {
+    "operations": [],
+    "parent": "NOV-20261206-01-017"
+  }
+}

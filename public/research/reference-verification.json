@@ -1,0 +1,193 @@
+{
+  "generatedDate": "2026-12-06",
+  "scope": "Independent finite reconstruction checks only",
+  "sources": [
+    {
+      "key": "upright",
+      "file": "source-upright-loops-data-upright-loops.json",
+      "sha256": "fff4efb6b4edadab944d11b0c5e947318d26285631bed352d488c6b945e16a7a"
+    },
+    {
+      "key": "counterflow",
+      "file": "source-upright-loops-research-nested-infinities-source-open_counterflow.json",
+      "sha256": "11c8fd39e96d622c10fdc61d5463c30d1fc4c8d2b7abaa8963856c93ca899638"
+    },
+    {
+      "key": "rope",
+      "file": "source-upright-loops-research-nested-infinities-source-three_strand_rope.json",
+      "sha256": "e6865374406df2e72991335dc847a3c639627ae73d062510981104881596e997"
+    },
+    {
+      "key": "rings",
+      "file": "source-rotational-seed-fractals-survey-open-center-m3-q1_2.json",
+      "sha256": "307353a7964c4db359847a0acb321911e350e163db1a25e169656a2265fa0833"
+    }
+  ],
+  "audits": [
+    {
+      "name": "upright",
+      "mapCount": 16,
+      "minRatio": 0.16583123951776998,
+      "maxRatio": 0.22500000000000003,
+      "maxOrthogonalityResidual": 3.3306690738754696e-16,
+      "maxDeterminantOneResidual": 2.220446049250313e-16,
+      "maxEndpointResidual": 2.8609792490763984e-17,
+      "maxIndependentConstructionResidual": 2.220446049250313e-16,
+      "similarityPowerSumRoot": 1.706651480477436,
+      "status": "floating-point finite checks, tolerance 1e-12; not an all-scale topology proof",
+      "pass": true
+    },
+    {
+      "name": "counterflow",
+      "mapCount": 29,
+      "minRatio": 0.03486509069123272,
+      "maxRatio": 0.20308728282303756,
+      "maxOrthogonalityResidual": 4.440892098500626e-16,
+      "maxDeterminantOneResidual": 4.440892098500626e-16,
+      "maxEndpointResidual": 1.1102230246251565e-16,
+      "maxIndependentConstructionResidual": 4.440892098500626e-16,
+      "similarityPowerSumRoot": 1.659865510991842,
+      "status": "floating-point finite checks, tolerance 1e-12; not an all-scale topology proof",
+      "pass": true
+    },
+    {
+      "name": "rope",
+      "mapCount": 42,
+      "minRatio": 0.09483306842031988,
+      "maxRatio": 0.13975424859373686,
+      "maxOrthogonalityResidual": 2.220446049250313e-16,
+      "maxDeterminantOneResidual": 3.3306690738754696e-16,
+      "maxEndpointResidual": 1.1188630228279524e-16,
+      "maxIndependentConstructionResidual": 3.3306690738754696e-16,
+      "similarityPowerSumRoot": 1.6534733253549683,
+      "status": "floating-point finite checks, tolerance 1e-12; not an all-scale topology proof",
+      "pass": true
+    },
+    {
+      "name": "rings",
+      "mapCount": 117,
+      "minRatio": 0.08333333333333333,
+      "maxRatio": 0.08333333333333333,
+      "maxOrthogonalityResidual": 0,
+      "maxDeterminantOneResidual": 0,
+      "maxEndpointResidual": 2.482534153247273e-16,
+      "maxIndependentConstructionResidual": 0,
+      "similarityPowerSumRoot": 1.916439772578192,
+      "status": "floating-point finite checks, tolerance 1e-12; not an all-scale topology proof",
+      "pass": true
+    }
+  ],
+  "uprightHalfTurn": {
+    "matrix": [
+      -1,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "leftActionPermutation": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "isMapPermutation": false,
+    "interpretation": "This half-turn does NOT permute the defining maps by left action. This rejected sufficient-symmetry test is not a reconstruction failure, and does not disprove attractor symmetry."
+  },
+  "uprightSignedCoordinateConjugacies": {
+    "tested": 48,
+    "conjugacies": [
+      {
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "permutation": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    ],
+    "status": "numerical sufficient symmetry search, tolerance 1e-12",
+    "interpretation": "Only the identity permutes the maps by Q f Q^-1 among the 48 signed-coordinate matrices. This is not a classification of every possible symmetry of the attractor."
+  },
+  "configs": [
+    {
+      "id": "reference-upright-loops",
+      "file": "reference-configs/reference-upright-loops.json",
+      "mapCount": 16,
+      "initial": [
+        {
+          "type": "G"
+        }
+      ]
+    },
+    {
+      "id": "reference-open-counterflow",
+      "file": "reference-configs/reference-open-counterflow.json",
+      "mapCount": 29,
+      "initial": [
+        {
+          "type": "L"
+        }
+      ]
+    },
+    {
+      "id": "reference-nested-infinities",
+      "file": "reference-configs/reference-nested-infinities.json",
+      "mapCount": 71,
+      "initial": [
+        {
+          "type": "L"
+        }
+      ]
+    },
+    {
+      "id": "reference-three-rings",
+      "file": "reference-configs/reference-three-rings.json",
+      "mapCount": 117,
+      "initial": [
+        {
+          "type": "G"
+        }
+      ]
+    }
+  ]
+}

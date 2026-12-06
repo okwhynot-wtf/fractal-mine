@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 1,
+  "id": "NOV-20261206-07-019",
+  "name": "Hybrid Broken orbit · 07.019",
+  "family": "broken-symmetry",
+  "experiment": 12,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "torus-knot",
+        "p": 2,
+        "q": 3,
+        "majorRadius": 0.72,
+        "minorRadius": 0.28
+      },
+      "color": "#efc879"
+    },
+    {
+      "id": "B",
+      "label": "Loop B",
+      "seed": {
+        "type": "torus-knot",
+        "p": 2,
+        "q": 3,
+        "majorRadius": 0.72,
+        "minorRadius": 0.28
+      },
+      "color": "#74d8cf"
+    },
+    {
+      "id": "C",
+      "label": "Loop C",
+      "seed": {
+        "type": "torus-knot",
+        "p": 2,
+        "q": 3,
+        "majorRadius": 0.72,
+        "minorRadius": 0.28
+      },
+      "color": "#da91c8"
+    },
+    {
+      "id": "D",
+      "label": "Loop D",
+      "seed": {
+        "type": "torus-knot",
+        "p": 2,
+        "q": 3,
+        "majorRadius": 0.72,
+        "minorRadius": 0.28
+      },
+      "color": "#a5b5ff"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-B-0",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        -0.127558147499527,
+        -0.009209057423600616,
+        0.1422698789224368,
+        -0.17963235389203275,
+        -0.03819126169942589,
+        -0.08645825253115398,
+        -0.10274837158707799,
+        0.07820149768053636,
+        -0.02546982248324206
+      ],
+      "translation": [
+        0.9941499689780177,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "A-D-1",
+      "from": "A",
+      "to": "D",
+      "matrix": [
+        0.14107397943976077,
+        0,
+        0,
+        0,
+        0.05072597420150291,
+        0.10085288889788074,
+        0,
+        -0.18270450887297232,
+        0.02800073775922961
+      ],
+      "translation": [
+        -0.3976599875912071,
+        0,
+        -0.19
+      ]
+    },
+    {
+      "id": "B-C-2",
+      "from": "B",
+      "to": "B",
+      "matrix": [
+        0.06733581551342296,
+        -0.027770860455202794,
+        0.15274818584600403,
+        -0.12690248847066393,
+        -0.07370011482135681,
+        -0.02277332742614213,
+        0.19610644505266814,
+        -0.038156596195161555,
+        -0.0671850207663125
+      ],
+      "translation": [
+        0.12923949596714235,
+        0.9941499689780177,
+        0.17
+      ]
+    },
+    {
+      "id": "B-A-3",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        0.14107397943976077,
+        0,
+        0,
+        0,
+        0.05072597420150291,
+        0.10085288889788074,
+        0,
+        -0.18270450887297232,
+        0.02800073775922961
+      ],
+      "translation": [
+        -0.3976599875912071,
+        0.11,
+        -0.19
+      ]
+    },
+    {
+      "id": "C-D-4",
+      "from": "C",
+      "to": "D",
+      "matrix": [
+        -0.023771451987615037,
+        -0.05470837623824187,
+        0.1304173211391778,
+        -0.20927416409119565,
+        0.03881656900492064,
+        0.041995586341159616,
+        -0.12138918294655297,
+        -0.056206058288812165,
+        -0.09793953650807355
+      ],
+      "translation": [
+        -0.7356709770437331,
+        1.21748257738137e-16,
+        0.34
+      ]
+    },
+    {
+      "id": "C-B-5",
+      "from": "C",
+      "to": "B",
+      "matrix": [
+        0.14107397943976077,
+        0,
+        0,
+        0,
+        0.05072597420150291,
+        0.10085288889788074,
+        0,
+        -0.18270450887297232,
+        0.02800073775922961
+      ],
+      "translation": [
+        -0.3976599875912071,
+        0.22,
+        -0.19
+      ]
+    },
+    {
+      "id": "D-A-6",
+      "from": "D",
+      "to": "A",
+      "matrix": [
+        -0.21098589534660628,
+        -0.006622535229804952,
+        0.08268048631088114,
+        0.0608605751977695,
+        0.06887186354104174,
+        0.09497245864489605,
+        -0.10429301881471924,
+        0.05358788937640903,
+        -0.11184198236357042
+      ],
+      "translation": [
+        0.3877184879014267,
+        -0.9941499689780177,
+        0.51
+      ]
+    },
+    {
+      "id": "D-C-7",
+      "from": "D",
+      "to": "C",
+      "matrix": [
+        0.14107397943976077,
+        0,
+        0,
+        0,
+        0.05072597420150291,
+        0.10085288889788074,
+        0,
+        -0.18270450887297232,
+        0.02800073775922961
+      ],
+      "translation": [
+        -0.3976599875912071,
+        0.33,
+        -0.19
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0.9941499689780177,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "B",
+      "matrix": [
+        6.123233995736766e-17,
+        -6.123233995736766e-17,
+        1,
+        1,
+        3.749399456654644e-33,
+        -6.123233995736766e-17,
+        0,
+        1,
+        6.123233995736766e-17
+      ],
+      "translation": [
+        6.08741288690685e-17,
+        0.9941499689780177,
+        0.15
+      ]
+    },
+    {
+      "type": "C",
+      "matrix": [
+        -1,
+        -1.2246467991473532e-16,
+        0,
+        1.2246467991473532e-16,
+        -1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        -0.9941499689780177,
+        1.21748257738137e-16,
+        0
+      ]
+    },
+    {
+      "type": "D",
+      "matrix": [
+        -1.8369701987210297e-16,
+        6.123233995736766e-17,
+        -1,
+        -1,
+        -1.1248198369963932e-32,
+        1.8369701987210297e-16,
+        0,
+        1,
+        6.123233995736766e-17
+      ],
+      "translation": [
+        -1.8262238660720545e-16,
+        -0.9941499689780177,
+        0.15
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.2430968766193837,
+    "twist": 2.1311113543299363,
+    "offset": 0.9941499689780177,
+    "count": 4,
+    "anisotropy": 0.64,
+    "seedType": "torus-knot",
+    "arrangement": "cyclic",
+    "id": "NOV-20261206-07-019"
+  },
+  "actualSeedTypes": [
+    "torus-knot"
+  ],
+  "parameterNotes": [
+    "The parameters summarize the ancestral family and latest scalar perturbations; the explicit matrices and seeds define this hybrid."
+  ],
+  "symmetry": {
+    "label": "No global symmetry certified after graph mutation",
+    "status": "unresolved",
+    "order": 1
+  },
+  "notes": [
+    "A graph-mutated descendant of broken-symmetry; its current type equations are authoritative.",
+    "Added, removed or redirected maps and heterogeneous seeds can invalidate properties of the original family. Convergence and topology must be checked on this configuration.",
+    "Affine maps retain their strict contraction; no global embedding or inter-copy separation is inferred."
+  ],
+  "grammarMutated": true,
+  "mutationHistory": [
+    {
+      "id": "NOV-20261206-07-019",
+      "parent": "RSL-12-005",
+      "operations": [
+        "rewire"
+      ]
+    }
+  ],
+  "lastMutation": {
+    "operations": [
+      "rewire"
+    ],
+    "parent": "RSL-12-005"
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "id": "SYM-D3",
+  "name": "Reflected bouquet · 3",
+  "family": "shared-vertex",
+  "experiment": 5,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "circle",
+        "radius": 1,
+        "center": [
+          1,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "color": "#efc879"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-A-0",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        2.2655965784226033e-17,
+        0,
+        0.37,
+        0,
+        0.37,
+        0,
+        -0.37,
+        0,
+        2.2655965784226033e-17
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "A-A-1",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        -2.0539125955565396e-17,
+        -0.3204293994002423,
+        -0.18499999999999991,
+        1.0269562977782698e-17,
+        -0.1849999999999999,
+        0.32042939940024234,
+        -0.36999999999999994,
+        0,
+        2.2655965784226033e-17
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "A-A-2",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        -2.0539125955565396e-17,
+        0.3204293994002423,
+        -0.18500000000000016,
+        -1.0269562977782698e-17,
+        -0.18500000000000016,
+        -0.32042939940024223,
+        -0.37,
+        0,
+        2.2655965784226033e-17
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "reflection-0",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        2.2655965784226033e-17,
+        0,
+        0.37,
+        0,
+        -0.37,
+        0,
+        -0.37,
+        0,
+        2.2655965784226033e-17
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "reflection-1",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        -2.0539125955565396e-17,
+        -0.3204293994002423,
+        -0.18499999999999991,
+        -1.0269562977782698e-17,
+        0.1849999999999999,
+        -0.32042939940024234,
+        -0.36999999999999994,
+        0,
+        2.2655965784226033e-17
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "reflection-2",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        -2.0539125955565396e-17,
+        0.3204293994002423,
+        -0.18500000000000016,
+        1.0269562977782698e-17,
+        0.18500000000000016,
+        0.32042939940024223,
+        -0.37,
+        0,
+        2.2655965784226033e-17
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.37,
+    "twist": 0,
+    "offset": 0.72,
+    "count": 3,
+    "anisotropy": 0,
+    "seedType": "circle",
+    "arrangement": "cyclic",
+    "id": "SYM-D3",
+    "requestedSeedType": "circle"
+  },
+  "actualSeedTypes": [
+    "circle"
+  ],
+  "parameterNotes": [],
+  "symmetry": {
+    "label": "D3 map arrangement",
+    "status": "arrangement only",
+    "order": 6
+  },
+  "notes": [
+    "All maps fix 0; all seed circles contain 0. The homogeneous attractor is the single point 0; the retained-seed set is a connected bouquet of shrinking circles. Its Hausdorff dimension is exactly 1.",
+    "This is a proof-friendly control family, closely related to shrinking bouquets/Hawaiian earrings; it is not claimed to be a new topological space.",
+    "Topology statements about retained seeds do not automatically apply to the homogeneous replacement attractor."
+  ],
+  "survey": "reflection and dihedral arrangements"
+}

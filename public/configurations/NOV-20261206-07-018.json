@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "id": "NOV-20261206-07-018",
+  "name": "Hybrid Linked nursery · 07.018",
+  "family": "linked-pair-inside",
+  "experiment": 9,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "circle",
+        "radius": 1.65
+      },
+      "color": "#efc879"
+    },
+    {
+      "id": "B",
+      "label": "Loop B",
+      "seed": {
+        "type": "hopf-link",
+        "radius": 0.55
+      },
+      "color": "#74d8cf"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-B-0",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        0.5226104614883661,
+        0,
+        0,
+        0,
+        -0.4174127292283859,
+        -0.3144651140193347,
+        0,
+        0.3144651140193347,
+        -0.4174127292283859
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "B-A-1",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        -0.3422784379672764,
+        0,
+        -0.25786139349585446,
+        0,
+        0.42854057842046017,
+        0,
+        0.25786139349585446,
+        0,
+        -0.3422784379672764
+      ],
+      "translation": [
+        0.5464473930848763,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "B-A-2",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        -0.3095208694138572,
+        0,
+        0.23318291148312473,
+        0,
+        0.3875273394361446,
+        0,
+        -0.23318291148312473,
+        0,
+        -0.3095208694138572
+      ],
+      "translation": [
+        -0.590925582228071,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "new-edge-NOV-20261206-04-009",
+      "from": "B",
+      "to": "B",
+      "matrix": [
+        -0.3422784379672764,
+        0,
+        -0.25786139349585446,
+        0,
+        0.42854057842046017,
+        0,
+        0.25786139349585446,
+        0,
+        -0.3422784379672764
+      ],
+      "translation": [
+        0.5579288304233925,
+        0.16179880312643943,
+        0.08086834221147
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.5280239296611399,
+    "twist": 2.8386514477854004,
+    "offset": 1.1717187130078675,
+    "count": 2,
+    "anisotropy": 0.12907404014840723,
+    "seedType": "circle",
+    "arrangement": "cyclic",
+    "id": "NOV-20261206-04-009",
+    "requestedSeedType": "circle"
+  },
+  "actualSeedTypes": [
+    "circle",
+    "hopf-link"
+  ],
+  "parameterNotes": [
+    "The parameters summarize the ancestral family and latest scalar perturbations; the explicit matrices and seeds define this hybrid."
+  ],
+  "symmetry": {
+    "label": "No global symmetry certified after graph mutation",
+    "status": "unresolved",
+    "order": 1
+  },
+  "notes": [
+    "A graph-mutated descendant of linked-pair-inside; its current type equations are authoritative.",
+    "Added, removed or redirected maps and heterogeneous seeds can invalidate properties of the original family. Convergence and topology must be checked on this configuration.",
+    "Affine maps retain their strict contraction; no global embedding or inter-copy separation is inferred."
+  ],
+  "grammarMutated": true,
+  "mutationHistory": [
+    {
+      "id": "NOV-20261206-04-009",
+      "parent": "RSL-09-020",
+      "operations": [
+        "add-edge"
+      ]
+    }
+  ],
+  "lastMutation": {
+    "operations": [],
+    "parent": "NOV-20261206-04-009"
+  }
+}

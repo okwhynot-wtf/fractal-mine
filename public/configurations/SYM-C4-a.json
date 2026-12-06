@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 1,
+  "id": "SYM-C4-a",
+  "name": "C4 orbit · oblique",
+  "family": "pentagonal",
+  "experiment": 4,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "circle",
+        "radius": 1
+      },
+      "color": "#efc879"
+    },
+    {
+      "id": "B",
+      "label": "Loop B",
+      "seed": {
+        "type": "circle",
+        "radius": 1
+      },
+      "color": "#74d8cf"
+    },
+    {
+      "id": "C",
+      "label": "Loop C",
+      "seed": {
+        "type": "circle",
+        "radius": 1
+      },
+      "color": "#da91c8"
+    },
+    {
+      "id": "D",
+      "label": "Loop D",
+      "seed": {
+        "type": "circle",
+        "radius": 1
+      },
+      "color": "#a5b5ff"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-B-0",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        0.2883100377287741,
+        0.1388427965176186,
+        0,
+        -0.1388427965176186,
+        0.2883100377287741,
+        0,
+        0,
+        0,
+        0.32
+      ],
+      "translation": [
+        -0.396,
+        0,
+        0.18
+      ]
+    },
+    {
+      "id": "A-B-1",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        0.2883100377287741,
+        -0.1388427965176186,
+        0,
+        0.1388427965176186,
+        0.2883100377287741,
+        0,
+        0,
+        0,
+        0.32
+      ],
+      "translation": [
+        0.396,
+        0,
+        0.18
+      ]
+    },
+    {
+      "id": "B-C-2",
+      "from": "B",
+      "to": "C",
+      "matrix": [
+        0.2883100377287741,
+        0.1388427965176186,
+        0,
+        -0.1388427965176186,
+        0.2883100377287741,
+        0,
+        0,
+        0,
+        0.32
+      ],
+      "translation": [
+        -0.396,
+        0,
+        0.18
+      ]
+    },
+    {
+      "id": "B-C-3",
+      "from": "B",
+      "to": "C",
+      "matrix": [
+        0.2883100377287741,
+        -0.1388427965176186,
+        0,
+        0.1388427965176186,
+        0.2883100377287741,
+        0,
+        0,
+        0,
+        0.32
+      ],
+      "translation": [
+        0.396,
+        0,
+        0.18
+      ]
+    },
+    {
+      "id": "C-D-4",
+      "from": "C",
+      "to": "D",
+      "matrix": [
+        0.2883100377287741,
+        0.1388427965176186,
+        0,
+        -0.1388427965176186,
+        0.2883100377287741,
+        0,
+        0,
+        0,
+        0.32
+      ],
+      "translation": [
+        -0.396,
+        0,
+        0.18
+      ]
+    },
+    {
+      "id": "C-D-5",
+      "from": "C",
+      "to": "D",
+      "matrix": [
+        0.2883100377287741,
+        -0.1388427965176186,
+        0,
+        0.1388427965176186,
+        0.2883100377287741,
+        0,
+        0,
+        0,
+        0.32
+      ],
+      "translation": [
+        0.396,
+        0,
+        0.18
+      ]
+    },
+    {
+      "id": "D-A-6",
+      "from": "D",
+      "to": "A",
+      "matrix": [
+        0.2883100377287741,
+        0.1388427965176186,
+        0,
+        -0.1388427965176186,
+        0.2883100377287741,
+        0,
+        0,
+        0,
+        0.32
+      ],
+      "translation": [
+        -0.396,
+        0,
+        0.18
+      ]
+    },
+    {
+      "id": "D-A-7",
+      "from": "D",
+      "to": "A",
+      "matrix": [
+        0.2883100377287741,
+        -0.1388427965176186,
+        0,
+        0.1388427965176186,
+        0.2883100377287741,
+        0,
+        0,
+        0,
+        0.32
+      ],
+      "translation": [
+        0.396,
+        0,
+        0.18
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        6.123233995736766e-17,
+        -1,
+        0,
+        1,
+        6.123233995736766e-17
+      ],
+      "translation": [
+        0.88,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "B",
+      "matrix": [
+        6.123233995736766e-17,
+        -6.123233995736766e-17,
+        1,
+        1,
+        3.749399456654644e-33,
+        -6.123233995736766e-17,
+        0,
+        1,
+        6.123233995736766e-17
+      ],
+      "translation": [
+        5.388445916248354e-17,
+        0.88,
+        0
+      ]
+    },
+    {
+      "type": "C",
+      "matrix": [
+        -1,
+        -7.498798913309288e-33,
+        1.2246467991473532e-16,
+        1.2246467991473532e-16,
+        -6.123233995736766e-17,
+        1,
+        0,
+        1,
+        6.123233995736766e-17
+      ],
+      "translation": [
+        -0.88,
+        1.0776891832496708e-16,
+        0
+      ]
+    },
+    {
+      "type": "D",
+      "matrix": [
+        -1.8369701987210297e-16,
+        6.123233995736766e-17,
+        -1,
+        -1,
+        -1.1248198369963932e-32,
+        1.8369701987210297e-16,
+        0,
+        1,
+        6.123233995736766e-17
+      ],
+      "translation": [
+        -1.616533774874506e-16,
+        -0.88,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.32,
+    "twist": 0.4487989505128276,
+    "offset": 0.88,
+    "count": 4,
+    "anisotropy": 0,
+    "seedType": "circle",
+    "arrangement": "cyclic",
+    "id": "SYM-C4-a"
+  },
+  "actualSeedTypes": [
+    "circle"
+  ],
+  "parameterNotes": [],
+  "symmetry": {
+    "label": "C4",
+    "status": "proved cyclic root orbit; identical geometric type equations",
+    "order": 4
+  },
+  "notes": [
+    "All type equations have the same geometry. The root placements form one complete cyclic orbit, so the retained root union has at least C_n symmetry. Additional symmetry is not excluded.",
+    "Topology statements about retained seeds do not automatically apply to the homogeneous replacement attractor."
+  ],
+  "survey": "cyclic 2–12"
+}

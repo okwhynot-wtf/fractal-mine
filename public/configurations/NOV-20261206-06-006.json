@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "id": "NOV-20261206-06-006",
+  "name": "Hybrid Anchored bouquet · 06.006",
+  "family": "shared-vertex",
+  "experiment": 5,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "circle",
+        "radius": 1,
+        "center": [
+          1,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "color": "#efc879"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-A-0",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        1.970868175051456e-17,
+        -4.928696900904844e-18,
+        0.33177916178945455,
+        0.08049172878802925,
+        0.3218671990036068,
+        0,
+        -0.3218671990036068,
+        0.08049172878802925,
+        2.0315614425462366e-17
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "A-A-1",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        -2.956607555232424e-17,
+        -3.448866660012427e-17,
+        -0.33177916178945455,
+        -0.08049172878802918,
+        -0.3218671990036068,
+        4.063122885092473e-17,
+        -0.3218671990036068,
+        0.08049172878802918,
+        2.0315614425462366e-17
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "new-edge-NOV-20261206-06-006",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        -2.956607555232424e-17,
+        -3.448866660012427e-17,
+        -0.33177916178945455,
+        -0.08049172878802918,
+        -0.3218671990036068,
+        4.063122885092473e-17,
+        -0.3218671990036068,
+        0.08049172878802918,
+        2.0315614425462366e-17
+      ],
+      "translation": [
+        0.03753134071826935,
+        -0.1301539341174066,
+        -0.01139161879196763
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.33177916178945455,
+    "twist": 0.24505155715160074,
+    "offset": 0.6988879811763763,
+    "count": 2,
+    "anisotropy": 0,
+    "seedType": "circle",
+    "arrangement": "cyclic",
+    "id": "NOV-20261206-06-006",
+    "requestedSeedType": "circle"
+  },
+  "actualSeedTypes": [
+    "circle"
+  ],
+  "parameterNotes": [
+    "The parameters summarize the ancestral family and latest scalar perturbations; the explicit matrices and seeds define this hybrid."
+  ],
+  "symmetry": {
+    "label": "No global symmetry certified after graph mutation",
+    "status": "unresolved",
+    "order": 1
+  },
+  "notes": [
+    "A graph-mutated descendant of shared-vertex; its current type equations are authoritative.",
+    "Added, removed or redirected maps and heterogeneous seeds can invalidate properties of the original family. Convergence and topology must be checked on this configuration.",
+    "Affine maps retain their strict contraction; no global embedding or inter-copy separation is inferred."
+  ],
+  "grammarMutated": true,
+  "mutationHistory": [
+    {
+      "id": "NOV-20261206-06-006",
+      "parent": "SYM-D2",
+      "operations": [
+        "add-edge"
+      ]
+    }
+  ],
+  "lastMutation": {
+    "operations": [
+      "add-edge"
+    ],
+    "parent": "SYM-D2"
+  }
+}

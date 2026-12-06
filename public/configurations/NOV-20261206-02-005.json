@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "id": "NOV-20261206-02-005",
+  "name": "Hybrid Pentagonal crown · 02.005",
+  "family": "pentagonal",
+  "experiment": 4,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "circle",
+        "radius": 1
+      },
+      "color": "#efc879"
+    },
+    {
+      "id": "B",
+      "label": "Loop B",
+      "seed": {
+        "type": "ellipse",
+        "radii": [
+          1,
+          0.58
+        ]
+      },
+      "color": "#74d8cf"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-B-0",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        0.3646734013446116,
+        0.10097376705877892,
+        0,
+        -0.10097376705877892,
+        0.3646734013446116,
+        0,
+        0,
+        0,
+        0.3783944916119799
+      ],
+      "translation": [
+        -0.43853130525816236,
+        0,
+        0.18
+      ]
+    },
+    {
+      "id": "A-B-1",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        0.3646734013446116,
+        -0.10097376705877892,
+        0,
+        0.10097376705877892,
+        0.3646734013446116,
+        0,
+        0,
+        0,
+        0.3783944916119799
+      ],
+      "translation": [
+        0.43853130525816236,
+        0,
+        0.18
+      ]
+    },
+    {
+      "id": "B-A-2",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        0.3646734013446116,
+        0.10097376705877892,
+        0,
+        -0.10097376705877892,
+        0.3646734013446116,
+        0,
+        0,
+        0,
+        0.3783944916119799
+      ],
+      "translation": [
+        -0.43853130525816236,
+        0,
+        0.18
+      ]
+    },
+    {
+      "id": "B-A-3",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        0.3646734013446116,
+        -0.10097376705877892,
+        0,
+        0.10097376705877892,
+        0.3646734013446116,
+        0,
+        0,
+        0,
+        0.3783944916119799
+      ],
+      "translation": [
+        0.43853130525816236,
+        0,
+        0.18
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        6.123233995736766e-17,
+        -1,
+        0,
+        1,
+        6.123233995736766e-17
+      ],
+      "translation": [
+        0.9745140116848052,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "B",
+      "matrix": [
+        -1,
+        -7.498798913309288e-33,
+        1.2246467991473532e-16,
+        1.2246467991473532e-16,
+        -6.123233995736766e-17,
+        1,
+        0,
+        1,
+        6.123233995736766e-17
+      ],
+      "translation": [
+        -0.9745140116848052,
+        1.1934354651340431e-16,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.3783944916119799,
+    "twist": 0.2701208202707853,
+    "offset": 0.9745140116848052,
+    "count": 2,
+    "anisotropy": 0,
+    "seedType": "circle",
+    "arrangement": "cyclic",
+    "id": "NOV-20261206-02-005"
+  },
+  "actualSeedTypes": [
+    "circle",
+    "ellipse"
+  ],
+  "parameterNotes": [
+    "The parameters summarize the ancestral family and latest scalar perturbations; the explicit matrices and seeds define this hybrid."
+  ],
+  "symmetry": {
+    "label": "No global symmetry certified after graph mutation",
+    "status": "unresolved",
+    "order": 1
+  },
+  "notes": [
+    "A graph-mutated descendant of pentagonal; its current type equations are authoritative.",
+    "Added, removed or redirected maps and heterogeneous seeds can invalidate properties of the original family. Convergence and topology must be checked on this configuration.",
+    "Affine maps retain their strict contraction; no global embedding or inter-copy separation is inferred."
+  ],
+  "grammarMutated": true,
+  "mutationHistory": [
+    {
+      "id": "NOV-20261206-02-005",
+      "parent": "SYM-C2-a",
+      "operations": [
+        "change-seed"
+      ]
+    }
+  ],
+  "lastMutation": {
+    "operations": [
+      "change-seed"
+    ],
+    "parent": "SYM-C2-a"
+  }
+}

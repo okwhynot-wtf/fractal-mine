@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "id": "RSL-08-001",
+  "name": "Screw cascade 1",
+  "family": "screw",
+  "experiment": 8,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "circle",
+        "radius": 1
+      },
+      "color": "#efc879"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-A-0",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        0.26,
+        0,
+        0,
+        0,
+        0.23947585844075014,
+        -0.10124876900024914,
+        0,
+        0.10124876900024914,
+        0.23947585844075014
+      ],
+      "translation": [
+        0.38,
+        0,
+        -0.171
+      ]
+    },
+    {
+      "id": "A-A-1",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        -0.12999999999999995,
+        -0.20739217700277573,
+        0.08768400605611813,
+        0.22516660498395408,
+        -0.119737929220375,
+        0.05062438450012455,
+        0,
+        0.10124876900024914,
+        0.23947585844075014
+      ],
+      "translation": [
+        -0.18999999999999992,
+        0.3290896534380867,
+        0
+      ]
+    },
+    {
+      "id": "A-A-2",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        -0.13000000000000012,
+        0.20739217700277568,
+        -0.08768400605611809,
+        -0.22516660498395402,
+        -0.11973792922037517,
+        0.05062438450012461,
+        0,
+        0.10124876900024914,
+        0.23947585844075014
+      ],
+      "translation": [
+        -0.19000000000000017,
+        -0.3290896534380866,
+        0.171
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.26,
+    "twist": 0,
+    "offset": 0.38,
+    "count": 3,
+    "anisotropy": 0,
+    "seedType": "circle",
+    "arrangement": "cyclic",
+    "id": "RSL-08-001"
+  },
+  "actualSeedTypes": [
+    "circle"
+  ],
+  "parameterNotes": [],
+  "symmetry": {
+    "label": "Screw-similarity recurrence",
+    "status": "not a global Euclidean screw symmetry",
+    "order": 1
+  },
+  "notes": [
+    "A bounded nonempty set cannot have a nonzero translation as an exact symmetry. Here “screw” names the rotation-plus-axial-translation maps followed by contraction.",
+    "Topology statements about retained seeds do not automatically apply to the homogeneous replacement attractor."
+  ]
+}

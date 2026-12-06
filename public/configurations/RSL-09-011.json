@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "id": "RSL-09-011",
+  "name": "Linked nursery 11",
+  "family": "linked-pair-inside",
+  "experiment": 9,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "circle",
+        "radius": 1.65
+      },
+      "color": "#efc879"
+    },
+    {
+      "id": "B",
+      "label": "Loop B",
+      "seed": {
+        "type": "hopf-link",
+        "radius": 0.55
+      },
+      "color": "#74d8cf"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-B-0",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        0.46,
+        0,
+        0,
+        0,
+        0.46,
+        0,
+        0,
+        0,
+        0.46
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "B-A-1",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        0.3772,
+        0,
+        0,
+        0,
+        0.3772,
+        0,
+        0,
+        0,
+        0.3772
+      ],
+      "translation": [
+        0.20900000000000002,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "B-A-2",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        0.3772,
+        0,
+        0,
+        0,
+        0.3772,
+        0,
+        0,
+        0,
+        0.3772
+      ],
+      "translation": [
+        -0.20900000000000002,
+        0,
+        0
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.46,
+    "twist": 0,
+    "offset": 0.38,
+    "count": 2,
+    "anisotropy": 0,
+    "seedType": "circle",
+    "arrangement": "cyclic",
+    "id": "RSL-09-011",
+    "requestedSeedType": "circle"
+  },
+  "actualSeedTypes": [
+    "circle",
+    "hopf-link"
+  ],
+  "parameterNotes": [],
+  "symmetry": {
+    "label": "Uncertified",
+    "status": "arrangement only",
+    "order": 1
+  },
+  "notes": [
+    "Each retained image of the Hopf-pair seed carries a nonzero pairwise linking number under its own nonsingular affine map. This does not establish that different recursive copies avoid one another.",
+    "Containment refers to relative visual scale, not containment inside a solid torus; this construction is not certified as an Antoine necklace.",
+    "Topology statements about retained seeds do not automatically apply to the homogeneous replacement attractor."
+  ]
+}

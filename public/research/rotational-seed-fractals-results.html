@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0b1014"><title>Results · Three Rings</title><meta name="description" content="Three linked rings. One connected, exactly self-similar spatial fractal, with an open centre and a complete linked triple inside every smaller copy."><link rel="canonical" href="https://okwhynot-wtf.github.io/rotational-seed-fractals/results.html"><meta property="og:title" content="Results · Three Rings"><meta property="og:description" content="Three linked rings. One connected, exactly self-similar spatial fractal, with an open centre and a complete linked triple inside every smaller copy."><meta property="og:type" content="website"><meta property="og:image" content="https://okwhynot-wtf.github.io/rotational-seed-fractals/assets/hero-poster.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><script defer src="assets/site.js"></script></head><body><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 42 42" fill="none" aria-hidden="true"><path d="M5 17 29 9 37 25 13 33Z" stroke="#e0b76a"/><path d="M13 5 29 15 29 37 13 27Z" stroke="#b2a1d7"/><path d="M5 25 13 9 37 17 29 33Z" stroke="#74bd9f"/></svg><span>THREE RINGS</span></a><nav class="main-nav" aria-label="Main navigation"><a href="index.html#structure">The structure</a><a href="definition.html">Mathematics</a><a href="media.html">Gallery</a><a href="reproduce.html">Reproduce</a><a href="https://github.com/okwhynot-wtf/rotational-seed-fractals">GitHub</a></nav><details class="mobile-menu"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="index.html#structure">The structure</a><a href="definition.html">Mathematics</a><a href="media.html">Gallery</a><a href="reproduce.html">Reproduce</a><a href="https://github.com/okwhynot-wtf/rotational-seed-fractals">GitHub</a></nav></details></header><main id="main"><div class="doc-shell"><aside class="doc-nav" aria-label="Explore Three Rings"><p>Explore the structure</p><a href="definition.html">Definition</a><a href="results.html" aria-current="page">Results</a><a href="paper.html">Proofs</a><a href="reproduce.html">Reproduce</a><a href="media.html">Gallery</a><a href="provenance.html">About the work</a><div class="source-nav"><p>Exact data</p><a href="https://github.com/okwhynot-wtf/rotational-seed-fractals/blob/main/survey/open-center-m3-q1_2.json">117-map recipe</a><a href="https://github.com/okwhynot-wtf/rotational-seed-fractals/blob/main/research/open_center_exact_certificate.json">Exact certificate</a></div></aside><article class="prose"><h1 id="results">Results</h1>
+<p>The open-centre three-ring fractal is an exactly self-similar, path-connected subset of three-dimensional space. Its complete linked motif occurs in every finite-word copy, while a quantified opening runs through its centre.</p>
+<p>All statements here concern the <strong>117-map, ratio-\(1/12\) attractor</strong> in the <a href="definition.html">exact definition</a>. The <a href="paper.html">paper</a> gives the proofs.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Established result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Defining similarities</td>
+<td>117 distinct maps, all with rational affine coefficients</td>
+</tr>
+<tr>
+<td>Scale per generation</td>
+<td>\(1/12\)</td>
+</tr>
+<tr>
+<td>Rotational symmetry</td>
+<td>Invariant under \(G(x,y,z)=(z,x,y)\), a \(120^\circ\) rotation</td>
+</tr>
+<tr>
+<td>Connectedness</td>
+<td>Any point can be joined to the retained seed by a rectifiable path</td>
+</tr>
+<tr>
+<td>Linked motif</td>
+<td>Three pairwise-unlinked but collectively nonsplittable rectangular loops</td>
+</tr>
+<tr>
+<td>Repetition</td>
+<td>Every \(f_w(K)\) contains the complete transformed linked triple</td>
+</tr>
+<tr>
+<td>Seed connections</td>
+<td>Three unit-length peripheral segments</td>
+</tr>
+<tr>
+<td>Guaranteed empty central ball</td>
+<td>Radius \(1-\sqrt{10}/11\approx0.7125202\)</td>
+</tr>
+<tr>
+<td>Guaranteed empty axial cylinder</td>
+<td>Radius \(1/\sqrt2-\sqrt{10}/11\approx0.4196270\)</td>
+</tr>
+<tr>
+<td>Hausdorff dimension</td>
+<td>\(1.4421141\ldots\leq\dim_HK\leq1.9164398\ldots\)</td>
+</tr>
+<tr>
+<td>Topological dimension</td>
+<td>Exactly one</td>
+</tr>
+<tr>
+<td>Ordinary three-dimensional volume</td>
+<td>Zero</td>
+</tr>
+</tbody>
+</table>
+<p>Distances use the coordinates of the \(4\times2\) seed rectangles.</p>
+<h2 id="connected-linked-triples-at-arbitrarily-small-scales">Connected linked triples at arbitrarily small scales</h2>
+<p>The three rectangles and their connections form a finite graph \(\Gamma\) retained literally inside \(K\). A map assigned to an edge piece sends an entire source interval onto that piece. Those images cover \(\Gamma\), and the image of the connected seed under each map remains attached to it.</p>
+<p>This gives connectedness. A stronger address-path argument joins any fixed point of \(\Gamma\) to any point of \(K\) with length at most</p>
+<p>\[
+\frac{507}{11}\approx46.09091.
+\]</p>
+<p>The bound is conservative. Its significance is that the limit paths have finite length.</p>
+<p>For every word \(w\),</p>
+<p>\[
+f_w(\Gamma)\subseteq f_w(K)\subseteq K.
+\]</p>
+<p>The whole three-ring motif therefore survives at every generation. Every neighbourhood of a point of \(K\) contains an arbitrarily small exact copy of the entire attractor.</p>
+<p>The selected three-loop subset has a separate link certificate. Exact projection and Fox three-colouring checks distinguish the triple from the three-component unlink, while explicit spanning-disk separation proves each pair is unlinked. See the <a href="https://github.com/okwhynot-wtf/rotational-seed-fractals/blob/main/research/verify_link.py">link calculation</a> and <a href="https://github.com/okwhynot-wtf/rotational-seed-fractals/blob/main/research/link_certificate.json">certificate</a>.</p>
+<h2 id="a-certified-opening">A certified opening</h2>
+<p>Let \(L=\{(t,t,t):t\in\mathbb R\}\) and set</p>
+<p>\[
+\delta=\frac{\sqrt{10}}{11}.
+\]</p>
+<p>The closed \(\delta\)-neighbourhood of \(\Gamma\) is invariant under the defining maps and contains \(K\). Since</p>
+<p>\[
+\operatorname{dist}(0,\Gamma)=1,\qquad
+\operatorname{dist}(\Gamma,L)=\frac1{\sqrt2},
+\]</p>
+<p>it follows that</p>
+<p>\[
+\operatorname{dist}(0,K)\geq1-\delta,\qquad
+\operatorname{dist}(K,L)\geq\frac1{\sqrt2}-\delta.
+\]</p>
+<p>Thus the corresponding open ball and infinite open cylinder are disjoint from the true attractor. The proof bounds the clearance of the infinite set.</p>
+<p>An individual smaller copy inherits a scaled opening. Other copies may enter that transformed region, so the root opening does not establish global clearance for every nested hole.</p>
+<h2 id="dimension-bounds">Dimension bounds</h2>
+<p>The dimension satisfies</p>
+<p>\[
+\boxed{\frac{\log36}{\log12}\leq\dim_HK
+\leq\frac{\log117}{\log12}}.
+\]</p>
+<p>The upper bound comes from covering \(K\) by its 117 children at each generation. The lower bound comes from a selected 36-map subsystem whose image balls are strictly separated. The open set condition determines that subsystem's dimension; it is not assumed for the full 117-map system.</p>
+<p>Exact integer inequalities also give the convenient strict bounds</p>
+<p>\[
+\frac75&lt;\dim_HK&lt;\frac{23}{12}.
+\]</p>
+<p>Indeed,</p>
+<p>\[
+36^5=60466176&gt;35831808=12^7,
+\]
+\[
+117^{12}=6580067382037190942729361
+&lt;6624737266949237011120128=12^{23}.
+\]</p>
+<p>The nontrivial connectedness of \(K\), together with \(\dim_HK&lt;2\), gives topological dimension one. Its three-dimensional volume is zero.</p>
+<h2 id="what-has-been-verified">What has been verified</h2>
+<p>The checks combine analytic proofs with independently implemented exact arithmetic:</p>
+<ul>
+<li>The <a href="https://github.com/okwhynot-wtf/rotational-seed-fractals/blob/main/survey/open_center.py">constructor</a> checks rational rotations, determinant one, source endpoints, interval covers and rotational conjugacy.</li>
+<li>The <a href="https://github.com/okwhynot-wtf/rotational-seed-fractals/blob/main/research/open_center_audit.py">saved-recipe audit</a> reads the exported rational maps without importing the constructor. It checks all 117 distinct maps, complete edge coverage, connection geometry, the opening constants and the separated 36-map subsystem.</li>
+<li>The <a href="https://github.com/okwhynot-wtf/rotational-seed-fractals/blob/main/research/open_center_exact_verify.py">seed verifier</a> independently reconstructs the finite geometry and verifies the distance and dimension inequalities with rational arithmetic.</li>
+</ul>
+<p>After splitting edges at the connection points, the seed has 18 vertices, 21 edges and one connected component. The selected subsystem's actual minimum squared separation between affine centres is \(81/200&gt;1/4\), sufficient for its radius-\(1/4\) image balls to be disjoint.</p>
+<p>The <a href="assets/map-audit.json">saved-recipe audit report</a> and <a href="https://github.com/okwhynot-wtf/rotational-seed-fractals/blob/main/research/open_center_exact_certificate.json">exact seed certificate</a> record these checks. They are internal reproducibility evidence, not external peer review.</p>
+<h2 id="scope">Scope</h2>
+<p>The exact Hausdorff dimension and full symmetry group remain undetermined. The three connections are shortest direct straight bridges between their respective rings, and form a minimal nonempty peripheral \(C_3\) orbit; no global optimum over all connecting networks is asserted.</p>
+<p>Rendered surfaces have finite thickness and resolution. They illustrate the attractor without defining its topology or volume. The project makes no claim of established historical priority.</p><div class="doc-meta">23 November 2026 · <a href="https://github.com/okwhynot-wtf/rotational-seed-fractals/blob/main/docs/results.md">View page source</a></div></article></div></main><footer class="site-footer"><div class="footer-top"><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 42 42" fill="none" aria-hidden="true"><path d="M5 17 29 9 37 25 13 33Z" stroke="#e0b76a"/><path d="M13 5 29 15 29 37 13 27Z" stroke="#b2a1d7"/><path d="M5 25 13 9 37 17 29 33Z" stroke="#74bd9f"/></svg><span>THREE RINGS</span></a><p>A spatial fractal by <a href="https://github.com/okwhynot-wtf">okwhynot-wtf</a>.<br>Exact geometry. Open definitions.</p><nav aria-label="Footer"><a href="paper.html">Proofs</a><a href="provenance.html">About the work</a><a href="https://github.com/okwhynot-wtf/rotational-seed-fractals">Source repository</a></nav></div><div class="footer-bottom"><span>2026 · Code &amp; data: MIT · Writing &amp; media: CC BY 4.0</span><a href="provenance.html#ai-assistance">AI assistance and research status</a></div></footer></body></html>

@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "id": "NOV-20261206-05-005",
+  "name": "Screw cascade · 05.005",
+  "family": "screw",
+  "experiment": 8,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "polygon",
+        "sides": 3,
+        "radius": 1
+      },
+      "color": "#efc879"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-A-0",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        0.07662564626083988,
+        -0.6121316879407867,
+        0.2588051266361092,
+        0.6645940843510189,
+        0.07057689391112264,
+        -0.02983943214522531,
+        0,
+        0.2605196447177871,
+        0.6161869045471338
+      ],
+      "translation": [
+        0.7363900292478501,
+        0,
+        -0.1656877565807663
+      ]
+    },
+    {
+      "id": "A-A-1",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        -0.0766256462608401,
+        0.6121316879407867,
+        -0.2588051266361092,
+        -0.6645940843510189,
+        -0.07057689391112286,
+        0.0298394321452254,
+        0,
+        0.2605196447177871,
+        0.6161869045471338
+      ],
+      "translation": [
+        -0.7363900292478501,
+        9.018176922424055e-17,
+        0.1656877565807663
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.6689968509785831,
+    "twist": 1.4560062724260316,
+    "offset": 0.7363900292478501,
+    "count": 2,
+    "anisotropy": 0,
+    "seedType": "polygon",
+    "arrangement": "cyclic",
+    "id": "NOV-20261206-05-005"
+  },
+  "actualSeedTypes": [
+    "polygon"
+  ],
+  "parameterNotes": [],
+  "symmetry": {
+    "label": "Screw-similarity recurrence",
+    "status": "not a global Euclidean screw symmetry",
+    "order": 1
+  },
+  "notes": [
+    "A bounded nonempty set cannot have a nonzero translation as an exact symmetry. Here “screw” names the rotation-plus-axial-translation maps followed by contraction.",
+    "Topology statements about retained seeds do not automatically apply to the homogeneous replacement attractor."
+  ],
+  "lastMutation": {
+    "operations": [],
+    "parent": "RSL-08-018"
+  }
+}

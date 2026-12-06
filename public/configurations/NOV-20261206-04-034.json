@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "id": "NOV-20261206-04-034",
+  "name": "Hybrid Anchored bouquet · 04.034",
+  "family": "shared-vertex",
+  "experiment": 5,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "circle",
+        "radius": 1,
+        "center": [
+          1,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "color": "#efc879"
+    },
+    {
+      "id": "T2",
+      "label": "Hybrid T2",
+      "seed": {
+        "type": "circle",
+        "radius": 1
+      },
+      "color": "#c9aeef"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-A-0",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        2.6980391046302266e-17,
+        -3.898528479707801e-18,
+        0.4451992975315079,
+        0.06366780172735696,
+        0.44062322401997156,
+        0,
+        -0.44062322401997156,
+        0.06366780172735696,
+        2.7260594735230564e-17
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "A-A-1",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        -3.4777448005717863e-17,
+        -5.006225361289673e-17,
+        -0.4451992975315079,
+        -0.0636678017273569,
+        -0.44062322401997156,
+        5.452118947046113e-17,
+        -0.44062322401997156,
+        0.0636678017273569,
+        2.7260594735230564e-17
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "new-type-in-NOV-20261206-03-003",
+      "from": "A",
+      "to": "T2",
+      "matrix": [
+        -3.5875153720285817e-17,
+        -5.164240468855909e-17,
+        -0.4592514445706359,
+        -0.06567739454677853,
+        -0.45453093314510795,
+        5.624208115972273e-17,
+        -0.45453093314510795,
+        0.06567739454677853,
+        2.8121040579861366e-17
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "new-type-out-NOV-20261206-03-003",
+      "from": "T2",
+      "to": "A",
+      "matrix": [
+        -3.4777448005717863e-17,
+        -5.006225361289673e-17,
+        -0.4451992975315079,
+        -0.0636678017273569,
+        -0.44062322401997156,
+        5.452118947046113e-17,
+        -0.44062322401997156,
+        0.0636678017273569,
+        2.7260594735230564e-17
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.35997262471355496,
+    "twist": 0.5008523654192687,
+    "offset": 0.9231261075288058,
+    "count": 2,
+    "anisotropy": 0,
+    "seedType": "circle",
+    "arrangement": "cyclic",
+    "id": "NOV-20261206-03-003",
+    "requestedSeedType": "circle"
+  },
+  "actualSeedTypes": [
+    "circle"
+  ],
+  "parameterNotes": [
+    "The parameters summarize the ancestral family and latest scalar perturbations; the explicit matrices and seeds define this hybrid."
+  ],
+  "symmetry": {
+    "label": "No global symmetry certified after graph mutation",
+    "status": "unresolved",
+    "order": 1
+  },
+  "notes": [
+    "A graph-mutated descendant of shared-vertex; its current type equations are authoritative.",
+    "Added, removed or redirected maps and heterogeneous seeds can invalidate properties of the original family. Convergence and topology must be checked on this configuration.",
+    "Affine maps retain their strict contraction; no global embedding or inter-copy separation is inferred."
+  ],
+  "grammarMutated": true,
+  "mutationHistory": [
+    {
+      "id": "NOV-20261206-03-003",
+      "parent": "SYM-D2",
+      "operations": [
+        "add-type"
+      ]
+    }
+  ],
+  "lastMutation": {
+    "operations": [],
+    "parent": "NOV-20261206-03-003"
+  }
+}

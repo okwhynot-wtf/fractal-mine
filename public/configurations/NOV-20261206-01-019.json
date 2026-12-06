@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "id": "NOV-20261206-01-019",
+  "name": "Pentagonal crown · 01.019",
+  "family": "pentagonal",
+  "experiment": 4,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "circle",
+        "radius": 1
+      },
+      "color": "#efc879"
+    },
+    {
+      "id": "B",
+      "label": "Loop B",
+      "seed": {
+        "type": "circle",
+        "radius": 1
+      },
+      "color": "#74d8cf"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-B-0",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        0.2886056122130657,
+        0.0799981426099285,
+        0,
+        -0.0799981426099285,
+        0.2886056122130657,
+        0,
+        0,
+        0,
+        0.29948773300740866
+      ],
+      "translation": [
+        -0.34837208212260157,
+        0,
+        0.18
+      ]
+    },
+    {
+      "id": "A-B-1",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        0.2886056122130657,
+        -0.0799981426099285,
+        0,
+        0.0799981426099285,
+        0.2886056122130657,
+        0,
+        0,
+        0,
+        0.29948773300740866
+      ],
+      "translation": [
+        0.34837208212260157,
+        0,
+        0.18
+      ]
+    },
+    {
+      "id": "B-A-2",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        0.2886056122130657,
+        0.0799981426099285,
+        0,
+        -0.0799981426099285,
+        0.2886056122130657,
+        0,
+        0,
+        0,
+        0.29948773300740866
+      ],
+      "translation": [
+        -0.34837208212260157,
+        0,
+        0.18
+      ]
+    },
+    {
+      "id": "B-A-3",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        0.2886056122130657,
+        -0.0799981426099285,
+        0,
+        0.0799981426099285,
+        0.2886056122130657,
+        0,
+        0,
+        0,
+        0.29948773300740866
+      ],
+      "translation": [
+        0.34837208212260157,
+        0,
+        0.18
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        6.123233995736766e-17,
+        -1,
+        0,
+        1,
+        6.123233995736766e-17
+      ],
+      "translation": [
+        0.7741601824946701,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "B",
+      "matrix": [
+        -1,
+        -7.498798913309288e-33,
+        1.2246467991473532e-16,
+        1.2246467991473532e-16,
+        -6.123233995736766e-17,
+        1,
+        0,
+        1,
+        6.123233995736766e-17
+      ],
+      "translation": [
+        -0.7741601824946701,
+        9.480727895194286e-17,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.29948773300740866,
+    "twist": 0.2703996558747527,
+    "offset": 0.7741601824946701,
+    "count": 2,
+    "anisotropy": 0,
+    "seedType": "circle",
+    "arrangement": "cyclic",
+    "id": "NOV-20261206-01-019"
+  },
+  "actualSeedTypes": [
+    "circle"
+  ],
+  "parameterNotes": [],
+  "symmetry": {
+    "label": "C2",
+    "status": "proved cyclic root orbit; identical geometric type equations",
+    "order": 2
+  },
+  "notes": [
+    "All type equations have the same geometry. The root placements form one complete cyclic orbit, so the retained root union has at least C_n symmetry. Additional symmetry is not excluded.",
+    "Topology statements about retained seeds do not automatically apply to the homogeneous replacement attractor."
+  ],
+  "lastMutation": {
+    "operations": [],
+    "parent": "SYM-C2-a"
+  }
+}

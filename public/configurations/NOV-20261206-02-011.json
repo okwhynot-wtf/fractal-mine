@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "id": "NOV-20261206-02-011",
+  "name": "Hybrid Mutual dipole · 02.011",
+  "family": "mutual-pair",
+  "experiment": 1,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "torus-knot",
+        "p": 2,
+        "q": 3,
+        "majorRadius": 0.72,
+        "minorRadius": 0.28
+      },
+      "color": "#efc879"
+    },
+    {
+      "id": "B",
+      "label": "Loop B",
+      "seed": {
+        "type": "torus-knot",
+        "p": 2,
+        "q": 3,
+        "majorRadius": 0.72,
+        "minorRadius": 0.28
+      },
+      "color": "#74d8cf"
+    },
+    {
+      "id": "T3",
+      "label": "Hybrid T3",
+      "seed": {
+        "type": "spline",
+        "closed": true,
+        "points": [
+          [
+            1.16,
+            0,
+            0
+          ],
+          [
+            0.6271067811865475,
+            0.7071067811865475,
+            0.22
+          ],
+          [
+            6.123233995736766e-17,
+            1,
+            2.694222958124177e-17
+          ],
+          [
+            -0.7871067811865475,
+            0.7071067811865476,
+            -0.22
+          ],
+          [
+            -0.84,
+            1.2246467991473532e-16,
+            -5.388445916248354e-17
+          ],
+          [
+            -0.7871067811865475,
+            -0.7071067811865475,
+            0.22
+          ],
+          [
+            -1.8369701987210297e-16,
+            -1,
+            8.08266887437253e-17
+          ],
+          [
+            0.6271067811865474,
+            -0.7071067811865477,
+            -0.22
+          ]
+        ]
+      },
+      "color": "#c9aeef"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-B-0",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        -0.2173978556742331,
+        -2.7718715273284804e-17,
+        0.45268097369108634,
+        0.45268097369108634,
+        -1.331177940464739e-17,
+        0.2173978556742331,
+        0,
+        0.5021771516045554,
+        3.07494820658727e-17
+      ],
+      "translation": [
+        0.7469023162610828,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "A-B-1",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        -0.20000602722029445,
+        0,
+        -0.4164664957957994,
+        0,
+        0.462002979476191,
+        0,
+        0.4164664957957994,
+        0,
+        -0.20000602722029445
+      ],
+      "translation": [
+        -0.7469023162610828,
+        0,
+        0.18
+      ]
+    },
+    {
+      "id": "B-A-2",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        -0.1989772037404209,
+        -2.5370040745111245e-17,
+        0.41432420780873075,
+        0.41432420780873075,
+        -1.2183839783199861e-17,
+        0.1989772037404209,
+        0,
+        0.4596264535301349,
+        2.8144003255956475e-17
+      ],
+      "translation": [
+        0.7935153659713563,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "B-A-3",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        -0.20000602722029445,
+        0,
+        -0.4164664957957994,
+        0,
+        0.462002979476191,
+        0,
+        0.4164664957957994,
+        0,
+        -0.20000602722029445
+      ],
+      "translation": [
+        -0.7469023162610828,
+        0,
+        0.18
+      ]
+    },
+    {
+      "id": "new-type-in-NOV-20261206-01-035",
+      "from": "A",
+      "to": "T3",
+      "matrix": [
+        -0.2173978556742331,
+        -2.7718715273284804e-17,
+        0.45268097369108634,
+        0.45268097369108634,
+        -1.331177940464739e-17,
+        0.2173978556742331,
+        0,
+        0.5021771516045554,
+        3.07494820658727e-17
+      ],
+      "translation": [
+        0.7469023162610828,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "new-type-out-NOV-20261206-01-035",
+      "from": "T3",
+      "to": "B",
+      "matrix": [
+        -0.2173978556742331,
+        -2.7718715273284804e-17,
+        0.45268097369108634,
+        0.45268097369108634,
+        -1.331177940464739e-17,
+        0.2173978556742331,
+        0,
+        0.5021771516045554,
+        3.07494820658727e-17
+      ],
+      "translation": [
+        0.7469023162610828,
+        0,
+        0
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "B",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        6.123233995736766e-17,
+        -1,
+        0,
+        1,
+        6.123233995736766e-17
+      ],
+      "translation": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.5122197899594902,
+    "twist": 1.5612970929782244,
+    "offset": 1.35,
+    "count": 2,
+    "anisotropy": 0,
+    "seedType": "torus-knot",
+    "arrangement": "cyclic",
+    "id": "NOV-20261206-01-035"
+  },
+  "actualSeedTypes": [
+    "torus-knot",
+    "spline"
+  ],
+  "parameterNotes": [
+    "The parameters summarize the ancestral family and latest scalar perturbations; the explicit matrices and seeds define this hybrid."
+  ],
+  "symmetry": {
+    "label": "No global symmetry certified after graph mutation",
+    "status": "unresolved",
+    "order": 1
+  },
+  "notes": [
+    "A graph-mutated descendant of mutual-pair; its current type equations are authoritative.",
+    "Added, removed or redirected maps and heterogeneous seeds can invalidate properties of the original family. Convergence and topology must be checked on this configuration.",
+    "Affine maps retain their strict contraction; no global embedding or inter-copy separation is inferred."
+  ],
+  "grammarMutated": true,
+  "mutationHistory": [
+    {
+      "id": "NOV-20261206-01-035",
+      "parent": "RSL-01-020",
+      "operations": [
+        "add-type"
+      ]
+    }
+  ],
+  "lastMutation": {
+    "operations": [],
+    "parent": "NOV-20261206-01-035"
+  }
+}

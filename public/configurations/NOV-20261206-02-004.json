@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "id": "NOV-20261206-02-004",
+  "name": "Hybrid Alternating meridians · 02.004",
+  "family": "alternating",
+  "experiment": 7,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "ellipse",
+        "radii": [
+          1,
+          0.58
+        ]
+      },
+      "color": "#efc879"
+    },
+    {
+      "id": "B",
+      "label": "Loop B",
+      "seed": {
+        "type": "ellipse",
+        "radii": [
+          1,
+          0.6499999999999999
+        ]
+      },
+      "color": "#74d8cf"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-B-0",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        0.18901662122219215,
+        0.06962001784762373,
+        0,
+        -4.2629966006837e-18,
+        1.1573930008270264e-17,
+        -0.2014304594229907,
+        -0.06962001784762373,
+        0.18901662122219215,
+        1.2334058369157318e-17
+      ],
+      "translation": [
+        -0.501929294783622,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "A-B-1",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        0.18901662122219215,
+        -0.06962001784762373,
+        0,
+        4.2629966006837e-18,
+        1.1573930008270264e-17,
+        -0.2014304594229907,
+        0.06962001784762373,
+        0.18901662122219215,
+        1.2334058369157318e-17
+      ],
+      "translation": [
+        0.501929294783622,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "B-A-2",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        0.18901662122219215,
+        0.06962001784762373,
+        0,
+        -4.2629966006837e-18,
+        1.1573930008270264e-17,
+        -0.2014304594229907,
+        -0.06962001784762373,
+        0.18901662122219215,
+        1.2334058369157318e-17
+      ],
+      "translation": [
+        -0.501929294783622,
+        0,
+        0
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0.501929294783622,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "B",
+      "matrix": [
+        -1,
+        -7.498798913309288e-33,
+        1.2246467991473532e-16,
+        1.2246467991473532e-16,
+        -6.123233995736766e-17,
+        1,
+        0,
+        1,
+        6.123233995736766e-17
+      ],
+      "translation": [
+        -0.501929294783622,
+        6.14686104255051e-17,
+        0.15
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.2014304594229907,
+    "twist": 0.35290800543044143,
+    "offset": 0.501929294783622,
+    "count": 2,
+    "anisotropy": 0,
+    "seedType": "ellipse",
+    "arrangement": "cyclic",
+    "id": "NOV-20261206-02-004"
+  },
+  "actualSeedTypes": [
+    "ellipse"
+  ],
+  "parameterNotes": [
+    "The parameters summarize the ancestral family and latest scalar perturbations; the explicit matrices and seeds define this hybrid."
+  ],
+  "symmetry": {
+    "label": "No global symmetry certified after graph mutation",
+    "status": "unresolved",
+    "order": 1
+  },
+  "notes": [
+    "A graph-mutated descendant of alternating; its current type equations are authoritative.",
+    "Added, removed or redirected maps and heterogeneous seeds can invalidate properties of the original family. Convergence and topology must be checked on this configuration.",
+    "Affine maps retain their strict contraction; no global embedding or inter-copy separation is inferred."
+  ],
+  "grammarMutated": true,
+  "mutationHistory": [
+    {
+      "id": "NOV-20261206-02-004",
+      "parent": "RSL-07-002",
+      "operations": [
+        "remove-edge"
+      ]
+    }
+  ],
+  "lastMutation": {
+    "operations": [
+      "remove-edge"
+    ],
+    "parent": "RSL-07-002"
+  }
+}

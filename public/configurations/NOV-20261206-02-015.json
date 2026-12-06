@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "id": "NOV-20261206-02-015",
+  "name": "Hybrid Screw cascade · 02.015",
+  "family": "screw",
+  "experiment": 8,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "torus-knot",
+        "p": 2,
+        "q": 3,
+        "majorRadius": 0.72,
+        "minorRadius": 0.28
+      },
+      "color": "#efc879"
+    },
+    {
+      "id": "T2",
+      "label": "Hybrid T2",
+      "seed": {
+        "type": "spline",
+        "closed": true,
+        "points": [
+          [
+            1.16,
+            0,
+            0
+          ],
+          [
+            0.6271067811865475,
+            0.7071067811865475,
+            0.22
+          ],
+          [
+            6.123233995736766e-17,
+            1,
+            2.694222958124177e-17
+          ],
+          [
+            -0.7871067811865475,
+            0.7071067811865476,
+            -0.22
+          ],
+          [
+            -0.84,
+            1.2246467991473532e-16,
+            -5.388445916248354e-17
+          ],
+          [
+            -0.7871067811865475,
+            -0.7071067811865475,
+            0.22
+          ],
+          [
+            -1.8369701987210297e-16,
+            -1,
+            8.08266887437253e-17
+          ],
+          [
+            0.6271067811865474,
+            -0.7071067811865477,
+            -0.22
+          ]
+        ]
+      },
+      "color": "#c9aeef"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-A-0",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        -0.22032537316065495,
+        -0.1405000203417159,
+        0.05940245583305127,
+        0.15254149427293606,
+        -0.20293310720740945,
+        0.08579874158475709,
+        0,
+        0.10435552604690146,
+        0.24682402986110671
+      ],
+      "translation": [
+        1.1924286501668395,
+        0,
+        -0.5365928925750778
+      ]
+    },
+    {
+      "id": "A-A-1",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        -0.021942122591273688,
+        0.24599523628138548,
+        -0.1040051177416616,
+        -0.26707811739188136,
+        -0.020210033244451704,
+        0.008544665006226991,
+        0,
+        0.10435552604690147,
+        0.24682402986110674
+      ],
+      "translation": [
+        -0.5962143250834195,
+        1.0326735032448704,
+        0
+      ]
+    },
+    {
+      "id": "A-A-2",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        0.24226749575192857,
+        -0.10549521593966955,
+        0.04460266190861032,
+        0.11453662311894527,
+        0.2231431404518611,
+        -0.09434340659098404,
+        0,
+        0.10435552604690147,
+        0.24682402986110674
+      ],
+      "translation": [
+        -0.5962143250834203,
+        -1.0326735032448702,
+        0.5365928925750778
+      ]
+    },
+    {
+      "id": "new-type-in-NOV-20261206-02-015",
+      "from": "A",
+      "to": "T2",
+      "matrix": [
+        -0.22032537316065495,
+        -0.1405000203417159,
+        0.05940245583305127,
+        0.15254149427293606,
+        -0.20293310720740945,
+        0.08579874158475709,
+        0,
+        0.10435552604690146,
+        0.24682402986110671
+      ],
+      "translation": [
+        1.1924286501668395,
+        0,
+        -0.5365928925750778
+      ]
+    },
+    {
+      "id": "new-type-out-NOV-20261206-02-015",
+      "from": "T2",
+      "to": "A",
+      "matrix": [
+        -0.22032537316065495,
+        -0.1405000203417159,
+        0.05940245583305127,
+        0.15254149427293606,
+        -0.20293310720740945,
+        0.08579874158475709,
+        0,
+        0.10435552604690146,
+        0.24682402986110671
+      ],
+      "translation": [
+        1.1924286501668395,
+        0,
+        -0.5365928925750778
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.2679779422516003,
+    "twist": 2.536021777005248,
+    "offset": 1.1924286501668395,
+    "count": 3,
+    "anisotropy": 0,
+    "seedType": "torus-knot",
+    "arrangement": "cyclic",
+    "id": "NOV-20261206-02-015"
+  },
+  "actualSeedTypes": [
+    "torus-knot",
+    "spline"
+  ],
+  "parameterNotes": [
+    "The parameters summarize the ancestral family and latest scalar perturbations; the explicit matrices and seeds define this hybrid."
+  ],
+  "symmetry": {
+    "label": "No global symmetry certified after graph mutation",
+    "status": "unresolved",
+    "order": 1
+  },
+  "notes": [
+    "A graph-mutated descendant of screw; its current type equations are authoritative.",
+    "Added, removed or redirected maps and heterogeneous seeds can invalidate properties of the original family. Convergence and topology must be checked on this configuration.",
+    "Affine maps retain their strict contraction; no global embedding or inter-copy separation is inferred."
+  ],
+  "grammarMutated": true,
+  "mutationHistory": [
+    {
+      "id": "NOV-20261206-02-015",
+      "parent": "RSL-08-005",
+      "operations": [
+        "add-type"
+      ]
+    }
+  ],
+  "lastMutation": {
+    "operations": [
+      "add-type"
+    ],
+    "parent": "RSL-08-005"
+  }
+}

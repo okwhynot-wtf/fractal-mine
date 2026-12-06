@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "id": "NOV-20261206-08-030",
+  "name": "Concentric shells · 08.030",
+  "family": "disjoint-nesting",
+  "experiment": 6,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "circle",
+        "radius": 1
+      },
+      "color": "#efc879"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-A-0",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        0.12243767820390411,
+        -0.4138196685896294,
+        0,
+        0.4138196685896294,
+        0.12243767820390411,
+        0,
+        0,
+        0,
+        0.43155266556423155
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.43155266556423155,
+    "twist": 1.2831309217355849,
+    "offset": 0.8152915268018841,
+    "count": 1,
+    "anisotropy": 0,
+    "seedType": "circle",
+    "arrangement": "cyclic",
+    "id": "NOV-20261206-08-030",
+    "requestedSeedType": "circle"
+  },
+  "actualSeedTypes": [
+    "circle"
+  ],
+  "parameterNotes": [],
+  "symmetry": {
+    "label": "SO(2) axial symmetry",
+    "status": "proved from circular seed and axial map",
+    "order": 0
+  },
+  "notes": [
+    "The retained set is the union of circles of radii s^n and their limiting origin. It has countably infinitely many connected components, Hausdorff dimension 1, and no inter-circle linking. The homogeneous attractor is only the origin.",
+    "A baseline known concentric-loop accumulation, retained to calibrate discovery rather than to claim novelty.",
+    "Topology statements about retained seeds do not automatically apply to the homogeneous replacement attractor."
+  ],
+  "lastMutation": {
+    "operations": [],
+    "parent": "RSL-06-008"
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "id": "NOV-20261206-05-036",
+  "name": "Hybrid Anchored bouquet · 05.036",
+  "family": "shared-vertex",
+  "experiment": 5,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "polygon",
+        "sides": 3,
+        "radius": 1
+      },
+      "color": "#efc879"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-A-0",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        1.8054487123055686e-17,
+        8.91803625969584e-18,
+        0.3288609937345609,
+        -0.14564258471756794,
+        0.29485215060580605,
+        0,
+        -0.29485215060580605,
+        -0.14564258471756794,
+        2.013692816707239e-17
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "A-A-1",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        0.1261301782382411,
+        -0.25534945278510335,
+        -0.16443049686728037,
+        0.07282129235878394,
+        -0.14742607530290297,
+        0.28480197488792486,
+        -0.2948521506058061,
+        -0.14564258471756794,
+        2.013692816707239e-17
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "A-A-2",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        -0.12613017823824105,
+        0.2553494527851033,
+        -0.1644304968672806,
+        0.072821292358784,
+        -0.1474260753029032,
+        -0.2848019748879248,
+        -0.29485215060580616,
+        -0.14564258471756789,
+        2.013692816707239e-17
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.3288609937345609,
+    "twist": -0.4587969007669017,
+    "offset": 0.544715081974864,
+    "count": 3,
+    "anisotropy": 0,
+    "seedType": "circle",
+    "arrangement": "cyclic",
+    "id": "NOV-20261206-05-036",
+    "requestedSeedType": "circle"
+  },
+  "actualSeedTypes": [
+    "polygon"
+  ],
+  "parameterNotes": [
+    "The parameters summarize the ancestral family and latest scalar perturbations; the explicit matrices and seeds define this hybrid."
+  ],
+  "symmetry": {
+    "label": "No global symmetry certified after graph mutation",
+    "status": "unresolved",
+    "order": 1
+  },
+  "notes": [
+    "A graph-mutated descendant of shared-vertex; its current type equations are authoritative.",
+    "Added, removed or redirected maps and heterogeneous seeds can invalidate properties of the original family. Convergence and topology must be checked on this configuration.",
+    "Affine maps retain their strict contraction; no global embedding or inter-copy separation is inferred."
+  ],
+  "grammarMutated": true,
+  "mutationHistory": [
+    {
+      "id": "NOV-20261206-05-036",
+      "parent": "SYM-D3",
+      "operations": [
+        "change-seed"
+      ]
+    }
+  ],
+  "lastMutation": {
+    "operations": [
+      "change-seed"
+    ],
+    "parent": "SYM-D3"
+  }
+}

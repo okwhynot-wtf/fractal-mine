@@ -1,0 +1,408 @@
+{
+  "schemaVersion": 1,
+  "id": "NOV-20261206-02-028",
+  "name": "Hybrid Unequal-scale relay · 02.028",
+  "family": "unequal-scales",
+  "experiment": 11,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "graph",
+        "vertices": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0.5,
+            0.9,
+            0
+          ],
+          [
+            0.5,
+            0.3,
+            0.8
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "color": "#efc879"
+    },
+    {
+      "id": "B",
+      "label": "Loop B",
+      "seed": {
+        "type": "graph",
+        "vertices": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0.5,
+            0.9,
+            0
+          ],
+          [
+            0.5,
+            0.3,
+            0.8
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "color": "#74d8cf"
+    },
+    {
+      "id": "C",
+      "label": "Loop C",
+      "seed": {
+        "type": "graph",
+        "vertices": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0.5,
+            0.9,
+            0
+          ],
+          [
+            0.5,
+            0.3,
+            0.8
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "color": "#da91c8"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-B-0",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        0.12361239299242374,
+        -0.15180937329191696,
+        0.08293383861099966,
+        0.17298585897708496,
+        0.10848008052369079,
+        -0.05926293808854716,
+        0,
+        0.10193192540927652,
+        0.18658513791219017
+      ],
+      "translation": [
+        0.777581344153732,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "A-C-1",
+      "from": "A",
+      "to": "C",
+      "matrix": [
+        0.11082490406217302,
+        0,
+        -0.1550907701173865,
+        0,
+        0.19061822141651066,
+        0,
+        0.1550907701173865,
+        0,
+        0.11082490406217302
+      ],
+      "translation": [
+        -0.388790672076866,
+        0,
+        0.25
+      ]
+    },
+    {
+      "id": "B-C-2",
+      "from": "B",
+      "to": "C",
+      "matrix": [
+        -0.28458749826785357,
+        -0.024263135751497696,
+        0.013255011472461078,
+        0.027647695846682783,
+        -0.24974902581187497,
+        0.1364385146370884,
+        0,
+        0.13708086520557877,
+        0.2509248406405316
+      ],
+      "translation": [
+        -0.38879067207686585,
+        0.6734051975459824,
+        0
+      ]
+    },
+    {
+      "id": "B-A-3",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        0.1363998819226745,
+        0,
+        -0.19088094783678342,
+        0,
+        0.23460704174339775,
+        0,
+        0.19088094783678342,
+        0,
+        0.1363998819226745
+      ],
+      "translation": [
+        -0.388790672076866,
+        0,
+        0.25
+      ]
+    },
+    {
+      "id": "C-A-4",
+      "from": "C",
+      "to": "B",
+      "matrix": [
+        0.148696332475772,
+        0.2869899454144398,
+        -0.156783321740042,
+        -0.327023300002958,
+        0.1304933083977906,
+        -0.07128881928566662,
+        0,
+        0.172229805001881,
+        0.31526454336887305
+      ],
+      "translation": [
+        -0.38879067207686635,
+        -0.6734051975459822,
+        0
+      ]
+    },
+    {
+      "id": "C-B-5",
+      "from": "C",
+      "to": "B",
+      "matrix": [
+        0.16197485978317594,
+        0,
+        -0.2266711255561803,
+        0,
+        0.2785958620702848,
+        0,
+        0.2266711255561803,
+        0,
+        0.16197485978317594
+      ],
+      "translation": [
+        -0.388790672076866,
+        0,
+        0.25
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0.777581344153732,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "B",
+      "matrix": [
+        -0.4999999999999998,
+        -5.3028761936245346e-17,
+        0.8660254037844387,
+        0.8660254037844387,
+        -3.061616997868382e-17,
+        0.4999999999999998,
+        0,
+        1,
+        6.123233995736766e-17
+      ],
+      "translation": [
+        -0.38879067207686585,
+        0.6734051975459824,
+        0.15
+      ]
+    },
+    {
+      "type": "C",
+      "matrix": [
+        -0.5000000000000004,
+        0.8660254037844385,
+        0,
+        -0.8660254037844385,
+        -0.5000000000000004,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        -0.38879067207686635,
+        -0.6734051975459822,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.366573502724059,
+    "twist": 0.9503513988805935,
+    "offset": 0.777581344153732,
+    "count": 3,
+    "anisotropy": 0,
+    "seedType": "graph",
+    "arrangement": "cyclic",
+    "id": "NOV-20261206-02-028"
+  },
+  "actualSeedTypes": [
+    "graph"
+  ],
+  "parameterNotes": [
+    "The parameters summarize the ancestral family and latest scalar perturbations; the explicit matrices and seeds define this hybrid."
+  ],
+  "symmetry": {
+    "label": "No global symmetry certified after graph mutation",
+    "status": "unresolved",
+    "order": 1
+  },
+  "notes": [
+    "A graph-mutated descendant of unequal-scales; its current type equations are authoritative.",
+    "Added, removed or redirected maps and heterogeneous seeds can invalidate properties of the original family. Convergence and topology must be checked on this configuration.",
+    "Affine maps retain their strict contraction; no global embedding or inter-copy separation is inferred."
+  ],
+  "grammarMutated": true,
+  "mutationHistory": [
+    {
+      "id": "NOV-20261206-02-028",
+      "parent": "SEED-graph",
+      "operations": [
+        "rewire"
+      ]
+    }
+  ],
+  "lastMutation": {
+    "operations": [
+      "rewire"
+    ],
+    "parent": "SEED-graph"
+  }
+}

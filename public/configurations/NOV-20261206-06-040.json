@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "id": "NOV-20261206-06-040",
+  "name": "Alternating meridians · 06.040",
+  "family": "alternating",
+  "experiment": 7,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "torus-knot",
+        "p": 2,
+        "q": 3,
+        "majorRadius": 0.72,
+        "minorRadius": 0.28
+      },
+      "color": "#efc879"
+    },
+    {
+      "id": "B",
+      "label": "Loop B",
+      "seed": {
+        "type": "torus-knot",
+        "p": 2,
+        "q": 3,
+        "majorRadius": 0.72,
+        "minorRadius": 0.28
+      },
+      "color": "#74d8cf"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-B-0",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        0.074606472126378,
+        0.5266670640059745,
+        0,
+        -3.2249056707562545e-17,
+        4.568328864262252e-18,
+        -0.5319251093827188,
+        -0.5266670640059745,
+        0.074606472126378,
+        3.257101912958261e-17
+      ],
+      "translation": [
+        -0.8367829230614007,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "A-B-1",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        0.074606472126378,
+        -0.5266670640059745,
+        0,
+        3.2249056707562545e-17,
+        4.568328864262252e-18,
+        -0.5319251093827188,
+        0.5266670640059745,
+        0.074606472126378,
+        3.257101912958261e-17
+      ],
+      "translation": [
+        0.8367829230614007,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "B-A-2",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        0.074606472126378,
+        0.5266670640059745,
+        0,
+        -3.2249056707562545e-17,
+        4.568328864262252e-18,
+        -0.5319251093827188,
+        -0.5266670640059745,
+        0.074606472126378,
+        3.257101912958261e-17
+      ],
+      "translation": [
+        -0.8367829230614007,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "B-A-3",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        0.074606472126378,
+        -0.5266670640059745,
+        0,
+        3.2249056707562545e-17,
+        4.568328864262252e-18,
+        -0.5319251093827188,
+        0.5266670640059745,
+        0.074606472126378,
+        3.257101912958261e-17
+      ],
+      "translation": [
+        0.8367829230614007,
+        0,
+        0
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0.8367829230614007,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "B",
+      "matrix": [
+        -1,
+        -7.498798913309288e-33,
+        1.2246467991473532e-16,
+        1.2246467991473532e-16,
+        -6.123233995736766e-17,
+        1,
+        0,
+        1,
+        6.123233995736766e-17
+      ],
+      "translation": [
+        -0.8367829230614007,
+        1.0247635283083103e-16,
+        0.15
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.5319251093827188,
+    "twist": 1.4300748724865282,
+    "offset": 0.8367829230614007,
+    "count": 2,
+    "anisotropy": 0,
+    "seedType": "torus-knot",
+    "arrangement": "cyclic",
+    "id": "NOV-20261206-06-040"
+  },
+  "actualSeedTypes": [
+    "torus-knot"
+  ],
+  "parameterNotes": [],
+  "symmetry": {
+    "label": "No global symmetry certified",
+    "status": "not certified",
+    "order": 1
+  },
+  "notes": [
+    "Topology statements about retained seeds do not automatically apply to the homogeneous replacement attractor."
+  ],
+  "lastMutation": {
+    "operations": [],
+    "parent": "RSL-07-019"
+  }
+}

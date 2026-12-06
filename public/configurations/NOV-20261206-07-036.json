@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "NOV-20261206-07-036",
+  "name": "Concentric shells · 07.036",
+  "family": "disjoint-nesting",
+  "experiment": 6,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "circle",
+        "radius": 1
+      },
+      "color": "#efc879"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-A-0",
+      "from": "A",
+      "to": "A",
+      "matrix": [
+        -0.17147460486571164,
+        -0.561001506049779,
+        0,
+        0.561001506049779,
+        -0.17147460486571164,
+        0,
+        0,
+        0,
+        0.5866227321745827
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.5866227321745827,
+    "twist": 1.8674358403685059,
+    "offset": 1.052131731249392,
+    "count": 1,
+    "anisotropy": 0,
+    "seedType": "circle",
+    "arrangement": "cyclic",
+    "id": "NOV-20261206-07-036",
+    "requestedSeedType": "spline"
+  },
+  "actualSeedTypes": [
+    "circle"
+  ],
+  "parameterNotes": [
+    "Requested seed spline is overridden by this family's fixed analytic seed construction."
+  ],
+  "symmetry": {
+    "label": "SO(2) axial symmetry",
+    "status": "proved from circular seed and axial map",
+    "order": 0
+  },
+  "notes": [
+    "The retained set is the union of circles of radii s^n and their limiting origin. It has countably infinitely many connected components, Hausdorff dimension 1, and no inter-circle linking. The homogeneous attractor is only the origin.",
+    "A baseline known concentric-loop accumulation, retained to calibrate discovery rather than to claim novelty.",
+    "Topology statements about retained seeds do not automatically apply to the homogeneous replacement attractor."
+  ],
+  "lastMutation": {
+    "operations": [],
+    "parent": "RSL-06-019"
+  }
+}

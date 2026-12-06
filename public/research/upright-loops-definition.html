@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Upright Loops research documentation. Definition.">
+  <meta name="theme-color" content="#080f11">
+  <meta property="og:title" content="Definition — Upright Loops">
+  <meta property="og:description" content="Upright Loops research documentation. Definition.">
+  <meta property="og:image" content="https://okwhynot-wtf.github.io/upright-loops/assets/media/whole.png">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://okwhynot-wtf.github.io/upright-loops/definition.html">
+  <title>Definition — Upright Loops</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/site.js" defer></script>
+  <script src="assets/math.js"></script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body class="document">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="index.html" aria-label="Upright Loops home">UPRIGHT LOOPS</a>
+    <nav aria-label="Main navigation">
+      <a href="definition.html">Definition</a><a href="results.html">Results</a><a href="gallery.html">Gallery</a><a href="nested-infinities/">Nested Infinities</a><a href="reproduce.html">Reproduce</a>
+      <a class="repo-link" href="https://github.com/okwhynot-wtf/upright-loops">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main" class="document-shell wrap"><aside class="sidebar"><nav aria-label="Research pages"><a href="definition.html" aria-current="page">Definition</a><a href="results.html">Results &amp; evidence</a><a href="related.html">Published relatives</a><a href="reproduce.html">Reproduce</a><a href="media.html">Films &amp; TouchDesigner</a><a href="nested-infinities.html">Nested Infinities</a><a href="provenance.html">Credits &amp; AI</a></nav></aside><article class="article"><div class="source-link"><a href="https://github.com/okwhynot-wtf/upright-loops/blob/main/docs/definition.md">Read or suggest a correction on GitHub ↗</a></div><h1 id="the-exact-construction">The exact construction</h1>
+<p>Upright Loops is the compact attractor of sixteen fixed, orientation-preserving similarities in three-dimensional space. Its defining unit follows two eight-edge loops sharing one central vertex. Every smaller cylinder is an exact similar image of the entire attractor, so the construction continues indefinitely.</p>
+<p>The authoritative data is <a href="https://github.com/okwhynot-wtf/upright-loops/blob/main/data/upright-loops.json">upright-loops.json</a>. The rational vertices and edge directions define the mathematics; the decimal matrices in that file are convenient display exports.</p>
+<h2 id="vertices-and-directed-edges">Vertices and directed edges</h2>
+<p>The reference endpoints are A=(-1,0,0) and B=(1,0,0), two units apart. Vertex indices are zero-based.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Index</th>
+<th style="text-align: right;">x</th>
+<th style="text-align: right;">y</th>
+<th style="text-align: right;">z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">-1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">-4/5</td>
+<td style="text-align: right;">-2/5</td>
+<td style="text-align: right;">-1/20</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">-1/2</td>
+<td style="text-align: right;">-1/2</td>
+<td style="text-align: right;">1/20</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">-1/5</td>
+<td style="text-align: right;">-2/5</td>
+<td style="text-align: right;">-1/20</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">-1/5</td>
+<td style="text-align: right;">2/5</td>
+<td style="text-align: right;">-1/20</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">-1/2</td>
+<td style="text-align: right;">1/2</td>
+<td style="text-align: right;">1/20</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">-4/5</td>
+<td style="text-align: right;">2/5</td>
+<td style="text-align: right;">-1/20</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">-2/5</td>
+<td style="text-align: right;">1/20</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">1/2</td>
+<td style="text-align: right;">-1/2</td>
+<td style="text-align: right;">-1/20</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">4/5</td>
+<td style="text-align: right;">-2/5</td>
+<td style="text-align: right;">1/20</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">4/5</td>
+<td style="text-align: right;">2/5</td>
+<td style="text-align: right;">1/20</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">1/2</td>
+<td style="text-align: right;">1/2</td>
+<td style="text-align: right;">-1/20</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">2/5</td>
+<td style="text-align: right;">1/20</td>
+</tr>
+</tbody>
+</table>
+<p>Maps 0–7 follow the left cycle:</p>
+<p><code>0→1→2→3→4→5→6→7→0</code>.</p>
+<p>Maps 8–15 follow the right cycle:</p>
+<p><code>4→8→9→10→11→12→13→14→4</code>.</p>
+<h2 id="the-similarity-on-an-edge">The similarity on an edge</h2>
+<p>For an edge U→V, set e=V−U, L=|e| and v=e/L. Define</p>
+<pre><code class="language-text">w = (-v_y, v_x, 0) / sqrt(v_x²+v_y²)
+n = v × w
+R = [v, n, -w]                 # columns, not rows
+r = L/2
+t = (U+V)/2
+f(x) = r R x + t
+</code></pre>
+<p>No edge has zero horizontal projection. This is a fixed positive 90-degree local roll about each directed edge: the stored half-angle tangent is q=tan(90°/2)=1 for every map. It gives f(A)=U and f(B)=V exactly.</p>
+<p>Eight contractions are 9/40 and eight are sqrt(11)/20. All are less than one, so the standard contraction theorem supplies a unique nonempty compact set</p>
+<pre><code class="language-text">K = f_0(K) ∪ f_1(K) ∪ ... ∪ f_15(K).
+</code></pre>
+<p>The rational construction and square roots place every coefficient in Q(sqrt2,sqrt5,sqrt11). <a href="https://github.com/okwhynot-wtf/upright-loops/blob/main/research/upright/intersections/independent_certificate.py">The exact checker</a> reconstructs the maps directly from the vertices and checks orthogonality, orientation, scales and endpoint matching.</p>
+<h2 id="what-an-infinite-zoom-means">What an infinite zoom means</h2>
+<p>For a finite address w=(i₁,…,iₙ), write f_w=f_i₁∘…∘f_iₙ, with the first letter outermost. The cylinder K_w=f_w(K) contains a complete smaller copy. Its diameter is the diameter of K multiplied by the product of its contraction factors, tending to zero along every infinite address.</p>
+<p>The endpoint graph guarantees that K is connected and retains all fifteen vertices. Four of those vertices are noncoplanar, so the attractor has full three-dimensional affine span. The two root loops can be realized as continuous paths in K; their straight polygonal construction edges should not be mistaken for material in K.</p>
+<p>A rendered point cloud, mesh, bead or tube has finite resolution and thickness. It illustrates K and does not define it. Changing glyph size or lighting leaves the similarities fixed; changing edge rolls creates a different member of the broader construction family. The results on this site concern the fixed Upright recipe unless explicitly stated otherwise.</p>
+<p>See <a href="results.html">results and proof status</a>, <a href="related.html">related work</a>, and <a href="reproduce.html">reproduction</a>.</p></article></main>
+  <footer class="footer wrap">
+    <div><a class="wordmark" href="index.html">UPRIGHT LOOPS</a><p>An independent project by <a href="https://github.com/okwhynot-wtf">okwhynot-wtf</a>.</p></div>
+    <div class="footer-links"><a href="provenance.html">Credits &amp; AI assistance</a><a href="media.html">Films &amp; TouchDesigner</a><a href="https://okwhynot-wtf.github.io/sixfold/">Sixfold ↗</a><a href="https://github.com/okwhynot-wtf/upright-loops/blob/main/CONTENT-LICENSE.md">Reuse &amp; licences</a></div>
+  </footer>
+</body>
+</html>

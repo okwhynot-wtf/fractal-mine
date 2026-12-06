@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "id": "NOV-20261206-05-039",
+  "name": "Hybrid Unequal-scale relay · 05.039",
+  "family": "unequal-scales",
+  "experiment": 11,
+  "constructionMode": "condensation",
+  "components": [
+    {
+      "id": "A",
+      "label": "Loop A",
+      "seed": {
+        "type": "ellipse",
+        "radii": [
+          1,
+          0.58
+        ]
+      },
+      "color": "#efc879"
+    },
+    {
+      "id": "B",
+      "label": "Loop B",
+      "seed": {
+        "type": "ellipse",
+        "radii": [
+          1,
+          0.6499999999999999
+        ]
+      },
+      "color": "#74d8cf"
+    },
+    {
+      "id": "C",
+      "label": "Loop C",
+      "seed": {
+        "type": "ellipse",
+        "radii": [
+          1,
+          0.72
+        ]
+      },
+      "color": "#da91c8"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A-B-0",
+      "from": "A",
+      "to": "B",
+      "matrix": [
+        -0.19556059381625945,
+        -0.22815413114836997,
+        0.12464116991450122,
+        0.2599802469375763,
+        -0.17162056692607558,
+        0.09375674302011795,
+        0,
+        0.15596713788293995,
+        0.28549593088535463
+      ],
+      "translation": [
+        0.9481435300968588,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "A-C-1",
+      "from": "A",
+      "to": "C",
+      "matrix": [
+        -0.17533018755940505,
+        0,
+        -0.23308573863368912,
+        0,
+        0.2916669954314828,
+        0,
+        0.23308573863368912,
+        0,
+        -0.17533018755940505
+      ],
+      "translation": [
+        -0.4740717650484294,
+        0,
+        0.25
+      ]
+    },
+    {
+      "id": "B-C-2",
+      "from": "B",
+      "to": "C",
+      "matrix": [
+        -0.17128961570539827,
+        0.35329271094545184,
+        -0.19300468763316292,
+        -0.40257489869036966,
+        -0.15032077977596084,
+        0.08212061626686752,
+        0,
+        0.2097489095667124,
+        0.3839428036044425
+      ],
+      "translation": [
+        -0.4740717650484292,
+        0.8211163834977353,
+        0
+      ]
+    },
+    {
+      "id": "B-A-3",
+      "from": "B",
+      "to": "A",
+      "matrix": [
+        -0.21579100007311391,
+        0,
+        -0.28687475524146355,
+        0,
+        0.3589747636079788,
+        0,
+        0.28687475524146355,
+        0,
+        -0.21579100007311391
+      ],
+      "translation": [
+        -0.4740717650484294,
+        0,
+        0.25
+      ]
+    },
+    {
+      "id": "C-A-4",
+      "from": "C",
+      "to": "A",
+      "matrix": [
+        0.5456399988507896,
+        -0.05837877774443122,
+        0.031892471635820034,
+        0.0665222627244089,
+        0.47884414806133596,
+        -0.2615937503330365,
+        0,
+        0.2635306812504848,
+        0.4823896763235303
+      ],
+      "translation": [
+        -0.47407176504842985,
+        -0.8211163834977351,
+        0
+      ]
+    },
+    {
+      "id": "C-B-5",
+      "from": "C",
+      "to": "B",
+      "matrix": [
+        -0.2562518125868228,
+        0,
+        -0.34066377184923796,
+        0,
+        0.42628253178447484,
+        0,
+        0.34066377184923796,
+        0,
+        -0.2562518125868228
+      ],
+      "translation": [
+        -0.4740717650484294,
+        0,
+        0.25
+      ]
+    },
+    {
+      "id": "new-edge-NOV-20261206-04-033",
+      "from": "C",
+      "to": "B",
+      "matrix": [
+        -0.2717211952390521,
+        0,
+        -0.36122892683990593,
+        0,
+        0.45201631113052676,
+        0,
+        0.36122892683990593,
+        0,
+        -0.2717211952390521
+      ],
+      "translation": [
+        -0.331563207430997,
+        0.13104948724397164,
+        0.309561053774817
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "type": "A",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0.9481435300968588,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "B",
+      "matrix": [
+        -0.4999999999999998,
+        -5.3028761936245346e-17,
+        0.8660254037844387,
+        0.8660254037844387,
+        -3.061616997868382e-17,
+        0.4999999999999998,
+        0,
+        1,
+        6.123233995736766e-17
+      ],
+      "translation": [
+        -0.4740717650484292,
+        0.8211163834977353,
+        0.15
+      ]
+    },
+    {
+      "type": "C",
+      "matrix": [
+        -0.5000000000000004,
+        0.8660254037844385,
+        0,
+        -0.8660254037844385,
+        -0.5000000000000004,
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        -0.47407176504842985,
+        -0.8211163834977351,
+        0
+      ]
+    }
+  ],
+  "depth": 3,
+  "parameters": {
+    "scale": 0.4814645284600556,
+    "twist": 1.8555913843403908,
+    "offset": 1.066783076170832,
+    "count": 3,
+    "anisotropy": 0,
+    "seedType": "ellipse",
+    "arrangement": "cyclic",
+    "id": "NOV-20261206-04-033"
+  },
+  "actualSeedTypes": [
+    "ellipse"
+  ],
+  "parameterNotes": [
+    "The parameters summarize the ancestral family and latest scalar perturbations; the explicit matrices and seeds define this hybrid."
+  ],
+  "symmetry": {
+    "label": "No global symmetry certified after graph mutation",
+    "status": "unresolved",
+    "order": 1
+  },
+  "notes": [
+    "A graph-mutated descendant of unequal-scales; its current type equations are authoritative.",
+    "Added, removed or redirected maps and heterogeneous seeds can invalidate properties of the original family. Convergence and topology must be checked on this configuration.",
+    "Affine maps retain their strict contraction; no global embedding or inter-copy separation is inferred."
+  ],
+  "grammarMutated": true,
+  "mutationHistory": [
+    {
+      "id": "NOV-20261206-04-033",
+      "parent": "RSL-11-020",
+      "operations": [
+        "add-edge"
+      ]
+    }
+  ],
+  "lastMutation": {
+    "operations": [],
+    "parent": "NOV-20261206-04-033"
+  }
+}
