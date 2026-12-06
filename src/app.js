@@ -3,6 +3,7 @@ import { LoopViewer, palette } from './viewer.js';
 import { experiments, makeExperiment } from './discovery/experiments.js';
 
 const $=s=>document.querySelector(s);
+const assetURL=path=>new URL(path.replace(/^\/?(public\/)?/,''),new URL('.',location.href)).href;
 const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clone=o=>structuredClone(o);
 const fmt=(v,d=3)=>v!==null&&v!==undefined&&Number.isFinite(Number(v))?Number(v).toFixed(d):'—';
@@ -83,7 +84,7 @@ $('#app').innerHTML=`
 
 function toast(message,type='info'){const el=$('#toast');el.textContent=message;el.dataset.type=type;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),6000);}
 $('.research-feature').insertAdjacentHTML('beforeend',`<div class="divider"></div><div class="section-label">LOAD A RECONSTRUCTED BASELINE</div><div class="reference-buttons"><button class="button small" data-reference="reference-upright-loops">Upright Loops · 16 maps</button><button class="button small" data-reference="reference-three-rings">Three Rings · 117 maps</button><button class="button small" data-reference="reference-open-counterflow">Open Counterflow · 29 maps</button><button class="button small" data-reference="reference-nested-infinities">Nested Infinities · mutual types</button></div><p class="tiny">Open Counterflow is a public comparison recipe. The exact Gold video recipe was not available and has not been substituted silently.</p>`);
-document.querySelectorAll('[data-reference]').forEach(button=>button.onclick=async()=>{try{const response=await fetch(`/research/reference-configs/${button.dataset.reference}.json`);if(!response.ok)throw new Error('Reference configuration unavailable');const cfg=await response.json();$('#generations').value='last';await selectCandidate({id:cfg.id,name:cfg.name,config:cfg,depth:cfg.depth,verifiedReference:true});changeView('explore');}catch(e){toast(e.message,'error');}});
+document.querySelectorAll('[data-reference]').forEach(button=>button.onclick=async()=>{try{const response=await fetch(assetURL(`research/reference-configs/${button.dataset.reference}.json`));if(!response.ok)throw new Error('Reference configuration unavailable');const cfg=await response.json();$('#generations').value='last';await selectCandidate({id:cfg.id,name:cfg.name,config:cfg,depth:cfg.depth,verifiedReference:true});changeView('explore');}catch(e){toast(e.message,'error');}});
 $('#saved-button').insertAdjacentHTML('afterend',`<button id="local-archive" class="text-button">Local search archive <span id="local-archive-count">${liveArchive.length}</span></button>`);
 $('#seed-type').insertAdjacentHTML('beforeend','<option value="graph">Spatial graph with junctions</option>');
 $('#seed-type').parentElement.insertAdjacentHTML('afterend','<p id="seed-summary" class="tiny"></p>');
@@ -106,7 +107,7 @@ function allCandidates(){return catalogue?.candidates||[];}
 function shortlist(){const ids=catalogue?.shortlist||[];return ids.map(id=>typeof id==='string'?allCandidates().find(c=>c.id===id):id).filter(Boolean);}
 function familyId(c){return typeof c.family==='object'?c.family.id:c.family;}
 function familyName(id){return (catalogue?.families||experiments).find(e=>e.id===id)?.name||id||'Custom construction';}
-function previewUrl(c){return c.preview?`/${c.preview.replace(/^\/?(public\/)?/,'')}`:null;}
+function previewUrl(c){return c.preview?assetURL(c.preview):null;}
 function renderCandidateList(){
   const family=$('#family').value;let candidates=allCandidates().filter(c=>familyId(c)===family);const preferred=shortlist().filter(c=>familyId(c)===family);const ordered=[...preferred,...candidates.filter(c=>!preferred.some(p=>p.id===c.id))].slice(0,5);
   $('#candidate-number').textContent=`${candidates.length} trials`;
@@ -124,7 +125,7 @@ function params(){return{scale:+$('#scale').value,twist:+$('#twist').value*Math.
 async function selectCandidate(candidate){
   if(!candidate)return;active=candidate;modified=false;
   try{
-    config=clone(candidate.config||await(await fetch('/'+candidate.configuration.replace(/^\/?(public\/)?/,''))).json());
+    config=clone(candidate.config||await(await fetch(assetURL(candidate.configuration))).json());
     config.constructionMode=config.constructionMode??config.mode??'replacement';
     if(config.reference&&!candidate.verifiedReference){config.derivedFrom=config.id;config.reference=false;}
     const family=familyId(candidate);if([...$('#family').options].some(e=>e.value===family))$('#family').value=family;
@@ -260,7 +261,7 @@ function renderCatalogue(){
 $('#catalogue-family').onchange=renderCatalogue;$('#catalogue-sort').onchange=renderCatalogue;$('#download-catalogue').onclick=()=>download(catalogue,'loop-lab-catalogue.json');
 async function openReport(path,title){
   try{
-    const response=await fetch(path);if(!response.ok)throw new Error('Report not available.');const content=await response.text();
+    const response=await fetch(assetURL(path));if(!response.ok)throw new Error('Report not available.');const content=await response.text();
     const [{marked},{default:DOMPurify}]=await Promise.all([import('marked'),import('dompurify')]);
     const safe=DOMPurify.sanitize(marked.parse(content),{USE_PROFILES:{html:true}});
     const doc=new DOMParser().parseFromString(safe,'text/html');
@@ -295,7 +296,7 @@ async function runLiveSearch(){
 async function init(){
   try{
     viewer=new LoopViewer($('#viewport'));
-    const response=await fetch('/catalogue.json');
+    const response=await fetch(assetURL('catalogue.json'));
     if(response.ok&&response.headers.get('content-type')?.includes('application/json'))catalogue=await response.json();
     else {const candidates=experiments.map(f=>({id:f.id,name:f.name,family:f.id,config:makeExperiment(f.id),parameters:makeExperiment(f.id).parameters}));catalogue={candidates,shortlist:candidates.map(c=>c.id)};toast('Using built-in families. The generated research catalogue is not available in this build.');}
     const families=[...experiments,...(catalogue.families||[]).filter(f=>!experiments.some(e=>e.id===f.id))];

@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-07",
+  "scope": "Integrated Fractal Mine prototype",
+  "unitTestsPassed": 97,
+  "catalogueEntries": 631,
+  "recursiveRouteAudit": {"supported":573,"unsupportedMaps":54,"precisionLimited":4,"completeWithinDefaultGeometryBudget":573},
+  "browserChecks": ["catalogue loads", "change scaffold roll", "save named variation", "reopen after reload", "play and seek recursive journey", "mine 36 variations and open one of 12 results", "share recipe and reopen recursive journey", "portrait view", "390px responsive layout without horizontal overflow", "cancel GIF and restore viewer", "generate and download complete GIF"],
+  "gif": {"width":360,"height":640,"frames":120,"distinctDecodedFrames":99,"durationMs":12000,"frameDelayMs":100,"infiniteLoop":true,"bytes":8909253,"sha256":"90ccebd86b2ac5b317e7aa3765a0c3a1cab85a5143c4bc01431c73e46d2bc53c"},
+  "limits": ["Finite adaptive geometry, not an infinite rendering", "Proper-similarity return camera routes only", "Novelty relative to a descriptor archive, not proof of historical novelty", "Collections are local to each browser origin; JSON export is the portable backup", "GIF uses a fixed first-frame palette and 10 fps"]
+}
