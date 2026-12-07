@@ -1,4 +1,6 @@
-import { evaluateConfig, mutate, noveltyScores, seededRandom, descriptorDistance, descriptorDefinitions, minimizeTypes } from '../discovery/novelty.js';
+import { mutate, seededRandom } from '../discovery/novelty.js';
+import {MINING_DESCRIPTOR_VERSION,descriptorDefinitions,evaluateMiningConfig,descriptorDistance,noveltyScores,miningGeometryKey} from './descriptor.js';
+import {analyzeConfig} from '../engine/index.js';
 import { compileScaffold, validateScaffold } from '../engine/scaffold.js';
 import { IDENTITY,operatorNorm } from '../engine/math.js';
 import {createFamily,familyOf,familyEntries,verifyFamilySymmetry} from '../families/catalogue.js';
@@ -6,23 +8,16 @@ import {invalidateSourceClaims} from './provenance.js';
 
 export const MINING_LIMITS = Object.freeze({ rounds: 6, population: 24, parents: 24, archive: 160, archiveEvaluations: 48, archiveInputs: 2000, symmetrySegments:512, symmetryRules:160 });
 export const MINING_EVALUATION = Object.freeze({ depth: 2, samples: 24, maxCurves: 2400, maxPoints: 80000 });
-export const MINING_DESCRIPTOR_VERSION = descriptorDefinitions.map(d => `${d.name}:${d.weight}`).join('|');
+export {MINING_DESCRIPTOR_VERSION,miningGeometryKey} from './descriptor.js';
+export const MINING_SEARCH_VERSION='persistent-mining-v2';
+export const MINING_RECEIPT_SCHEMA='loop-lab-mining-input-v2';
 const clone = value => JSON.parse(JSON.stringify(value));
 const canonical = value => JSON.stringify(value, (_, v) => v && !Array.isArray(v) && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, v[k]])) : v);
 const finite = (v, fallback) => Number.isFinite(v) ? v : fallback;
-const validDescriptor = r => Array.isArray(r?.descriptor) && r.descriptor.length === descriptorDefinitions.length && r.descriptor.every(v => Number.isFinite(v) && v >= 0 && v <= 1);
+const validDescriptor = r => Array.isArray(r?.descriptor) && r.descriptor.length === descriptorDefinitions.length && r.descriptor.every(v => Number.isFinite(v) && v >= 0 && v <= 1)&&Array.isArray(r.descriptorValidity)&&r.descriptorValidity.length===descriptorDefinitions.length&&r.descriptorValidity.every(v=>typeof v==='boolean');
 const eligible = r => r.metrics?.analysis?.valid && r.metrics.analysis.contractive && !r.metrics.generation?.truncated && validDescriptor(r);
 const compare = (a, b) => (b.noveltyScore ?? 0) - (a.noveltyScore ?? 0) || a.id.localeCompare(b.id);
 function fingerprint(text) { let h = 2166136261; for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619); return (h >>> 0).toString(16).padStart(8, '0'); }
-
-/** Sufficient definition equality after type quotient; not ambient-isotopy testing. */
-export function miningGeometryKey(config) {
-  const q = minimizeTypes(config).config;
-  return canonical({ mode: q.constructionMode ?? q.mode ?? 'replacement',
-    components: q.components.map(c => ({ id: c.id, seed: c.seed })).sort((a, b) => a.id.localeCompare(b.id)),
-    rules: q.rules.map(r => ({ from: r.from, to: r.to, matrix: r.matrix, translation: r.translation })).sort((a, b) => canonical(a).localeCompare(canonical(b))),
-    initial: q.initial.map(p => ({ type: p.type, matrix: p.matrix, translation: p.translation })).sort((a, b) => canonical(a).localeCompare(canonical(b))) });
-}
 
 function boundedInteger(value, name, min, max) {
   if (!Number.isInteger(value) || value < min || value > max) throw new RangeError(`${name} must be an integer from ${min} to ${max}.`);
@@ -225,160 +220,175 @@ function diverse(records, count, first = 0) {
   return picked;
 }
 function spreadInputs(records, count) { return records.length <= count ? records : Array.from({ length: count }, (_, i) => records[Math.floor(i * records.length / count)]); }
+/** Compact first-campaign request; current templates belong in parents, not this legacy archive. */
+export function prepareBootstrapArchive(records,{evaluation=MINING_EVALUATION,count=MINING_LIMITS.archiveEvaluations}={}){
+  if(!Array.isArray(records))throw new TypeError('Bootstrap records must be an array.');
+  boundedInteger(count,'Bootstrap size',1,MINING_LIMITS.archiveEvaluations);
+  const selected=spreadInputs(records,count);
+  return {records:selected.map((record,i)=>({id:record.id??record.config?.id??`bootstrap-${i+1}`,config:prepareConfig(record,`bootstrap-${i+1}`)})),evaluation:evaluationOptions(evaluation),cacheTrusted:false,bootstrap:{inputCount:records.length,selectedCount:selected.length,omittedCount:records.length-selected.length,method:'Deterministic evenly spaced legacy configurations; current templates are separate starting parents.'}};
+}
 function stamp(record, evaluation) {
   record.miningEvaluation = { ...evaluation }; record.miningDescriptorVersion = MINING_DESCRIPTOR_VERSION;
+  record.miningDefinitionFingerprint=fingerprint(miningGeometryKey(record.config));
   record.miningSymmetry=checkedSymmetry(record.config);
   delete record.preview; delete record.configuration; delete record.finiteValidation;
   record.novelty = { ...record.novelty, historicalNoveltyProven: false, confidence: 'low', description: 'Archive-relative descriptor novelty only; mathematical and historical novelty are unverified.' };
   return record;
 }
 
-/** Pure, bounded CPU search. Run in search-worker.js to keep the UI responsive. */
-export function mine({ parents = [], archive = [], seed = 20261207, rounds = 3, population = 12, familyMode='preserve', symmetryMode='prefer', evaluation: requestedEvaluation = MINING_EVALUATION } = {}, onProgress = () => {}) {
+function explainNovelty(record,known){
+  let nearest=null,distance=Infinity;
+  for(const other of known){if(other.id===record.id)continue;const d=descriptorDistance(record,other);if(d<distance-1e-14||Math.abs(d-distance)<=1e-14&&other.id.localeCompare(nearest?.id??'')<0){nearest=other;distance=d;}}
+  const scope='Nearest evaluated definition in the working archive and starting parents before this run; finite descriptor comparison only.';
+  if(!nearest)return {scope,nearest:null,differences:[],historicalNovelty:false};
+  const joint=descriptorDefinitions.map((d,i)=>({d,i})).filter(({i})=>record.descriptorValidity?.[i]!==false&&nearest.descriptorValidity?.[i]!==false),weight=joint.reduce((sum,{d})=>sum+d.weight,0);
+  const differences=joint.map(({d,i})=>({name:d.name,label:d.label??d.name.replaceAll('-',' '),value:record.descriptor[i],neighbourValue:nearest.descriptor[i],difference:record.descriptor[i]-nearest.descriptor[i],weightedContribution:weight?d.weight*(record.descriptor[i]-nearest.descriptor[i])**2/weight:0})).filter(d=>d.weightedContribution>1e-16).sort((a,b)=>b.weightedContribution-a.weightedContribution||a.name.localeCompare(b.name)).slice(0,4);
+  return {scope,nearest:{id:nearest.provenance?.sourceId??nearest.id,recordId:nearest.id,name:nearest.name??nearest.id,family:nearest.family??'custom',distance:Number.isFinite(distance)?distance:null},differences,unassessedFeatures:descriptorDefinitions.filter((_,i)=>record.descriptorValidity?.[i]===false||nearest.descriptorValidity?.[i]===false).map(d=>d.name),historicalNovelty:false};
+}
+function receiptCore(receipt){const {inputFingerprint,...core}=receipt;return core;}
+function sealReceipt(core){return {...clone(core),inputFingerprint:fingerprint(canonical(core))};}
+function recordVersion(record){return record?.miningDescriptorVersion??record?.descriptorVersion;}
+// Imported recipes may reuse a human label. Only the same record is self, not
+// every distinct equation that happens to have that label.
+function scoreRecords(records,archive=[],options={k:8}){
+  const self=new Set(records);
+  return noveltyScores(records.map((record,i)=>({...record,id:`score-${i}`})),archive.filter(record=>!self.has(record)).map((record,i)=>({...record,id:`reference-${i}`})),options);
+}
+
+/** Pure bounded search; persist replayOptions and the complete result for a campaign. */
+export function mine({parents=[],archive=[],seed=20261207,rounds=3,population=12,familyMode='preserve',symmetryMode='prefer',selection='novelty',evaluation:requestedEvaluation=MINING_EVALUATION,replayInput}={},onProgress=()=>{}){
   modeOption(familyMode);symmetryModeOption(symmetryMode);
-  boundedInteger(rounds, 'Mining rounds', 1, MINING_LIMITS.rounds); boundedInteger(population, 'Mining population', 1, MINING_LIMITS.population);
-  if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) throw new RangeError('Mining seed must be an unsigned 32-bit integer.');
-  if (!Array.isArray(parents)) throw new TypeError('Mining parents must be an array of configurations or records.');
-  const evaluation = evaluationOptions(requestedEvaluation), rng = seededRandom(seed), counts = { parentEvaluations: 0, archiveEvaluations: 0, archiveReused: 0, offspringEvaluations: 0 };
-  const rejected = { invalid: 0, noncontractive: 0, truncated: 0, duplicateDefinition: 0, redundantDescriptor: 0, symmetry:0 }, failures = [], lineage = [], history = [];
-  const accept = (record, stage) => {
-    if (!record.metrics.analysis.valid || !validDescriptor(record)) { rejected.invalid++; return false; }
-    if (!record.metrics.analysis.contractive) { rejected.noncontractive++; return false; }
-    if (record.metrics.generation.truncated) { rejected.truncated++; return false; }
-    stamp(record, evaluation); return true;
+  if(!['novelty','random'].includes(selection))throw new RangeError('selection must be novelty or random.');
+  boundedInteger(rounds,'Mining rounds',1,MINING_LIMITS.rounds);boundedInteger(population,'Mining population',1,MINING_LIMITS.population);
+  if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw new RangeError('Mining seed must be an unsigned 32-bit integer.');
+  if(!Array.isArray(parents))throw new TypeError('Mining parents must be an array.');
+  const evaluation=evaluationOptions(requestedEvaluation),settings={seed,rounds,population,familyMode,symmetryMode,selection,evaluation};
+  const counts={parentEvaluations:0,archiveEvaluations:0,archiveCurrentReevaluations:0,archiveStaleEvaluations:0,archiveReused:0,offspringEvaluations:0};
+  const rejected={invalid:0,noncontractive:0,truncated:0,duplicateDefinition:0,redundantDescriptor:0,symmetry:0};
+  const failures=[],rejectionReasons=[],lineage=[],history=[];
+  let archiveCoverage,reference=[],preparedParents=[],receipt;
+  let lastRejection=null;
+  const evaluate=(config,stage)=>{
+    counts[`${stage}Evaluations`]++;lastRejection=null;
+    try{
+      const record=evaluateMiningConfig(config,evaluation);
+      if(!record.metrics.analysis.valid||!validDescriptor(record)){rejected.invalid++;lastRejection='invalid configuration or descriptor';}
+      else if(!record.metrics.analysis.contractive){rejected.noncontractive++;lastRejection='noncontractive';}
+      else if(record.metrics.generation.truncated){rejected.truncated++;lastRejection='incomplete finite evaluation';}
+      if(lastRejection){rejectionReasons.push({stage,id:config.id,reason:lastRejection});return null;}
+      return stamp(record,evaluation);
+    }catch(error){rejected.invalid++;lastRejection=error.message;failures.push({stage,id:config.id,message:error.message});rejectionReasons.push({stage,id:config.id,reason:error.message});return null;}
   };
-  const evaluate = (config, stage) => {
-    counts[`${stage}Evaluations`]++;
-    try { const record = evaluateConfig(config, evaluation); return accept(record, stage) ? record : null; }
-    catch (error) { rejected.invalid++; failures.push({ stage, id: config.id, message: error.message }); return null; }
-  };
-  const archiveInput = Array.isArray(archive) ? archive : archive?.records;
-  if (!Array.isArray(archiveInput)) throw new TypeError('Archive must be records or {records,evaluation}.');
-  const inheritedEvaluation = !Array.isArray(archive) ? archive.evaluation : null;
-  const reference = [], keys = new Set();
-  let unstamped = 0;
-  for (const input of spreadInputs(archiveInput, MINING_LIMITS.archiveInputs)) {
-    const settings = input.miningEvaluation ?? input.evaluation ?? inheritedEvaluation;
-    const matching = settings && Object.keys(evaluation).every(k => settings[k] === evaluation[k]) && (!input.miningDescriptorVersion || input.miningDescriptorVersion === MINING_DESCRIPTOR_VERSION);
-    let record;
-    if (matching && eligible(input) && input.config) { record = stamp(clone(input), evaluation); counts.archiveReused++; }
-    else if (matching && input.metrics?.analysis) {
-      if (!input.metrics.analysis.valid || !validDescriptor(input)) rejected.invalid++;
-      else if (!input.metrics.analysis.contractive) rejected.noncontractive++;
-      else rejected.truncated++;
-      continue;
+  if(replayInput){
+    if(replayInput.schema!==MINING_RECEIPT_SCHEMA||replayInput.evaluatorVersion!==MINING_DESCRIPTOR_VERSION||replayInput.searchVersion!==MINING_SEARCH_VERSION)throw new Error('This replay receipt uses a different search or evaluator version. Start an explicit re-evaluation run instead.');
+    if(canonical(replayInput.settings)!==canonical(settings))throw new Error('Replay settings differ from the recorded run.');
+    if(replayInput.inputFingerprint!==fingerprint(canonical(receiptCore(replayInput))))throw new Error('The replay input receipt is damaged or has been changed.');
+    if(!Array.isArray(replayInput.reference)||replayInput.reference.length>MINING_LIMITS.archive||!Array.isArray(replayInput.parents)||replayInput.parents.length>MINING_LIMITS.parents)throw new Error('Replay inputs exceed the working-set limits.');
+    receipt=clone(replayInput);const audit=receipt.inputAudit;
+    if(!audit||!audit.counts||!audit.rejected||!Array.isArray(audit.failures)||!Array.isArray(audit.rejectionReasons))throw new Error('Replay input audit is missing.');
+    Object.assign(counts,audit.counts);Object.assign(rejected,audit.rejected);failures.push(...audit.failures);rejectionReasons.push(...audit.rejectionReasons);archiveCoverage=clone(audit.archiveCoverage);
+    for(const prior of receipt.reference){
+      const config=prepareConfig(prior,prior.id),fresh=stamp(evaluateMiningConfig(config,evaluation),evaluation);
+      if(recordVersion(prior)!==MINING_DESCRIPTOR_VERSION||!eligible(fresh)||canonical(fresh.descriptor)!==canonical(prior.descriptor)||canonical(fresh.descriptorValidity)!==canonical(prior.descriptorValidity)||canonical(fresh.metrics)!==canonical(prior.metrics))throw new Error(`Replay reference ${prior.id} no longer matches its independently evaluated recipe.`);
+      reference.push(clone(prior));
     }
-    else {
-      if (unstamped++ >= MINING_LIMITS.archiveEvaluations) continue;
-      try { record = evaluate(prepareConfig(input, `archive-${unstamped}`), 'archive'); }
-      catch (error) { rejected.invalid++; failures.push({ stage: 'archive', id: input?.id, message: error.message }); }
+    preparedParents=receipt.parents.map((config,i)=>prepareConfig(config,`parent-${i+1}`));
+  }else{
+    const inputs=Array.isArray(archive)?archive:archive?.records;
+    if(!Array.isArray(inputs))throw new TypeError('Archive must be records or {records,evaluation}.');
+    const inheritedEvaluation=Array.isArray(archive)?null:archive.evaluation,cacheTrusted=!Array.isArray(archive)&&archive.cacheTrusted===true;
+    const considered=spreadInputs(inputs,MINING_LIMITS.archiveInputs),current=[],stale=[];
+    for(const [index,input] of considered.entries()){
+      const priorSettings=input?.miningEvaluation??input?.evaluation??inheritedEvaluation;
+      const matching=recordVersion(input)===MINING_DESCRIPTOR_VERSION&&priorSettings&&Object.keys(evaluation).every(key=>priorSettings[key]===evaluation[key]);
+      (matching?current:stale).push({input,index,current:!!matching});
     }
-    if (record) {
-      const key = miningGeometryKey(record.config);
-      if (keys.has(key)) { rejected.duplicateDefinition++; continue; }
-      keys.add(key); reference.push(record);
-    }
-  }
-  const selectedInputs = spreadInputs(parents, MINING_LIMITS.parents);
-  const context = fingerprint(canonical({ seed, familyMode, symmetryMode, mutationVersion:'symmetry-families-v2', evaluation, archive: reference.map(r => [r.id, r.descriptor]), parents: selectedInputs.map(p => p.config ?? p) }));
-  let memory = diverse(reference, MINING_LIMITS.archive, Math.floor(rng() * Math.max(1, reference.length)));
-  onProgress({ phase: 'archive', completed: reference.length, total: archiveInput.length, reused: counts.archiveReused });
-  let inputs = selectedInputs;
-  if (!inputs.length && memory.length) inputs = diverse(memory.filter(r => r.config), MINING_LIMITS.parents, Math.floor(rng() * memory.length));
-  if (!inputs.length) inputs = familyEntries();
-  inputs = spreadInputs(inputs, MINING_LIMITS.parents);
-  const starters = [], sourceParents = [], parentKeys = new Set();
-  for (const [index, input] of inputs.entries()) {
-    try {
-      const config = prepareConfig(input, `parent-${index + 1}`), sourceId = config.id;
-      const key = miningGeometryKey(config);
-      if (parentKeys.has(key)) { rejected.duplicateDefinition++; continue; }
-      parentKeys.add(key); config.id = `MINE-PARENT-${context}-${index + 1}`;
-      const record = evaluate(config, 'parent');
-      if (record) { const registered=familyOf(config),familyGroup=registered?`family:${registered.id}`:`ancestry:${config.family}`;
-        record.provenance = { stage: 'mine-parent', sourceId, rootParent: sourceId, familyGroup, sourceFamilyId:registered?.id??null };
-        starters.push(record); sourceParents.push(sourceId); }
-    } catch (error) { rejected.invalid++; failures.push({ stage: 'parent', id: input?.id, message: error.message }); }
-    onProgress({ phase: 'parents', completed: index + 1, total: inputs.length, accepted: starters.length });
-  }
-  // Remove geometrically duplicate context records, including edited parents
-  // whose source IDs happen to coincide with an older catalogue record.
-  memory = memory.filter(r => !parentKeys.has(miningGeometryKey(r.config)));
-  const seen = new Set([...keys, ...parentKeys]), offspring = [];
-  const groups=[...new Set(starters.map(r=>r.provenance.familyGroup))];
-  const scorePool = pool => {
-    const ids = new Set(pool.map(r => r.id)), scores = noveltyScores(pool, memory.filter(r => !ids.has(r.id)), { k: 8 });
-    pool.forEach((record, i) => { record.noveltyScore = scores[i]; record.rankings.structuralNovelty = scores[i]; });
-  };
-  for (let round = 1; round <= rounds && starters.length; round++) {
-    const pool = [...starters, ...offspring]; scorePool(pool);
-    let accepted = 0;
-    for (let index = 0; index < population; index++) {
-      // Allocate attempts across families, then compare novelty within that family.
-      // A distinctive family cannot consume every tournament in a broad search.
-      const familyGroup=groups[((round-1)*population+index)%groups.length],familyPool=pool.filter(r=>r.provenance.familyGroup===familyGroup);
-      const tournament = Array.from({ length: 3 }, () => familyPool[Math.floor(rng() * familyPool.length)]).sort(compare), parent = tournament[0];
-      const id = `MINE-${seed}-${context}-${String(round).padStart(2, '0')}-${String(index + 1).padStart(2, '0')}`;
-      const parentId = parent.provenance.stage === 'mine-parent' ? parent.provenance.sourceId : parent.id;
-      const ancestry = { id, parent: parentId, rootParent: parent.provenance.rootParent, familyGroup, sourceFamilyId:parent.provenance.sourceFamilyId, round, index: index + 1 };
-      try {
-        const { config, kind, symmetry, symmetryBranch } = mutateForMining(parent, rng, id,{familyMode,symmetryMode}), key = miningGeometryKey(config); ancestry.mutation = kind;
-        ancestry.symmetryBranch=symmetryBranch;ancestry.symmetryVerified=symmetry.verified;
-        if (seen.has(key)) { rejected.duplicateDefinition++; ancestry.rejected = 'duplicate definition'; }
-        else {
-          const record = evaluate(config, 'offspring');
-          if (record && [...memory, ...starters, ...offspring].some(other => descriptorDistance(record, other) < 1e-7)) { rejected.redundantDescriptor++; ancestry.rejected = 'redundant descriptor'; }
-          else if (record) {
-            seen.add(key); record.provenance = { stage: 'mining', seed, ...ancestry }; offspring.push(record); accepted++;
-          } else ancestry.rejected = 'failed validation or geometry cap';
+    const selectedCurrent=spreadInputs(current,MINING_LIMITS.archive),selectedStale=spreadInputs(stale,MINING_LIMITS.archiveEvaluations),selected=[...selectedCurrent,...selectedStale].sort((a,b)=>a.index-b.index);
+    archiveCoverage={inputCount:inputs.length,consideredCount:considered.length,selectedCurrent:selectedCurrent.length,selectedStale:selectedStale.length,omittedInputLimit:inputs.length-considered.length,omittedCurrentLimit:current.length-selectedCurrent.length,omittedStaleLimit:stale.length-selectedStale.length,omittedWorkingSet:0,parentInputsOmitted:0,workingCount:0,cacheTrusted,bootstrap:!Array.isArray(archive)?archive.bootstrap??null:null};
+    const unique=new Set(),evaluated=[];
+    for(const [index,row] of selected.entries()){
+      try{
+        const config=prepareConfig(row.input,`archive-${row.index+1}`);let record;
+        const definitionFingerprint=fingerprint(miningGeometryKey(config));
+        if(cacheTrusted&&row.current&&eligible(row.input)&&row.input.miningDefinitionFingerprint===definitionFingerprint){
+          const analysis=analyzeConfig(config);
+          if(!analysis.valid||!analysis.contractive){rejected[analysis.valid?'noncontractive':'invalid']++;rejectionReasons.push({stage:'archive',id:config.id,reason:'cached recipe failed independent validity/contraction check'});continue;}
+          record=stamp({...clone(row.input),config,metrics:{...clone(row.input.metrics),analysis}},evaluation);counts.archiveReused++;
+        }else{
+          counts[row.current?'archiveCurrentReevaluations':'archiveStaleEvaluations']++;
+          record=evaluate(config,'archive');
         }
-      } catch (error) {
-        if(error.code==='symmetry-required'){rejected.symmetry++;ancestry.rejected='unverified symmetry';ancestry.symmetryBranch=error.symmetryBranch;ancestry.symmetryVerified=false;}
-        else{rejected.invalid++;failures.push({ stage: 'mutation', id, message: error.message });ancestry.rejected = 'mutation error';}
-      }
-      lineage.push(ancestry);
-      onProgress({ phase: 'search', round, rounds, completed: (round - 1) * population + index + 1, total: rounds * population, accepted: offspring.length });
+        if(record){const key=miningGeometryKey(record.config);if(unique.has(key)){rejected.duplicateDefinition++;rejectionReasons.push({stage:'archive',id:record.id,reason:'duplicate definition'});}else{unique.add(key);evaluated.push(record);}}
+      }catch(error){rejected.invalid++;failures.push({stage:'archive',id:row.input?.id??null,message:error.message});rejectionReasons.push({stage:'archive',id:row.input?.id??null,reason:error.message});}
+      onProgress({phase:'archive',completed:index+1,total:selected.length,reused:counts.archiveReused});
     }
-    history.push({ round, attempted: population, accepted });
+    reference=diverse(evaluated,MINING_LIMITS.archive,0);archiveCoverage.omittedWorkingSet=evaluated.length-reference.length;archiveCoverage.workingCount=reference.length;
+    let inputsForParents=parents;
+    if(!inputsForParents.length&&reference.length)inputsForParents=diverse(reference,MINING_LIMITS.parents,0);
+    if(!inputsForParents.length)inputsForParents=familyEntries();
+    const selectedParents=spreadInputs(inputsForParents,MINING_LIMITS.parents);archiveCoverage.parentInputsOmitted=inputsForParents.length-selectedParents.length;
+    for(const [index,input] of selectedParents.entries())try{preparedParents.push(prepareConfig(input,`parent-${index+1}`));}catch(error){rejected.invalid++;failures.push({stage:'parent-input',id:input?.id??null,message:error.message});rejectionReasons.push({stage:'parent-input',id:input?.id??null,reason:error.message});}
+    receipt=sealReceipt({schema:MINING_RECEIPT_SCHEMA,evaluatorVersion:MINING_DESCRIPTOR_VERSION,searchVersion:MINING_SEARCH_VERSION,settings,reference,parents:preparedParents,inputAudit:{counts,rejected,failures,rejectionReasons,archiveCoverage},scope:'Exact bounded effective search inputs. Original request counts and exclusions are preserved; raw user request is stored separately by the campaign session.'});
   }
-  const all = [...memory, ...starters, ...offspring];
-  const finalScores = noveltyScores(all, [], { k: 8 }); all.forEach((r, i) => { r.noveltyScore = finalScores[i]; r.rankings.structuralNovelty = finalScores[i]; });
-  const ordered = [...offspring].sort(compare), candidates = familyBalancedSelection(ordered,12,groups);
-  // Preserve one newly generated theorem-backed option when the novelty archive
-  // is already crowded with its family. This is a structural preservation
-  // constraint, never a reward for adding curves or increasing complexity.
-  const preserved = ordered.find(r => r.config.exactScaffold && r.metrics.analysis.connectivity?.pathConnected);
-  if (preserved && !candidates.some(r => r.config.exactScaffold)) {
-    const sameFamily=candidates.findIndex(r=>r.provenance.familyGroup===preserved.provenance.familyGroup);
-    if(sameFamily>=0)candidates[sameFamily]=preserved;
-    else if(candidates.length<12)candidates.push(preserved);
+  const context=fingerprint(canonical({settings,evaluator:MINING_DESCRIPTOR_VERSION,search:MINING_SEARCH_VERSION,reference:reference.map(r=>({id:r.id,config:r.config,descriptor:r.descriptor,validity:r.descriptorValidity})),parents:preparedParents}));
+  let memory=reference.map(clone);const starters=[],sourceParents=[],parentKeys=new Set();
+  for(const [index,parentConfig] of preparedParents.entries()){
+    const config=clone(parentConfig),sourceId=config.id,key=miningGeometryKey(config);
+    if(parentKeys.has(key)){rejected.duplicateDefinition++;rejectionReasons.push({stage:'parent',id:sourceId,reason:'duplicate definition'});continue;}
+    parentKeys.add(key);config.id=`MINE-PARENT-${context}-${index+1}`;
+    const record=evaluate(config,'parent');
+    if(record){const registered=familyOf(config),familyGroup=registered?`family:${registered.id}`:`ancestry:${config.family}`;record.provenance={stage:'mine-parent',sourceId,rootParent:sourceId,familyGroup,sourceFamilyId:registered?.id??null};starters.push(record);sourceParents.push(sourceId);}
+    onProgress({phase:'parents',completed:index+1,total:preparedParents.length,accepted:starters.length});
   }
+  memory=memory.filter(r=>!parentKeys.has(miningGeometryKey(r.config)));
+  const known=[...memory,...starters],seen=new Set([...memory.map(r=>miningGeometryKey(r.config)),...parentKeys]),offspring=[],groups=[...new Set(starters.map(r=>r.provenance.familyGroup))];
+  const scorePool=pool=>{const scores=scoreRecords(pool,memory,{k:8});pool.forEach((r,i)=>{r.noveltyScore=scores[i];r.rankings.structuralNovelty=scores[i];});};
+  for(let round=1;round<=rounds&&starters.length;round++){
+    const pool=[...starters,...offspring];scorePool(pool);let accepted=0;
+    for(let index=0;index<population;index++){
+      const familyGroup=groups[((round-1)*population+index)%groups.length],familyPool=pool.filter(r=>r.provenance.familyGroup===familyGroup);
+      const parentDrawSeed=parseInt(fingerprint(canonical({seed,round,index,stream:'parent-v2'})),16),mutationSeed=parseInt(fingerprint(canonical({seed,round,index,stream:'mutation-v2'})),16);
+      const parentRandom=seededRandom(parentDrawSeed),tournament=Array.from({length:3},()=>familyPool[Math.floor(parentRandom()*familyPool.length)]);
+      const parent=selection==='random'?tournament[0]:tournament.sort(compare)[0],id=`MINE-${seed}-${context}-${String(round).padStart(2,'0')}-${String(index+1).padStart(2,'0')}`;
+      const ancestry={id,parent:parent.provenance.stage==='mine-parent'?parent.provenance.sourceId:parent.id,rootParent:parent.provenance.rootParent,familyGroup,sourceFamilyId:parent.provenance.sourceFamilyId,round,index:index+1,parentDrawSeed,mutationSeed};
+      try{
+        const {config,kind,symmetry,symmetryBranch}=mutateForMining(parent,seededRandom(mutationSeed),id,{familyMode,symmetryMode});
+        Object.assign(ancestry,{mutation:kind,symmetryBranch,symmetryVerified:symmetry.verified});
+        // Evaluate each constructed offspring before duplicate rejection: matched runs
+        // receive the same bounded attempt/evaluation schedule, with exceptions reported.
+        const record=evaluate(config,'offspring'),key=miningGeometryKey(config);
+        if(!record)ancestry.rejected=lastRejection??'failed evaluation';
+        else if(seen.has(key)){rejected.duplicateDefinition++;ancestry.rejected='duplicate definition';}
+        else{seen.add(key);record.provenance={stage:'mining',seed,...ancestry};offspring.push(record);accepted++;}
+      }catch(error){if(error.code==='symmetry-required'){rejected.symmetry++;Object.assign(ancestry,{rejected:'unverified symmetry',symmetryBranch:error.symmetryBranch,symmetryVerified:false});}else{rejected.invalid++;failures.push({stage:'mutation',id,message:error.message});ancestry.rejected=error.message;}}
+      if(ancestry.rejected)rejectionReasons.push({stage:'offspring',id,reason:ancestry.rejected});
+      lineage.push(ancestry);onProgress({phase:'search',round,rounds,completed:(round-1)*population+index+1,total:rounds*population,accepted:offspring.length});
+    }
+    history.push({round,attempted:population,accepted});
+  }
+  const all=[...memory,...starters,...offspring],scores=scoreRecords(all,[],{k:8});all.forEach((r,i)=>{r.noveltyScore=scores[i];r.rankings.structuralNovelty=scores[i];});
+  for(const record of offspring)record.noveltyExplanation=explainNovelty(record,known);
+  const ordered=[...offspring].sort(compare),candidates=familyBalancedSelection(ordered,12,groups);
+  const preserved=ordered.find(r=>r.config.exactScaffold&&r.metrics.analysis.connectivity?.pathConnected);
+  if(preserved&&!candidates.some(r=>r.config.exactScaffold)){const i=candidates.findIndex(r=>r.provenance.familyGroup===preserved.provenance.familyGroup);if(i>=0)candidates[i]=preserved;else if(candidates.length<12)candidates.push(preserved);}
   if(symmetryMode==='prefer')preferSymmetryCoverage(candidates,ordered);
-  // Keep the curated shortlist, but do not discard the other accepted discoveries.
-  // Browsers can present recommendations first and let people inspect the full run.
-  const recommendedIds=new Set(candidates.map(record=>record.id));
-  const discoveries=[...candidates,...ordered.filter(record=>!recommendedIds.has(record.id))];
-  const archiveRecords = diverse([...all].sort(compare), MINING_LIMITS.archive).map(r => stamp(r, evaluation));
-  const symmetryCounts=records=>({verified:records.filter(record=>record.miningSymmetry?.verified).length,unrestricted:records.filter(record=>!record.miningSymmetry?.verified).length,total:records.length});
-  const symmetryCoverage=symmetryCounts(candidates),symmetryOffspring=symmetryCounts(offspring);
-  const familyCoverage=groups.map(group=>({group,sourceFamilyId:starters.find(r=>r.provenance.familyGroup===group).provenance.sourceFamilyId,parents:starters.filter(r=>r.provenance.familyGroup===group).length,attempted:lineage.filter(r=>r.familyGroup===group).length,accepted:offspring.filter(r=>r.provenance.familyGroup===group).length,returned:candidates.filter(r=>r.provenance.familyGroup===group).length}));
-  const metadata = { seed, familyMode, symmetryMode, symmetryCoverage,symmetryOffspring,symmetryParents:symmetryCounts(starters),symmetryAttempts:{preserving:lineage.filter(row=>row.symmetryBranch==='symmetry-preserving').length,deliberateUnrestricted:lineage.filter(row=>row.symmetryBranch==='deliberate-unrestricted').length,other:lineage.filter(row=>!['symmetry-preserving','deliberate-unrestricted'].includes(row.symmetryBranch)).length},familyCoverage, contextFingerprint: context, rounds, population, requestedOffspring: rounds * population, attemptedOffspring: lineage.length,
-    acceptedOffspring: offspring.length, returnedCandidates: candidates.length, returnedDiscoveries: discoveries.length, preservedScaffoldOffspring: offspring.filter(r => r.config.exactScaffold).length,
-    returnedScaffoldCount: candidates.filter(r => r.config.exactScaffold).length, parentIds: sourceParents, evaluation, descriptorVersion: MINING_DESCRIPTOR_VERSION,
-    counts, rejected, failures, history, lineage, archiveSize: archiveRecords.length, limits: MINING_LIMITS,
-    selection: 'Attempts are allocated across source families. Three-way novelty tournaments run within each family against k=8 archive-relative descriptor neighbours. Returned candidates reserve one accepted representative per available family, then fill twelve places by farthest-first descriptor diversity. No complexity objective.',
-    deduplication: 'Exact seed/map type quotient and duplicate union definitions; descriptor distances below 1e-7 are excluded as redundant. This is not a complete geometric-equivalence test.',
-    familyMutation:'Semantic parameters are recompiled only when actual geometry matches the registered recipe, using its original compiler version. Symmetry guidance takes precedence over family explore mode for the guided branch; unrestricted branches may mutate inherited maps and invalidate design metadata. Legacy recipes are never implicitly converted to v2.',
-    symmetryPolicy:'Prefer makes a seeded 90% symmetry-preserving choice for verified custom definitions and v2 families, with 10% deliberate unrestricted exploration. Shortlists of at least five reserve one accepted deliberate unrestricted result when available and aim for at least 80% verified symmetry, using existing accepted candidates and preserving family coverage. Strict accepts only independently verified offspring. Unrestricted adds no symmetry constraint. Verification checks actual group, seed, typed maps and root placements; unsupported does not mean proven asymmetric. Novelty distances and scores have no symmetry or complexity bonus.',
-    scaffoldMutation: 'Outside a preserved registered family, 50% of mutations of valid port-scaffolds change an endpoint-preserving roll; generic mutations remove old scaffold claims.',
-    historicalNoveltyProven: false, warnings: [...(!starters.length ? ['No contractive, uncapped parent survived. Try a smaller evaluation depth or a simpler seed.'] : []),
-      ...(symmetryMode==='strict'&&rejected.symmetry?[`${rejected.symmetry} offspring failed the independent symmetry check. Custom and legacy recipes were not converted into another family.`]:[]),
-      ...(symmetryMode==='strict'&&!candidates.length?['Strict symmetry produced no verified, distinct, uncapped result within this budget. Choose a verified symmetric family or relax the symmetry mode.']:[]),
-      ...(symmetryMode==='prefer'&&starters.some(record=>!record.miningSymmetry.verified&&familyOf(record.config)?.version!=='v2')?['Some custom or legacy parents have no verified group action. Their original equations/version are preserved, so the 90% symmetry-guidance policy cannot apply to those parents.']:[]),
-      ...(symmetryMode==='prefer'&&candidates.length>=5&&symmetryCoverage.verified<Math.ceil(candidates.length*.8)?['There were not enough accepted verified alternatives to reach 80% verified symmetry while retaining source-family and exploratory coverage.']:[]),
-      ...familyCoverage.filter(f=>!f.accepted).map(f=>`No distinct, uncapped offspring was accepted from ${f.sourceFamilyId??f.group} within this search budget.`),
-      ...(groups.length>12?['The twelve-result limit cannot represent more than twelve source-family groups in one shortlist.']:[]),
-      'Descriptor novelty is relative to this archive, not mathematical or historical novelty.', 'Finite geometry and numerical contraction checks do not certify all-scale topology.'] };
-  onProgress({ phase: 'complete', completed: lineage.length, total: rounds * population, accepted: offspring.length, returned: candidates.length });
-  return { candidates, discoveries, archiveRecords, metadata };
+  const recommended=new Set(candidates.map(r=>r.id)),discoveries=[...candidates,...ordered.filter(r=>!recommended.has(r.id))];
+  const archiveRecords=diverse([...all].sort(compare),MINING_LIMITS.archive).map(r=>stamp(r,evaluation));
+  const symmetryCounts=records=>({verified:records.filter(r=>r.miningSymmetry?.verified).length,unrestricted:records.filter(r=>!r.miningSymmetry?.verified).length,total:records.length});
+  const symmetryCoverage=symmetryCounts(candidates),familyCoverage=groups.map(group=>({group,sourceFamilyId:starters.find(r=>r.provenance.familyGroup===group).provenance.sourceFamilyId,parents:starters.filter(r=>r.provenance.familyGroup===group).length,attempted:lineage.filter(r=>r.familyGroup===group).length,accepted:offspring.filter(r=>r.provenance.familyGroup===group).length,returned:candidates.filter(r=>r.provenance.familyGroup===group).length}));
+  const omitted=archiveCoverage.omittedInputLimit+archiveCoverage.omittedCurrentLimit+archiveCoverage.omittedStaleLimit+archiveCoverage.omittedWorkingSet;
+  const metadata={seed,familyMode,symmetryMode,selectionMode:selection,evaluatorVersion:MINING_DESCRIPTOR_VERSION,searchVersion:MINING_SEARCH_VERSION,contextFingerprint:context,inputFingerprint:receipt.inputFingerprint,rounds,population,evaluation,descriptorVersion:MINING_DESCRIPTOR_VERSION,
+    requestedOffspring:rounds*population,attemptedOffspring:lineage.length,acceptedOffspring:offspring.length,returnedCandidates:candidates.length,returnedDiscoveries:discoveries.length,archiveSize:archiveRecords.length,archiveCoverage,
+    counts,rejected,rejectionReasons,failures,history,lineage,parentIds:sourceParents,familyCoverage,symmetryCoverage,symmetryOffspring:symmetryCounts(offspring),symmetryParents:symmetryCounts(starters),symmetryAttempts:{preserving:lineage.filter(r=>r.symmetryBranch==='symmetry-preserving').length,deliberateUnrestricted:lineage.filter(r=>r.symmetryBranch==='deliberate-unrestricted').length,other:lineage.filter(r=>!['symmetry-preserving','deliberate-unrestricted'].includes(r.symmetryBranch)).length},
+    preservedScaffoldOffspring:offspring.filter(r=>r.config.exactScaffold).length,returnedScaffoldCount:candidates.filter(r=>r.config.exactScaffold).length,limits:MINING_LIMITS,
+    sourceLineage:{workingReferenceIds:receipt.reference.map(r=>r.id),preparedParentIds:receipt.parents.map(r=>r.id),recipeVersions:[...new Set(receipt.parents.map(c=>c.design?.schema??'explicit custom recipe'))]},
+    selection:`Attempts are allocated across source families. ${selection==='random'?'Uniform parent selection (benchmark baseline)':'Three-way k=8 archive-relative novelty tournaments'} uses independent per-slot parent and mutation random streams. Recommendations preserve family coverage and fill by descriptor diversity. No complexity objective.`,
+    deduplication:'Versioned sufficient numerical geometry/equation key only. Zero or small descriptor distance never rejects a distinct definition: finite measurements and unknown masks cannot prove equivalence. This is not complete attractor equivalence or ambient-isotopy testing.',
+    familyMutation:'Registered recipes retain their compiler version. Semantic recompilation requires an actual geometry match; custom edits use inherited rules. Legacy recipes are never implicitly converted to v2.',
+    symmetryPolicy:'Prefer uses a seeded 90% guided choice and 10% deliberate unrestricted choice where a group action is available. Shortlists of at least five retain one accepted exploratory result and aim for 80% verified symmetry while keeping families represented. Strict requires actual numerical group/seed/map/root verification. Novelty distances and scores have no symmetry or complexity bonus.',
+    cachePolicy:'Exact evaluator/settings/definition matching is required for explicit trusted in-memory reuse. Untrusted current checkpoints up to 160 are re-evaluated completely. At most 48 uniformly selected stale or unstamped inputs are migrated; omissions are reported. Replay independently verifies its recorded reference.',
+    historicalNoveltyProven:false,warnings:[...(omitted?[`${omitted} archive inputs were outside the bounded effective context; inspect archiveCoverage. Their records are not deleted from the campaign.`]:[]),...(!starters.length?['No contractive, uncapped parent survived.']:[]),...(symmetryMode==='strict'&&rejected.symmetry?[`${rejected.symmetry} offspring failed independent symmetry checks; no implicit family conversion was performed.`]:[]),...(symmetryMode==='strict'&&!candidates.length?['Strict symmetry produced no verified, distinct, uncapped result within this budget.']:[]),...(symmetryMode==='prefer'&&starters.some(r=>!r.miningSymmetry.verified&&familyOf(r.config)?.version!=='v2')?['Some custom or legacy parents lack a verified group action; original equations and versions are retained.']:[]),...(symmetryMode==='prefer'&&candidates.length>=5&&symmetryCoverage.verified<Math.ceil(candidates.length*.8)?['Accepted alternatives could not reach 80% verified symmetry while retaining family and exploratory coverage.']:[]),...familyCoverage.filter(f=>!f.accepted).map(f=>`No distinct, uncapped offspring was accepted from ${f.sourceFamilyId??f.group} in this budget.`),'Descriptor novelty is relative to the effective archive, not historical novelty.','Finite measurements do not certify infinite topology.']};
+  const replayOptions={...settings,replayInput:receipt};
+  onProgress({phase:'complete',completed:lineage.length,total:rounds*population,accepted:offspring.length,returned:candidates.length});
+  return clone({candidates,discoveries,archiveRecords,metadata,receipt,replayOptions});
 }

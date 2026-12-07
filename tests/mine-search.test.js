@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mine, mutateForMining, miningGeometryKey, MINING_EVALUATION, MINING_LIMITS } from '../src/mine/search.js';
+import { mine, mutateForMining, miningGeometryKey, prepareBootstrapArchive, MINING_EVALUATION, MINING_LIMITS, MINING_DESCRIPTOR_VERSION } from '../src/mine/search.js';
 import { createSearchWorkerHandler } from '../src/mine/search-worker.js';
 import { makeExperiment } from '../src/discovery/experiments.js';
-import { evaluateConfig } from '../src/discovery/novelty.js';
+import { evaluateMiningConfig as evaluateConfig, descriptorDistance } from '../src/mine/descriptor.js';
 import { scaffoldSurvey, validateScaffold } from '../src/engine/scaffold.js';
 import {families,createFamily,familyOf,familyEntries,verifyFamilySymmetry} from '../src/families/catalogue.js';
+import {compareMining} from '../scripts/benchmark-mining.mjs';
 
 const clone = value => JSON.parse(JSON.stringify(value));
 const rawParent = () => ({ id: 'user-loop', name: 'Imported loop', constructionMode: 'condensation',
@@ -71,15 +72,17 @@ test('roll mutation preserves port connectivity while generic mutation strips st
   assert.ok(mined.metadata.preservedScaffoldOffspring > 0); assert.ok(mined.candidates.some(r => validateScaffold(r.config)?.valid));
 });
 
-test('matching archive descriptors are reused but parents and mismatched archives are reevaluated', () => {
-  const cached = evaluateConfig(makeExperiment('alternating'), MINING_EVALUATION), parent = rawParent();
-  const result = mine({ parents: [parent], archive: { records: [cached], evaluation: MINING_EVALUATION }, seed: 2, rounds: 1, population: 2 });
+test('only explicit trusted, current-version archives can reuse descriptors; untrusted checkpoints are reevaluated', () => {
+  const initial=mine({parents:[makeExperiment('alternating')],seed:1,rounds:1,population:1});
+  const cached = initial.archiveRecords[0], parent = rawParent();
+  const result = mine({ parents: [parent], archive: { records: [cached], evaluation: MINING_EVALUATION,cacheTrusted:true }, seed: 2, rounds: 1, population: 2 });
   assert.equal(result.metadata.counts.archiveReused, 1); assert.equal(result.metadata.counts.archiveEvaluations, 0);
   assert.equal(result.metadata.counts.parentEvaluations, 1);
-  const changed = mine({ parents: [parent], archive: { records: [cached], evaluation: { ...MINING_EVALUATION, samples: 16 } }, seed: 2, rounds: 1, population: 2 });
+  const stale=clone(cached);stale.miningDescriptorVersion='old-evaluator';
+  const changed = mine({ parents: [parent], archive: { records: [stale], evaluation: MINING_EVALUATION,cacheTrusted:true }, seed: 2, rounds: 1, population: 2 });
   assert.equal(changed.metadata.counts.archiveReused, 0); assert.equal(changed.metadata.counts.archiveEvaluations, 1);
   const continued = mine({ parents: [result.candidates[0]], archive: result.archiveRecords, seed: 3, rounds: 1, population: 2 });
-  assert.ok(continued.metadata.counts.archiveReused > 0); assert.equal(continued.metadata.failures.length, 0);
+  assert.equal(continued.metadata.counts.archiveReused,0);assert.ok(continued.metadata.counts.archiveCurrentReevaluations>0); assert.equal(continued.metadata.failures.length, 0);
 });
 
 test('duplicate definitions, noncontractive parents, and capped geometry are excluded', () => {
@@ -248,4 +251,76 @@ test('symmetry mode changes the deterministic run context and invalid modes fail
   for(const row of free.metadata.lineage)assert.equal(row.symmetryBranch,'unrestricted');
   assert.throws(()=>mine({...base,symmetryMode:'decorative'}),/symmetryMode/);
   assert.throws(()=>mutateForMining({id:parent.id,config:parent},()=>.4,'bad',{symmetryMode:'decorative'}),/symmetryMode/);
+});
+
+test('JSON-roundtripped input receipts replay the exact run, including migration audit and explanations',()=>{
+  const stale=evaluateConfig(makeExperiment('mutual-pair'),MINING_EVALUATION);delete stale.miningDescriptorVersion;
+  const first=mine({parents:[rawParent()],archive:{records:[stale],evaluation:MINING_EVALUATION},seed:701,rounds:2,population:3});
+  const serialized=JSON.parse(JSON.stringify(first));
+  assert.deepEqual(first,serialized,'The complete result must be JSON-safe');
+  assert.deepEqual(mine(serialized.replayOptions),serialized);
+  assert.equal(first.receipt.evaluatorVersion,MINING_DESCRIPTOR_VERSION);
+  assert.equal(first.receipt.inputAudit.counts.archiveStaleEvaluations,1);
+  assert.ok(first.receipt.reference.length<=MINING_LIMITS.archive);
+  assert.ok(first.receipt.parents.length<=MINING_LIMITS.parents);
+  const broken=clone(first.replayOptions);broken.replayInput.evaluatorVersion='old';assert.throws(()=>mine(broken),/different search or evaluator version/);
+  const edited=clone(first.replayOptions);edited.replayInput.parents[0].rules[0].translation[0]+=.1;assert.throws(()=>mine(edited),/damaged or has been changed/);
+  for(const record of first.discoveries){const explanation=record.noveltyExplanation;assert.equal(explanation.historicalNovelty,false);assert.ok(explanation.nearest);assert.ok(explanation.nearest.distance>=0);assert.match(explanation.scope,/before this run/);assert.ok(explanation.differences.every(d=>Number.isFinite(d.weightedContribution)&&d.weightedContribution>0));}
+});
+
+test('exported/imported current checkpoints reevaluate every record beyond the stale 48-record migration cap',()=>{
+  const records=Array.from({length:52},(_,i)=>{const c=rawParent();c.id=`checkpoint-${i}`;c.rules[0].matrix=c.rules[0].matrix.map(x=>x*(.7+i/200));return evaluateConfig(c,MINING_EVALUATION);});
+  const archive={records,evaluation:MINING_EVALUATION,descriptorVersion:MINING_DESCRIPTOR_VERSION,cacheTrusted:false};
+  const options={parents:[rawParent()],archive,seed:81,rounds:1,population:2};
+  const direct=mine(options),imported=mine(clone(options));assert.deepEqual(imported,direct);
+  assert.equal(direct.metadata.counts.archiveReused,0);assert.equal(direct.metadata.counts.archiveCurrentReevaluations,52);
+  assert.equal(direct.metadata.archiveCoverage.omittedCurrentLimit,0);assert.equal(direct.metadata.archiveCoverage.omittedStaleLimit,0);
+});
+
+test('stale descriptor stamps are never reused and bounded migration omissions are explicit',()=>{
+  const records=Array.from({length:60},(_,i)=>{const c=rawParent();c.id=`legacy-${i}`;c.rules[0].translation[0]+=.002*i;const r=evaluateConfig(c,MINING_EVALUATION);r.miningDescriptorVersion='historic';return r;});
+  const result=mine({parents:[rawParent()],archive:{records,evaluation:MINING_EVALUATION,cacheTrusted:true},seed:8,rounds:1,population:1});
+  assert.equal(result.metadata.counts.archiveReused,0);assert.equal(result.metadata.counts.archiveStaleEvaluations,48);
+  assert.equal(result.metadata.archiveCoverage.omittedStaleLimit,12);assert.ok(result.metadata.warnings.some(w=>/outside the bounded effective context/.test(w)));
+  const compact=prepareBootstrapArchive(records);assert.equal(compact.records.length,48);assert.equal(compact.bootstrap.omittedCount,12);assert.equal(compact.cacheTrusted,false);assert.ok(compact.records.every(r=>r.config&&!r.descriptor&&!r.metrics));
+});
+
+test('novelty and uniform-parent baselines share their per-slot mutation and symmetry draw schedule',()=>{
+  const base={parents:[createFamily('crowns')],seed:331,rounds:2,population:6};
+  const novelty=mine({...base,selection:'novelty'}),random=mine({...base,selection:'random'});
+  const schedule=r=>r.metadata.lineage.map(row=>({round:row.round,index:row.index,parentDrawSeed:row.parentDrawSeed,mutationSeed:row.mutationSeed,symmetryBranch:row.symmetryBranch}));
+  assert.deepEqual(schedule(novelty),schedule(random));assert.notEqual(novelty.metadata.contextFingerprint,random.metadata.contextFingerprint);
+  assert.equal(novelty.metadata.counts.offspringEvaluations,random.metadata.counts.offspringEvaluations);
+  assert.equal(random.metadata.selectionMode,'random');assert.throws(()=>mine({...base,selection:'complexity'}),/selection/);
+});
+
+test('the current-system benchmark is reproducible and records masks, rejected probes and matched budgets',()=>{
+  const options={seeds:[19],rounds:1,population:2,probeCount:8,parents:[createFamily('crowns')],archive:{records:[],evaluation:MINING_EVALUATION,cacheTrusted:false}};
+  const a=compareMining(options),b=compareMining(options);assert.deepEqual(a,b);
+  assert.equal(a.metadata.evaluatorVersion,MINING_DESCRIPTOR_VERSION);assert.equal(a.runs[0].scheduleMatched,true);assert.equal(a.runs[0].evaluationCountsMatched,true);
+  assert.equal(a.metadata.probeCountAccepted+a.probeRejections.length,8);
+  assert.ok(a.probes.every(probe=>Array.isArray(probe.descriptorValidity)));
+  assert.match(a.summary.outcome,/descriptive smoke test only/);
+  assert.ok(Object.keys(a.metadata.sourceHashes).includes('src/mine/descriptor.js'));
+});
+
+test('small measured distance does not erase a distinct recipe or claim feature completeness',()=>{
+  const parent=rawParent();parent.id='small-retained-loops';parent.rules[0].matrix=parent.rules[0].matrix.map(value=>value/.4*1e-7);parent.rules[0].translation=[0,0,0];
+  const baseline=evaluateConfig(parent,MINING_EVALUATION),result=mine({parents:[parent],seed:42,rounds:1,population:12});
+  const close=result.discoveries.filter(record=>descriptorDistance(record,baseline)<1e-7);
+  assert.ok(close.length>0,'distinct very small loops remain inspectable despite a near-zero descriptor distance');
+  assert.ok(close.every(record=>miningGeometryKey(record.config)!==miningGeometryKey(parent)));
+  assert.equal(result.metadata.rejected.redundantDescriptor,0);
+  assert.ok(result.metadata.lineage.every(row=>row.rejected!=='redundant descriptor'));
+  assert.match(result.metadata.deduplication,/Zero or small descriptor distance never rejects/);
+  const unknown=clone(baseline);unknown.descriptorValidity=unknown.descriptorValidity.map(()=>false);
+  assert.equal(descriptorDistance(unknown,baseline),0,'zero distance with no jointly measured features is not evidence of equivalence');
+});
+
+test('reused imported labels cannot suppress distinct archived neighbours from scoring',()=>{
+  const configs=[.23,.57].map(scale=>{const config=rawParent();config.id='same-user-label';config.rules[0].matrix=config.rules[0].matrix.map(value=>value/.4*scale);return config;});
+  const options={parents:[rawParent()],seed:17,rounds:1,population:3};
+  const repeated=mine({...options,archive:configs}),unique=mine({...options,archive:configs.map((config,i)=>({...config,id:`unique-${i}`}))});
+  const summary=result=>result.archiveRecords.map(record=>({key:miningGeometryKey(record.config),score:record.noveltyScore})).sort((a,b)=>a.key.localeCompare(b.key));
+  assert.deepEqual(summary(repeated),summary(unique),'labels are not measurements or proof of identity');
 });

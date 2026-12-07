@@ -13,6 +13,8 @@ The homepage combines eight visual construction families, **24 current presets a
 - **Alternate:** choose two motifs, such as cage → braid. A produces B, then B produces A; the rules contain no same-type shortcut. Complete rotational map orbits and shared endpoint ports connect the stages. These retained-seed recipes keep both motifs and their ancestors.
 - **My finds:** immutable validated recipes in localStorage, with JSON collection export/import. Browser storage is local to this origin; keep exports for backups. Saved entries are not automatically published to the curated catalogue.
 - **Mining:** search within one family, around the current find, or across all eight. Family-aware searches change meaningful shape parameters and rebuild valid rules; broad searches balance family coverage. Archive-distance selection rewards structural difference, not just more detail. The score does not certify historical novelty. Custom recipes retain the general grammar search.
+- **Mining sessions:** named, browser-local searches preserve every completed batch, exact inputs, lineage, rejected attempts and the working archive. Reload and continue, browse an earlier batch, or export/import a complete session. Each completed batch advances the search seed. Repeating an earlier batch opens a separate session. Interrupted searches preserve their inputs without pretending to resume a half-finished worker. See the [session guide](public/research/mining-sessions.md).
+- **Current novelty scoring:** the separately versioned `spatial-mining-v2` evaluator distinguishes retained-seed and replacement equations, checks bounded polygonal seed linking, and uses geometric measurements insensitive to path packing and generic rigid motion. Changing a symmetry label or a replacement display seed does not create novelty. Unknown linking stays unknown; similar descriptor scores never establish equality. New finds explain their strongest measured differences in the Recipe tab. The original 631-entry survey and its old scores are preserved.
 - **Sharing:** versioned compressed recipes with exact matrices, seeds, lineage and journey settings. A link can reopen without access to the sender's local collection. Oversized recipes use JSON instead.
 - **GIF:** 360×640, 120 frames, 12 seconds, fixed first-frame palette, infinite playback. Colour quantization and 10fps are preview compromises; interactive playback is preferable for inspection. Export can be cancelled and restores the previous view.
 
@@ -22,7 +24,7 @@ The advanced laboratory remains at `lab.html`, and the local MP4 film tool at `f
 
 Automated family checks cover all 24 current presets, all 36 alternating motif selections, and preservation of all 24 earlier recipes through save/import. Actual journey preparation succeeds for every current preset under the tested default budgets. Browser release checks additionally cover sharing, mining and GIF export; see the verification receipt for the tested release.
 
-Static GitHub Pages deployment uses `.github/workflows/pages.yml`, with a relative asset base for project subpaths. No database, account, secret or rendering server is needed for the integrated site.
+Static GitHub Pages deployment uses `.github/workflows/pages.yml`, with a relative asset base for project subpaths. No hosted database, account, secret or rendering server is needed for the integrated site. Mining history uses compressed IndexedDB storage on the visitor's device.
 
 ## Start exploring
 

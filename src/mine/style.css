@@ -108,3 +108,8 @@ body[data-view=explore] footer{display:none}
   .card-enter{opacity:1;font-size:9px;right:10px;bottom:10px}
 }
 @media(max-height:560px){#explore-view{height:auto;min-height:0}.explore-layout{flex:none;grid-template-rows:300px 220px}.explore-heading{margin:10px 0}.control-panels{overflow-y:auto}}
+
+.session-switch{display:flex;align-items:end;gap:10px}.session-switch label{flex:1;min-width:0}.session-switch select{width:100%;margin-bottom:0}.session-switch button{white-space:nowrap;min-height:42px}
+#mining-sessions{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:18px;min-width:0}
+#session-summary{margin:10px 0;color:#c5d1b6}.session-tools summary{cursor:pointer;font-size:12px;color:var(--gold);min-height:34px;display:list-item;list-style-position:inside;padding:8px 0}.session-tool-body{padding-top:8px}.session-tool-body .button-row{flex-wrap:wrap;margin:10px 0 16px}.session-tool-body select,.session-tool-body input{width:100%;min-width:0}.session-recovery{border:1px solid var(--gold);padding:12px;margin:10px 0}.novelty-explanation{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.novelty-explanation h3{font-size:14px}.novelty-explanation ul{padding-left:20px;font-size:12px;color:var(--muted)}
+@media(max-width:760px){.session-switch{flex-wrap:wrap}.session-switch label{min-width:180px}.session-switch button,.session-tool-body button{min-height:44px}.session-tool-body input,.session-tool-body select{font-size:16px}.mine-controls{min-width:0}}
