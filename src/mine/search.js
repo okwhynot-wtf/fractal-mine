@@ -5,12 +5,14 @@ import { compileScaffold, validateScaffold } from '../engine/scaffold.js';
 import { IDENTITY,operatorNorm } from '../engine/math.js';
 import {createFamily,familyOf,familyEntries,verifyFamilySymmetry} from '../families/catalogue.js';
 import {invalidateSourceClaims} from './provenance.js';
+import {mine as mineV2} from './search-v2.js';
+import {constructionFamilies,constructionEntries} from '../families/experimental-catalogue.js';
 
 export const MINING_LIMITS = Object.freeze({ rounds: 6, population: 24, parents: 24, archive: 160, archiveEvaluations: 48, archiveInputs: 2000, symmetrySegments:512, symmetryRules:160 });
 export const MINING_EVALUATION = Object.freeze({ depth: 2, samples: 24, maxCurves: 2400, maxPoints: 80000 });
 export {MINING_DESCRIPTOR_VERSION,miningGeometryKey} from './descriptor.js';
-export const MINING_SEARCH_VERSION='persistent-mining-v2';
-export const MINING_RECEIPT_SCHEMA='loop-lab-mining-input-v2';
+export const MINING_SEARCH_VERSION='persistent-mining-v3';
+export const MINING_RECEIPT_SCHEMA='loop-lab-mining-input-v3';
 const clone = value => JSON.parse(JSON.stringify(value));
 const canonical = value => JSON.stringify(value, (_, v) => v && !Array.isArray(v) && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, v[k]])) : v);
 const finite = (v, fallback) => Number.isFinite(v) ? v : fallback;
@@ -68,6 +70,10 @@ function modeOption(value='preserve'){
   if(!['preserve','explore'].includes(value))throw new RangeError('familyMode must be preserve or explore.');
   return value;
 }
+function ruleModeOption(value='family'){
+  if(!['family','explore'].includes(value))throw new RangeError('ruleMode must be family or explore.');
+  return value;
+}
 function symmetryModeOption(value='prefer'){
   if(!['prefer','strict','unrestricted'].includes(value))throw new RangeError('symmetryMode must be prefer, strict, or unrestricted.');
   return value;
@@ -104,19 +110,49 @@ function mutateFamily(original,family,rng,id,parentId,requestedSymmetry){
   const parameters=clone(original.design.parameters),controls=(family.controls??[]).filter(control=>typeof(control.key??control.id)==='string'&&(control.key??control.id)!=='symmetryMode');
   const order=controls.map((_,i)=>i);
   for(let i=order.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+  // Discrete grammar choices deserve their own exploration budget. This changes
+  // neither the novelty objective nor the frozen v1/v2 parameter draw schedule.
+  if(family.version==='v3'&&rng()<.6){
+    const structural=order.filter(i=>controls[i].structural===true);
+    if(structural.length){const first=structural[Math.floor(rng()*structural.length)];order.splice(order.indexOf(first),1);order.unshift(first);}
+  }
   const changes=[],targetCount=rng()<.25?2:1;
   for(const index of order){const control=controls[index],key=control.key??control.id,before=parameters[key],after=mutateParameter(control,before,rng);
-    if(canonical(before)!==canonical(after)){parameters[key]=after;changes.push({key,before,after});if(changes.length>=targetCount)break;}
+    if(canonical(before)!==canonical(after)){parameters[key]=after;changes.push({key,before,after,...(family.version==='v3'?{structural:control.structural===true}:{})});if(changes.length>=targetCount)break;}
   }
-  if(family.version==='v2'&&requestedSymmetry&&parameters.symmetryMode!==requestedSymmetry){changes.push({key:'symmetryMode',before:parameters.symmetryMode,after:requestedSymmetry});parameters.symmetryMode=requestedSymmetry;}
+  if(['v2','v3'].includes(family.version)&&requestedSymmetry&&parameters.symmetryMode!==requestedSymmetry){changes.push({key:'symmetryMode',before:parameters.symmetryMode,after:requestedSymmetry});parameters.symmetryMode=requestedSymmetry;}
   if(!changes.length)throw new Error(`Family ${family.id} has no mutable parameter in its declared control bounds.`);
   const config=createFamily(family.id,parameters,{version:family.version??'v1'});
   if(familyOf(config)?.id!==family.id)throw new Error(`Compiled family ${family.id} did not pass its definition validator.`);
   config.id=id;config.name=`${family.name??original.name} · mined variation`;
   config.notes=Array.isArray(config.notes)?config.notes:config.notes?[String(config.notes)]:[];
-  config.lastMutation={parent:parentId,operations:['family-parameter-recompile'],familyId:family.id,familyVersion:family.version??'v1',changes};
+  const kind=family.version==='v3'&&changes.some(change=>change.structural)?'construction-rule-recompile':'family-parameter-recompile';
+  config.lastMutation={parent:parentId,operations:[kind],familyId:family.id,familyVersion:family.version??'v1',changes};
   config.reference=false;config.verifiedReference=false;
-  return {config,kind:'family-parameter-recompile',familyId:family.id,changes};
+  return {config,kind,familyId:family.id,changes};
+}
+
+/** An explicit registry transition, never inferred from an edited/custom label. */
+function switchConstruction(original,family,rng,id,parentId,requestedSymmetry){
+  const choices=constructionFamilies.filter(candidate=>candidate.id!==family.id);
+  if(!choices.length)throw new Error('No alternate registered construction mechanism is available.');
+  const target=choices[Math.floor(rng()*choices.length)],parameters={...clone(target.defaults??{}),symmetryMode:requestedSymmetry};
+  const sourceParameters=original.design.parameters,inherited=[];
+  // Preserve an order only when the destination explicitly declares that order.
+  // A polyhedral action is not silently reinterpreted as a cyclic action.
+  const order=(target.controls??[]).find(control=>control.key==='symmetryOrder');
+  if(order?.options?.some(option=>(typeof option==='object'?option.value:option)===sourceParameters.symmetryOrder)){
+    parameters.symmetryOrder=sourceParameters.symmetryOrder;inherited.push('symmetryOrder');
+  }
+  // A bare switch to a destination default is commonly already in the starting
+  // catalogue. Change a declared destination control within this same attempt.
+  const destination=createFamily(target.id,parameters,{version:'v3'});
+  const variation=mutateFamily(destination,target,rng,id,parentId,requestedSymmetry),config=variation.config;
+  if(familyOf(config)?.id!==target.id)throw new Error('The destination construction failed its definition validator.');
+  config.id=id;config.name=`${target.name} · mechanism variation`;config.reference=false;config.verifiedReference=false;
+  const changes=[{key:'mechanism',before:family.id,after:target.id,structural:true},...variation.changes];
+  config.lastMutation={parent:parentId,operations:['registered-mechanism-switch'],sourceFamilyId:family.id,familyId:target.id,familyVersion:'v3',changes,inheritedParameters:inherited};
+  return {config,kind:'registered-mechanism-switch',familyId:target.id,changes};
 }
 
 /** Common scalar changes commute with the verified, origin-centered group action. */
@@ -132,12 +168,18 @@ function mutateSymmetricRules(original,rng,id,parentId){
 }
 
 /** Half of eligible scaffold mutations keep endpoint alignment by changing rolls. */
-export function mutateForMining(parent, rng, id, {familyMode='preserve',symmetryMode='prefer'}={}) {
-  modeOption(familyMode);symmetryModeOption(symmetryMode);
+export function mutateForMining(parent, rng, id, {familyMode='preserve',ruleMode='family',symmetryMode='prefer'}={}) {
+  modeOption(familyMode);ruleModeOption(ruleMode);symmetryModeOption(symmetryMode);
   const original = prepareConfig(parent, parent.id ?? 'parent');
-  const family=familyOf(original),sourceSymmetry=checkedSymmetry(original),canGuide=family?.version==='v2'||sourceSymmetry.verified;
+  const family=familyOf(original),sourceSymmetry=checkedSymmetry(original),canGuide=['v2','v3'].includes(family?.version)||sourceSymmetry.verified;
   const preserveSymmetry=symmetryMode==='strict'||symmetryMode==='prefer'&&canGuide&&rng()<.9;
   const branch=symmetryMode==='unrestricted'?'unrestricted':preserveSymmetry?'symmetry-preserving':canGuide?'deliberate-unrestricted':family?.version==='v1'?'legacy-version-preserved':'custom-unrestricted';
+  if(family?.version==='v3'){
+    const mode=preserveSymmetry?(symmetryMode==='strict'?'strict':'prefer'):'unrestricted';
+    const switched=ruleMode==='explore'&&rng()<.25;
+    const result=switched?switchConstruction(original,family,rng,id,parent.id??original.id,mode):mutateFamily(original,family,rng,id,parent.id??original.id,mode);
+    return finishMutation(result,symmetryMode,branch);
+  }
   if(family?.version==='v2'&&(familyMode==='preserve'||preserveSymmetry)){
     const mode=preserveSymmetry?(symmetryMode==='strict'?'strict':'prefer'):'unrestricted';
     return finishMutation(mutateFamily(original,family,rng,id,parent.id??original.id,mode),symmetryMode,branch);
@@ -207,6 +249,25 @@ function preferSymmetryCoverage(candidates,ordered){
   }
 }
 
+/** Keep successful new mechanisms visible as well as their source lineages. */
+function constructionCoverage(candidates,ordered,symmetryMode){
+  const mechanism=record=>record.provenance?.mechanism??null;
+  const mechanisms=[...new Set(ordered.map(mechanism).filter(id=>constructionFamilies.some(f=>f.id===id)))];
+  for(const target of mechanisms){
+    if(candidates.some(record=>mechanism(record)===target))continue;
+    const options=ordered.filter(record=>mechanism(record)===target).sort((a,b)=>(symmetryMode==='unrestricted'?0:Number(b.miningSymmetry?.verified)-Number(a.miningSymmetry?.verified))||compare(a,b));
+    for(const option of options){
+      if(candidates.length<12){candidates.push(option);break;}
+      const index=candidates.findIndex(current=>{
+        if(symmetryMode==='prefer'&&current.provenance.symmetryBranch==='deliberate-unrestricted'&&!current.miningSymmetry?.verified)return false;
+        const sourceSafe=current.provenance.familyGroup===option.provenance.familyGroup||candidates.filter(r=>r.provenance.familyGroup===current.provenance.familyGroup).length>1;
+        return sourceSafe&&candidates.filter(r=>mechanism(r)===mechanism(current)).length>1;
+      });
+      if(index>=0){candidates[index]=option;break;}
+    }
+  }
+}
+
 function diverse(records, count, first = 0) {
   if (records.length <= count) return [...records];
   const picked = [], selected = new Set(), distances = records.map(() => Infinity);
@@ -255,14 +316,20 @@ function scoreRecords(records,archive=[],options={k:8}){
   return noveltyScores(records.map((record,i)=>({...record,id:`score-${i}`})),archive.filter(record=>!self.has(record)).map((record,i)=>({...record,id:`reference-${i}`})),options);
 }
 
+/** Saved v2 receipts dispatch to an unchanged implementation, not a migration. */
+export function mine(options={},onProgress=()=>{}){
+  if(options?.replayInput?.searchVersion==='persistent-mining-v2')return mineV2(options,onProgress);
+  return mineCurrent(options,onProgress);
+}
+
 /** Pure bounded search; persist replayOptions and the complete result for a campaign. */
-export function mine({parents=[],archive=[],seed=20261207,rounds=3,population=12,familyMode='preserve',symmetryMode='prefer',selection='novelty',evaluation:requestedEvaluation=MINING_EVALUATION,replayInput}={},onProgress=()=>{}){
-  modeOption(familyMode);symmetryModeOption(symmetryMode);
+function mineCurrent({parents=[],archive=[],seed=20261207,rounds=3,population=12,familyMode='preserve',ruleMode='family',symmetryMode='prefer',selection='novelty',evaluation:requestedEvaluation=MINING_EVALUATION,replayInput}={},onProgress=()=>{}){
+  modeOption(familyMode);ruleModeOption(ruleMode);symmetryModeOption(symmetryMode);
   if(!['novelty','random'].includes(selection))throw new RangeError('selection must be novelty or random.');
   boundedInteger(rounds,'Mining rounds',1,MINING_LIMITS.rounds);boundedInteger(population,'Mining population',1,MINING_LIMITS.population);
   if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw new RangeError('Mining seed must be an unsigned 32-bit integer.');
   if(!Array.isArray(parents))throw new TypeError('Mining parents must be an array.');
-  const evaluation=evaluationOptions(requestedEvaluation),settings={seed,rounds,population,familyMode,symmetryMode,selection,evaluation};
+  const evaluation=evaluationOptions(requestedEvaluation),settings={seed,rounds,population,familyMode,ruleMode,symmetryMode,selection,evaluation};
   const counts={parentEvaluations:0,archiveEvaluations:0,archiveCurrentReevaluations:0,archiveStaleEvaluations:0,archiveReused:0,offspringEvaluations:0};
   const rejected={invalid:0,noncontractive:0,truncated:0,duplicateDefinition:0,redundantDescriptor:0,symmetry:0};
   const failures=[],rejectionReasons=[],lineage=[],history=[];
@@ -325,7 +392,7 @@ export function mine({parents=[],archive=[],seed=20261207,rounds=3,population=12
     reference=diverse(evaluated,MINING_LIMITS.archive,0);archiveCoverage.omittedWorkingSet=evaluated.length-reference.length;archiveCoverage.workingCount=reference.length;
     let inputsForParents=parents;
     if(!inputsForParents.length&&reference.length)inputsForParents=diverse(reference,MINING_LIMITS.parents,0);
-    if(!inputsForParents.length)inputsForParents=familyEntries();
+    if(!inputsForParents.length)inputsForParents=ruleMode==='explore'?constructionEntries():familyEntries();
     const selectedParents=spreadInputs(inputsForParents,MINING_LIMITS.parents);archiveCoverage.parentInputsOmitted=inputsForParents.length-selectedParents.length;
     for(const [index,input] of selectedParents.entries())try{preparedParents.push(prepareConfig(input,`parent-${index+1}`));}catch(error){rejected.invalid++;failures.push({stage:'parent-input',id:input?.id??null,message:error.message});rejectionReasons.push({stage:'parent-input',id:input?.id??null,reason:error.message});}
     receipt=sealReceipt({schema:MINING_RECEIPT_SCHEMA,evaluatorVersion:MINING_DESCRIPTOR_VERSION,searchVersion:MINING_SEARCH_VERSION,settings,reference,parents:preparedParents,inputAudit:{counts,rejected,failures,rejectionReasons,archiveCoverage},scope:'Exact bounded effective search inputs. Original request counts and exclusions are preserved; raw user request is stored separately by the campaign session.'});
@@ -352,8 +419,8 @@ export function mine({parents=[],archive=[],seed=20261207,rounds=3,population=12
       const parent=selection==='random'?tournament[0]:tournament.sort(compare)[0],id=`MINE-${seed}-${context}-${String(round).padStart(2,'0')}-${String(index+1).padStart(2,'0')}`;
       const ancestry={id,parent:parent.provenance.stage==='mine-parent'?parent.provenance.sourceId:parent.id,rootParent:parent.provenance.rootParent,familyGroup,sourceFamilyId:parent.provenance.sourceFamilyId,round,index:index+1,parentDrawSeed,mutationSeed};
       try{
-        const {config,kind,symmetry,symmetryBranch}=mutateForMining(parent,seededRandom(mutationSeed),id,{familyMode,symmetryMode});
-        Object.assign(ancestry,{mutation:kind,symmetryBranch,symmetryVerified:symmetry.verified});
+        const {config,kind,symmetry,symmetryBranch}=mutateForMining(parent,seededRandom(mutationSeed),id,{familyMode,ruleMode,symmetryMode});
+        Object.assign(ancestry,{mutation:kind,symmetryBranch,symmetryVerified:symmetry.verified,ruleMode,sourceMechanism:familyOf(parent.config)?.id??null,mechanism:familyOf(config)?.id??null,structuralChanges:clone((config.lastMutation?.changes??[]).filter(change=>change.structural===true))});
         // Evaluate each constructed offspring before duplicate rejection: matched runs
         // receive the same bounded attempt/evaluation schedule, with exceptions reported.
         const record=evaluate(config,'offspring'),key=miningGeometryKey(config);
@@ -372,22 +439,25 @@ export function mine({parents=[],archive=[],seed=20261207,rounds=3,population=12
   const preserved=ordered.find(r=>r.config.exactScaffold&&r.metrics.analysis.connectivity?.pathConnected);
   if(preserved&&!candidates.some(r=>r.config.exactScaffold)){const i=candidates.findIndex(r=>r.provenance.familyGroup===preserved.provenance.familyGroup);if(i>=0)candidates[i]=preserved;else if(candidates.length<12)candidates.push(preserved);}
   if(symmetryMode==='prefer')preferSymmetryCoverage(candidates,ordered);
+  if(offspring.some(r=>r.config.design?.schema==='fractal-family-v3'))constructionCoverage(candidates,ordered,symmetryMode);
   const recommended=new Set(candidates.map(r=>r.id)),discoveries=[...candidates,...ordered.filter(r=>!recommended.has(r.id))];
   const archiveRecords=diverse([...all].sort(compare),MINING_LIMITS.archive).map(r=>stamp(r,evaluation));
   const symmetryCounts=records=>({verified:records.filter(r=>r.miningSymmetry?.verified).length,unrestricted:records.filter(r=>!r.miningSymmetry?.verified).length,total:records.length});
   const symmetryCoverage=symmetryCounts(candidates),familyCoverage=groups.map(group=>({group,sourceFamilyId:starters.find(r=>r.provenance.familyGroup===group).provenance.sourceFamilyId,parents:starters.filter(r=>r.provenance.familyGroup===group).length,attempted:lineage.filter(r=>r.familyGroup===group).length,accepted:offspring.filter(r=>r.provenance.familyGroup===group).length,returned:candidates.filter(r=>r.provenance.familyGroup===group).length}));
   const omitted=archiveCoverage.omittedInputLimit+archiveCoverage.omittedCurrentLimit+archiveCoverage.omittedStaleLimit+archiveCoverage.omittedWorkingSet;
-  const metadata={seed,familyMode,symmetryMode,selectionMode:selection,evaluatorVersion:MINING_DESCRIPTOR_VERSION,searchVersion:MINING_SEARCH_VERSION,contextFingerprint:context,inputFingerprint:receipt.inputFingerprint,rounds,population,evaluation,descriptorVersion:MINING_DESCRIPTOR_VERSION,
+  const mechanismCoverage=constructionFamilies.map(family=>({mechanism:family.id,attempted:lineage.filter(row=>row.mechanism===family.id).length,accepted:offspring.filter(record=>record.provenance.mechanism===family.id).length,returned:candidates.filter(record=>record.provenance.mechanism===family.id).length})).filter(row=>row.attempted||row.accepted);
+  const metadata={seed,familyMode,ruleMode,symmetryMode,selectionMode:selection,evaluatorVersion:MINING_DESCRIPTOR_VERSION,searchVersion:MINING_SEARCH_VERSION,contextFingerprint:context,inputFingerprint:receipt.inputFingerprint,rounds,population,evaluation,descriptorVersion:MINING_DESCRIPTOR_VERSION,
     requestedOffspring:rounds*population,attemptedOffspring:lineage.length,acceptedOffspring:offspring.length,returnedCandidates:candidates.length,returnedDiscoveries:discoveries.length,archiveSize:archiveRecords.length,archiveCoverage,
-    counts,rejected,rejectionReasons,failures,history,lineage,parentIds:sourceParents,familyCoverage,symmetryCoverage,symmetryOffspring:symmetryCounts(offspring),symmetryParents:symmetryCounts(starters),symmetryAttempts:{preserving:lineage.filter(r=>r.symmetryBranch==='symmetry-preserving').length,deliberateUnrestricted:lineage.filter(r=>r.symmetryBranch==='deliberate-unrestricted').length,other:lineage.filter(r=>!['symmetry-preserving','deliberate-unrestricted'].includes(r.symmetryBranch)).length},
+    counts,rejected,rejectionReasons,failures,history,lineage,parentIds:sourceParents,familyCoverage,mechanismCoverage,symmetryCoverage,symmetryOffspring:symmetryCounts(offspring),symmetryParents:symmetryCounts(starters),symmetryAttempts:{preserving:lineage.filter(r=>r.symmetryBranch==='symmetry-preserving').length,deliberateUnrestricted:lineage.filter(r=>r.symmetryBranch==='deliberate-unrestricted').length,other:lineage.filter(r=>!['symmetry-preserving','deliberate-unrestricted'].includes(r.symmetryBranch)).length},
     preservedScaffoldOffspring:offspring.filter(r=>r.config.exactScaffold).length,returnedScaffoldCount:candidates.filter(r=>r.config.exactScaffold).length,limits:MINING_LIMITS,
     sourceLineage:{workingReferenceIds:receipt.reference.map(r=>r.id),preparedParentIds:receipt.parents.map(r=>r.id),recipeVersions:[...new Set(receipt.parents.map(c=>c.design?.schema??'explicit custom recipe'))]},
     selection:`Attempts are allocated across source families. ${selection==='random'?'Uniform parent selection (benchmark baseline)':'Three-way k=8 archive-relative novelty tournaments'} uses independent per-slot parent and mutation random streams. Recommendations preserve family coverage and fill by descriptor diversity. No complexity objective.`,
     deduplication:'Versioned sufficient numerical geometry/equation key only. Zero or small descriptor distance never rejects a distinct definition: finite measurements and unknown masks cannot prove equivalence. This is not complete attractor equivalence or ambient-isotopy testing.',
     familyMutation:'Registered recipes retain their compiler version. Semantic recompilation requires an actual geometry match; custom edits use inherited rules. Legacy recipes are never implicitly converted to v2.',
+    constructionRulePolicy:'Family mode keeps each registered v3 mechanism. Explore allows a seeded 25% switch among the three registered v3 mechanisms. Within-mechanism mutations prioritize a declared discrete structural control in 60% of attempts. V1/v2 and custom equations are never implicitly converted to v3. Lineage records source and resulting mechanisms; successful mechanisms and source families are kept visible where the shortlist budget permits. No score bonus or historical novelty claim is attached to a mechanism change.',
     symmetryPolicy:'Prefer uses a seeded 90% guided choice and 10% deliberate unrestricted choice where a group action is available. Shortlists of at least five retain one accepted exploratory result and aim for 80% verified symmetry while keeping families represented. Strict requires actual numerical group/seed/map/root verification. Novelty distances and scores have no symmetry or complexity bonus.',
     cachePolicy:'Exact evaluator/settings/definition matching is required for explicit trusted in-memory reuse. Untrusted current checkpoints up to 160 are re-evaluated completely. At most 48 uniformly selected stale or unstamped inputs are migrated; omissions are reported. Replay independently verifies its recorded reference.',
-    historicalNoveltyProven:false,warnings:[...(omitted?[`${omitted} archive inputs were outside the bounded effective context; inspect archiveCoverage. Their records are not deleted from the campaign.`]:[]),...(!starters.length?['No contractive, uncapped parent survived.']:[]),...(symmetryMode==='strict'&&rejected.symmetry?[`${rejected.symmetry} offspring failed independent symmetry checks; no implicit family conversion was performed.`]:[]),...(symmetryMode==='strict'&&!candidates.length?['Strict symmetry produced no verified, distinct, uncapped result within this budget.']:[]),...(symmetryMode==='prefer'&&starters.some(r=>!r.miningSymmetry.verified&&familyOf(r.config)?.version!=='v2')?['Some custom or legacy parents lack a verified group action; original equations and versions are retained.']:[]),...(symmetryMode==='prefer'&&candidates.length>=5&&symmetryCoverage.verified<Math.ceil(candidates.length*.8)?['Accepted alternatives could not reach 80% verified symmetry while retaining family and exploratory coverage.']:[]),...familyCoverage.filter(f=>!f.accepted).map(f=>`No distinct, uncapped offspring was accepted from ${f.sourceFamilyId??f.group} in this budget.`),'Descriptor novelty is relative to the effective archive, not historical novelty.','Finite measurements do not certify infinite topology.']};
+    historicalNoveltyProven:false,warnings:[...(omitted?[`${omitted} archive inputs were outside the bounded effective context; inspect archiveCoverage. Their records are not deleted from the campaign.`]:[]),...(!starters.length?['No contractive, uncapped parent survived.']:[]),...(symmetryMode==='strict'&&rejected.symmetry?[`${rejected.symmetry} offspring failed independent symmetry checks; no implicit family conversion was performed.`]:[]),...(symmetryMode==='strict'&&!candidates.length?['Strict symmetry produced no verified, distinct, uncapped result within this budget.']:[]),...(symmetryMode==='prefer'&&starters.some(r=>!r.miningSymmetry.verified&&!['v2','v3'].includes(familyOf(r.config)?.version))?['Some custom or legacy parents lack a verified group action; original equations and versions are retained.']:[]),...(symmetryMode==='prefer'&&candidates.length>=5&&symmetryCoverage.verified<Math.ceil(candidates.length*.8)?['Accepted alternatives could not reach 80% verified symmetry while retaining family and exploratory coverage.']:[]),...familyCoverage.filter(f=>!f.accepted).map(f=>`No distinct, uncapped offspring was accepted from ${f.sourceFamilyId??f.group} in this budget.`),...mechanismCoverage.filter(row=>row.accepted&&!row.returned).map(row=>`Accepted ${row.mechanism} variations did not fit all shortlist coverage constraints; they remain in discoveries.`),'Descriptor novelty is relative to the effective archive, not historical novelty.','Finite measurements do not certify infinite topology.']};
   const replayOptions={...settings,replayInput:receipt};
   onProgress({phase:'complete',completed:lineage.length,total:rounds*population,accepted:offspring.length,returned:candidates.length});
   return clone({candidates,discoveries,archiveRecords,metadata,receipt,replayOptions});
