@@ -1,4 +1,7 @@
 import './style.css';
+import './viewer-fullscreen.css';
+import {ViewNavigation} from './view-navigation.js';
+import {ViewerFullscreen} from './viewer-fullscreen.js';
 import { LoopViewer, palette } from './viewer.js';
 import { experiments, makeExperiment } from './discovery/experiments.js';
 
@@ -8,7 +11,7 @@ const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const clone=o=>structuredClone(o);
 const fmt=(v,d=3)=>v!==null&&v!==undefined&&Number.isFinite(Number(v))?Number(v).toFixed(d):'—';
 const icon='<svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><ellipse cx="20" cy="20" rx="15" ry="7" transform="rotate(-38 20 20)"/><ellipse cx="20" cy="20" rx="15" ry="7" transform="rotate(38 20 20)"/></svg>';
-let catalogue, viewer, active, config, geometry, analysis;
+let catalogue, viewer, active, config, geometry, analysis, fullscreen;
 let requestId=0, selectedComponents=null, selectedPaths=null, modified=false, debounce, thicknessTimer;
 let saved=[];try{saved=JSON.parse(localStorage.getItem('loop-lab-saved-v1')||'[]');if(!Array.isArray(saved))saved=[];}catch{}
 let liveArchive=[];try{liveArchive=JSON.parse(localStorage.getItem('loop-lab-search-archive-v2')||'[]');if(!Array.isArray(liveArchive))liveArchive=[];}catch{}
@@ -47,7 +50,7 @@ $('#app').innerHTML=`
   <section class="stage" aria-label="3D exploration">
     <div class="stage-heading"><div><span class="eyebrow" id="candidate-id">LOADING THE ARCHIVE</span><h1 id="candidate-title">Recursive spatial loops</h1><p id="candidate-subtitle">A laboratory for mathematical possibility.</p></div><span class="status-tag" id="mode-tag">Retained seed</span></div>
     <div id="viewport"></div>
-    <div class="stage-tools"><button id="fit" title="Fit structure to view" aria-label="Fit structure to view">Fit</button><button id="front" title="Front view">Front</button><button id="top" title="Top view">Top</button><span></span><button id="rotate" aria-pressed="false">Orbit</button><button id="axes" aria-pressed="false">Axes</button><button id="export-image">Export PNG</button></div>
+    <div class="stage-tools"><button id="fit" title="Fit structure to view" aria-label="Fit structure to view">Fit</button><button id="front" title="Front view">Front</button><button id="top" title="Top view">Top</button><span></span><button id="rotate" aria-pressed="false">Orbit</button><button id="axes" aria-pressed="false">Axes</button><button id="export-image">Export PNG</button><button id="fullscreen-view" aria-label="Open fullscreen viewer" aria-pressed="false">Fullscreen ↗</button></div>
     <div class="stage-bottom"><div class="legend" id="generation-legend"></div><div class="mouse-help">Drag to orbit <span>·</span> Scroll to zoom <span>·</span> Right-drag to pan</div></div>
     <div class="stage-loading" id="loading"><span class="spinner"></span><span>Constructing geometry</span></div>
     <div class="depth-strip"><div class="depth-title"><span>RECURSION DEPTH</span><strong id="depth-value">3</strong></div><input type="range" id="depth" min="0" max="5" step="1" value="3" aria-label="Recursion depth" /><div class="depth-ticks"><span>Seed</span><span>Five levels</span></div><label class="generation-select"><span>Show</span><select id="generations"><option value="all">All generations</option><option value="last">Final generation</option><option value="0">Seed only</option><option value="1">Generation 1</option><option value="2">Generation 2</option><option value="3">Generation 3</option><option value="4">Generation 4</option><option value="5">Generation 5</option></select></label></div>
@@ -98,7 +101,8 @@ $('#local-archive').onclick=()=>{showModal('Local search archive',liveArchive.le
 function showModal(title,content){$('#modal-title').textContent=title;$('#modal-content').innerHTML=content;$('#modal').showModal();}
 $('#modal-close').onclick=()=>$('#modal').close();$('#modal').addEventListener('click',e=>{if(e.target===$('#modal'))$('#modal').close();});
 function download(data,name,mime='application/json'){const blob=new Blob([typeof data==='string'?data:JSON.stringify(data,null,2)],{type:mime});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
-function changeView(view){document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!==view);document.querySelectorAll('[data-view]').forEach(e=>e.classList.toggle('active',e.dataset.view===view));if(view==='catalogue')renderCatalogue();if(view==='explore')viewer?.resize();history.replaceState(null,'',`#${view}`);}
+const navigation=new ViewNavigation({views:['explore','catalogue','research'],initialView:'explore',beforeChange(){fullscreen?.exit();},show(view){document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!==view);document.querySelectorAll('[data-view]').forEach(e=>e.classList.toggle('active',e.dataset.view===view));if(view==='catalogue')renderCatalogue();if(view==='explore')viewer?.resize();}});
+function changeView(view){navigation.go(view);}
 document.querySelectorAll('[data-view]').forEach(e=>e.onclick=()=>changeView(e.dataset.view));
 $('.brand').onclick=e=>{e.preventDefault();changeView('explore');};
 document.querySelectorAll('[data-inspector]').forEach(e=>e.onclick=()=>{document.querySelectorAll('.inspector-page').forEach(p=>p.hidden=p.id!==e.dataset.inspector);document.querySelectorAll('[data-inspector]').forEach(p=>p.classList.toggle('active',p===e));});
@@ -295,7 +299,7 @@ async function runLiveSearch(){
 
 async function init(){
   try{
-    viewer=new LoopViewer($('#viewport'));
+    viewer=new LoopViewer($('#viewport'));fullscreen=new ViewerFullscreen($('.stage'),$('#fullscreen-view'),{onResize:()=>viewer.resize()});
     const response=await fetch(assetURL('catalogue.json'));
     if(response.ok&&response.headers.get('content-type')?.includes('application/json'))catalogue=await response.json();
     else {const candidates=experiments.map(f=>({id:f.id,name:f.name,family:f.id,config:makeExperiment(f.id),parameters:makeExperiment(f.id).parameters}));catalogue={candidates,shortlist:candidates.map(c=>c.id)};toast('Using built-in families. The generated research catalogue is not available in this build.');}
@@ -303,7 +307,7 @@ async function init(){
     $('#family').innerHTML=families.map(e=>`<option value="${escapeHTML(e.id)}">${escapeHTML(e.name)}</option>`).join('');
     $('#catalogue-family').innerHTML+=$('#family').innerHTML;$('#family-count').textContent=families.length;$('#catalogue-count').textContent=shortlist().length;
     const first=shortlist().find(c=>c.config?.exactScaffold&&!c.config.scaffoldConstraintsBroken)||shortlist().find(c=>/tetra/i.test(c.name+' '+familyId(c)))||shortlist()[0]||allCandidates()[0];await selectCandidate(first);
-    const view=location.hash.slice(1);if(['catalogue','research'].includes(view))changeView(view);
+    const view=location.hash.slice(1);if(['catalogue','research'].includes(view))changeView(view);navigation.start();
   }catch(e){$('#loading').classList.remove('visible');$('#geometry-status').textContent='Unable to initialise';toast(e.message,'error');$('#candidate-subtitle').textContent=e.message;}
 }
 init();

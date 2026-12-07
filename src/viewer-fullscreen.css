@@ -1,0 +1,9 @@
+/* Shared by the mine and laboratory, including browsers that block native fullscreen. */
+.viewer-expanded{position:fixed!important;inset:0!important;z-index:1000;width:100vw!important;height:100dvh!important;min-height:0!important;max-height:none!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;background:#0b1714;box-sizing:border-box}
+.viewer-expanded::backdrop{background:#0b1714}
+.scene-column.viewer-expanded{display:flex;flex-direction:column;padding:14px 18px;overflow:auto}
+.scene-column.viewer-expanded>.stage{flex:1;min-height:160px;width:100%;max-width:none;height:auto;margin:0;aspect-ratio:auto}
+.scene-column.viewer-expanded>.playbar,.scene-column.viewer-expanded>.stage-sequence{flex-shrink:0}
+.scene-column.viewer-expanded>p{margin:8px 0 0}
+.scene-column.viewer-expanded .playbar{margin-top:10px}
+.stage.viewer-expanded #viewport{width:100%}
