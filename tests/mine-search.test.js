@@ -45,6 +45,20 @@ test('raw imported configurations without parameters remain finite and inherit a
   }
 });
 
+test('a 72-attempt run exposes every accepted find beyond its twelve recommendations',()=>{
+  const result=mine({parents:[makeExperiment('mutual-pair')],seed:42,rounds:6,population:12});
+  assert.equal(result.metadata.attemptedOffspring,72);
+  assert.equal(result.candidates.length,12);
+  assert.ok(result.discoveries.length>24,'the full run must extend beyond the first gallery page');
+  assert.equal(result.discoveries.length,result.metadata.acceptedOffspring);
+  assert.equal(result.metadata.returnedDiscoveries,result.discoveries.length);
+  assert.deepEqual(result.discoveries.slice(0,12),result.candidates,'recommendations stay first');
+  const acceptedIds=result.metadata.lineage.filter(row=>!row.rejected).map(row=>row.id);
+  assert.deepEqual(new Set(result.discoveries.map(record=>record.id)),new Set(acceptedIds));
+  assert.equal(new Set(result.discoveries.map(record=>miningGeometryKey(record.config))).size,result.discoveries.length);
+  for(const record of result.discoveries){assert.equal(record.metrics.analysis.contractive,true);assert.equal(record.metrics.generation.truncated,false);}
+});
+
 test('roll mutation preserves port connectivity while generic mutation strips stale scaffold claims', () => {
   const config = scaffoldSurvey()[0], parent = { id: config.id, config };
   const rolled = mutateForMining(parent, () => .25, 'rolled');

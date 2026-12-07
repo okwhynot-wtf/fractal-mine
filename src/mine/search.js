@@ -354,12 +354,16 @@ export function mine({ parents = [], archive = [], seed = 20261207, rounds = 3, 
     else if(candidates.length<12)candidates.push(preserved);
   }
   if(symmetryMode==='prefer')preferSymmetryCoverage(candidates,ordered);
+  // Keep the curated shortlist, but do not discard the other accepted discoveries.
+  // Browsers can present recommendations first and let people inspect the full run.
+  const recommendedIds=new Set(candidates.map(record=>record.id));
+  const discoveries=[...candidates,...ordered.filter(record=>!recommendedIds.has(record.id))];
   const archiveRecords = diverse([...all].sort(compare), MINING_LIMITS.archive).map(r => stamp(r, evaluation));
   const symmetryCounts=records=>({verified:records.filter(record=>record.miningSymmetry?.verified).length,unrestricted:records.filter(record=>!record.miningSymmetry?.verified).length,total:records.length});
   const symmetryCoverage=symmetryCounts(candidates),symmetryOffspring=symmetryCounts(offspring);
   const familyCoverage=groups.map(group=>({group,sourceFamilyId:starters.find(r=>r.provenance.familyGroup===group).provenance.sourceFamilyId,parents:starters.filter(r=>r.provenance.familyGroup===group).length,attempted:lineage.filter(r=>r.familyGroup===group).length,accepted:offspring.filter(r=>r.provenance.familyGroup===group).length,returned:candidates.filter(r=>r.provenance.familyGroup===group).length}));
   const metadata = { seed, familyMode, symmetryMode, symmetryCoverage,symmetryOffspring,symmetryParents:symmetryCounts(starters),symmetryAttempts:{preserving:lineage.filter(row=>row.symmetryBranch==='symmetry-preserving').length,deliberateUnrestricted:lineage.filter(row=>row.symmetryBranch==='deliberate-unrestricted').length,other:lineage.filter(row=>!['symmetry-preserving','deliberate-unrestricted'].includes(row.symmetryBranch)).length},familyCoverage, contextFingerprint: context, rounds, population, requestedOffspring: rounds * population, attemptedOffspring: lineage.length,
-    acceptedOffspring: offspring.length, returnedCandidates: candidates.length, preservedScaffoldOffspring: offspring.filter(r => r.config.exactScaffold).length,
+    acceptedOffspring: offspring.length, returnedCandidates: candidates.length, returnedDiscoveries: discoveries.length, preservedScaffoldOffspring: offspring.filter(r => r.config.exactScaffold).length,
     returnedScaffoldCount: candidates.filter(r => r.config.exactScaffold).length, parentIds: sourceParents, evaluation, descriptorVersion: MINING_DESCRIPTOR_VERSION,
     counts, rejected, failures, history, lineage, archiveSize: archiveRecords.length, limits: MINING_LIMITS,
     selection: 'Attempts are allocated across source families. Three-way novelty tournaments run within each family against k=8 archive-relative descriptor neighbours. Returned candidates reserve one accepted representative per available family, then fill twelve places by farthest-first descriptor diversity. No complexity objective.',
@@ -376,5 +380,5 @@ export function mine({ parents = [], archive = [], seed = 20261207, rounds = 3, 
       ...(groups.length>12?['The twelve-result limit cannot represent more than twelve source-family groups in one shortlist.']:[]),
       'Descriptor novelty is relative to this archive, not mathematical or historical novelty.', 'Finite geometry and numerical contraction checks do not certify all-scale topology.'] };
   onProgress({ phase: 'complete', completed: lineage.length, total: rounds * population, accepted: offspring.length, returned: candidates.length });
-  return { candidates, archiveRecords, metadata };
+  return { candidates, discoveries, archiveRecords, metadata };
 }
