@@ -1,0 +1,243 @@
+{
+  "date": "2026-12-07",
+  "scope": "Eight construction families and alternating recursive journeys",
+  "unitTestsPassed": 152,
+  "namedPresets": 24,
+  "familyCount": 8,
+  "preservedResearchCatalogueEntries": 631,
+  "defaultJourneyAudit": [
+    {
+      "id": "FAMILY-NECKLACES-01",
+      "family": "necklaces",
+      "material": "solid",
+      "cycles": 3,
+      "localDepth": 2,
+      "segments": 1856,
+      "leaves": 232
+    },
+    {
+      "id": "FAMILY-NECKLACES-02",
+      "family": "necklaces",
+      "material": "solid",
+      "cycles": 3,
+      "localDepth": 2,
+      "segments": 1856,
+      "leaves": 232
+    },
+    {
+      "id": "FAMILY-NECKLACES-03",
+      "family": "necklaces",
+      "material": "solid",
+      "cycles": 3,
+      "localDepth": 2,
+      "segments": 1856,
+      "leaves": 232
+    },
+    {
+      "id": "FAMILY-CROWNS-01",
+      "family": "crowns",
+      "material": "solid",
+      "cycles": 3,
+      "localDepth": 2,
+      "segments": 3700,
+      "leaves": 370
+    },
+    {
+      "id": "FAMILY-CROWNS-02",
+      "family": "crowns",
+      "material": "solid",
+      "cycles": 3,
+      "localDepth": 2,
+      "segments": 1856,
+      "leaves": 232
+    },
+    {
+      "id": "FAMILY-CROWNS-03",
+      "family": "crowns",
+      "material": "solid",
+      "cycles": 3,
+      "localDepth": 2,
+      "segments": 6480,
+      "leaves": 540
+    },
+    {
+      "id": "FAMILY-SCULPTURES-01",
+      "family": "sculptures",
+      "material": "sculpture",
+      "cycles": 3,
+      "localDepth": 1,
+      "segments": 126,
+      "leaves": 21
+    },
+    {
+      "id": "FAMILY-SCULPTURES-02",
+      "family": "sculptures",
+      "material": "sculpture",
+      "cycles": 3,
+      "localDepth": 1,
+      "segments": 126,
+      "leaves": 21
+    },
+    {
+      "id": "FAMILY-SCULPTURES-03",
+      "family": "sculptures",
+      "material": "sculpture",
+      "cycles": 3,
+      "localDepth": 1,
+      "segments": 126,
+      "leaves": 21
+    },
+    {
+      "id": "FAMILY-BRAIDS-01",
+      "family": "braids",
+      "material": "solid",
+      "cycles": 3,
+      "localDepth": 2,
+      "segments": 6480,
+      "leaves": 540
+    },
+    {
+      "id": "FAMILY-BRAIDS-02",
+      "family": "braids",
+      "material": "solid",
+      "cycles": 3,
+      "localDepth": 2,
+      "segments": 6480,
+      "leaves": 540
+    },
+    {
+      "id": "FAMILY-BRAIDS-03",
+      "family": "braids",
+      "material": "solid",
+      "cycles": 3,
+      "localDepth": 2,
+      "segments": 6480,
+      "leaves": 540
+    },
+    {
+      "id": "FAMILY-CAGES-01",
+      "family": "cages",
+      "material": "solid",
+      "cycles": 3,
+      "localDepth": 2,
+      "segments": 6480,
+      "leaves": 540
+    },
+    {
+      "id": "FAMILY-CAGES-02",
+      "family": "cages",
+      "material": "solid",
+      "cycles": 3,
+      "localDepth": 2,
+      "segments": 6480,
+      "leaves": 540
+    },
+    {
+      "id": "FAMILY-CAGES-03",
+      "family": "cages",
+      "material": "solid",
+      "cycles": 3,
+      "localDepth": 2,
+      "segments": 6480,
+      "leaves": 540
+    },
+    {
+      "id": "FAMILY-NETWORKS-01",
+      "family": "networks",
+      "material": "solid",
+      "cycles": 3,
+      "localDepth": 2,
+      "segments": 3700,
+      "leaves": 370
+    },
+    {
+      "id": "FAMILY-NETWORKS-02",
+      "family": "networks",
+      "material": "solid",
+      "cycles": 3,
+      "localDepth": 2,
+      "segments": 1856,
+      "leaves": 232
+    },
+    {
+      "id": "FAMILY-NETWORKS-03",
+      "family": "networks",
+      "material": "solid",
+      "cycles": 3,
+      "localDepth": 2,
+      "segments": 6480,
+      "leaves": 540
+    },
+    {
+      "id": "FAMILY-LINKS-01",
+      "family": "links",
+      "material": "solid",
+      "cycles": 3,
+      "localDepth": 2,
+      "segments": 4416,
+      "leaves": 52
+    },
+    {
+      "id": "FAMILY-LINKS-02",
+      "family": "links",
+      "material": "solid",
+      "cycles": 3,
+      "localDepth": 2,
+      "segments": 13056,
+      "leaves": 175
+    },
+    {
+      "id": "FAMILY-LINKS-03",
+      "family": "links",
+      "material": "solid",
+      "cycles": 3,
+      "localDepth": 2,
+      "segments": 2560,
+      "leaves": 27
+    },
+    {
+      "id": "FAMILY-ALTERNATING-01",
+      "family": "alternating",
+      "material": "solid",
+      "cycles": 3,
+      "localDepth": 2,
+      "segments": 1484,
+      "leaves": 113
+    },
+    {
+      "id": "FAMILY-ALTERNATING-02",
+      "family": "alternating",
+      "material": "solid",
+      "cycles": 3,
+      "localDepth": 2,
+      "segments": 1416,
+      "leaves": 113
+    },
+    {
+      "id": "FAMILY-ALTERNATING-03",
+      "family": "alternating",
+      "material": "solid",
+      "cycles": 3,
+      "localDepth": 2,
+      "segments": 7169,
+      "leaves": 177
+    }
+  ],
+  "localBrowserChecks": [
+    "Family controls change actual generating rules",
+    "Alternating camera reaches intermediate B stages",
+    "Changed cage-to-braid recipe saved and reopened after reload",
+    "Shared recipe opens with matching stages and prepared route",
+    "Sculptural finite-envelope view and recursive journey",
+    "Seed 104729, 36 attempts, 12 results representing all eight families",
+    "GIF encoder completed a 360x640, 120-frame, 12-second alternating animation, reported 5.7 MiB",
+    "390px browser viewport: 375px client and content widths, no horizontal overflow",
+    "Test-only saved record removed; prior 20 records retained"
+  ],
+  "limits": [
+    "Novelty scores measure distance from this archive, not historical novelty",
+    "Surface thickness and sampling alter displayed gaps; surface topology is not certified",
+    "Sculptural journeys use replacement recipes; retained-seed recipes use tubes to keep ancestors visible",
+    "Finite geometry and camera precision budgets remain in force"
+  ]
+}

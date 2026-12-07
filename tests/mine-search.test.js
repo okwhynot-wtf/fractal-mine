@@ -5,6 +5,7 @@ import { createSearchWorkerHandler } from '../src/mine/search-worker.js';
 import { makeExperiment } from '../src/discovery/experiments.js';
 import { evaluateConfig } from '../src/discovery/novelty.js';
 import { scaffoldSurvey, validateScaffold } from '../src/engine/scaffold.js';
+import {families,createFamily,familyOf,familyEntries} from '../src/families/catalogue.js';
 
 const clone = value => JSON.parse(JSON.stringify(value));
 const rawParent = () => ({ id: 'user-loop', name: 'Imported loop', constructionMode: 'condensation',
@@ -96,4 +97,82 @@ test('search worker echoes request IDs for progress, result and errors', () => {
   assert.ok(messages.every(m => m.id === 'request-1'));
   handle({ data: { id: 'bad-request', options: { population: 1000 } } });
   assert.equal(messages.at(-1).id, 'bad-request'); assert.match(messages.at(-1).error, /population/);
+});
+
+test('registered alternating descendants preserve distinct A to B to A stages and period two',()=>{
+  const parent=createFamily('alternating'),before=structuredClone(parent);
+  const options={parents:[parent],familyMode:'preserve',seed:104729,rounds:2,population:8};
+  const result=mine(options);assert.deepEqual(result,mine(options));assert.deepEqual(parent,before);
+  assert.ok(result.candidates.length>0);assert.equal(result.metadata.failures.length,0);
+  for(const record of result.candidates){
+    assert.equal(familyOf(record.config)?.id,'alternating');
+    assert.ok(record.config.rules.every(rule=>rule.from!==rule.to),'No same-stage shortcut may be introduced');
+    assert.equal(record.metrics.grammar.types,2,'The two stages must not collapse into one geometric type');
+    assert.equal(record.metrics.grammar.period,2,'The semantic quotient must still alternate');
+    assert.equal(record.provenance.mutation,'family-parameter-recompile');
+  }
+});
+
+test('matching motif choices still produce two genuinely different alternating stages',()=>{
+  const registry=families.find(f=>f.id==='alternating'),choices=registry.controls.find(c=>c.key==='motifA').options;
+  for(const option of choices){const motif=typeof option==='object'?option.value:option,cfg=createFamily('alternating',{motifA:motif,motifB:motif}),record=evaluateConfig(cfg,MINING_EVALUATION);
+    assert.equal(record.metrics.grammar.types,2,motif);assert.equal(record.metrics.grammar.period,2,motif);assert.ok(cfg.rules.every(r=>r.from!==r.to));
+  }
+});
+
+test('broad family mining reserves coverage instead of allowing one family to crowd out others',()=>{
+  const parents=familyEntries(),options={parents,seed:42,rounds:3,population:12};
+  const result=mine(options),again=mine(options);assert.deepEqual(result,again);
+  assert.equal(result.metadata.familyMode,'preserve');assert.equal(result.metadata.familyCoverage.length,families.length);
+  assert.ok(result.candidates.length<=12);assert.equal(new Set(result.candidates.map(r=>familyOf(r.config)?.id)).size,families.length);
+  for(const coverage of result.metadata.familyCoverage){assert.ok(coverage.attempted>0);assert.ok(coverage.accepted>0,coverage.group);assert.ok(coverage.returned>0,coverage.group);}
+  const attempts=result.metadata.familyCoverage.map(c=>c.attempted);assert.ok(Math.max(...attempts)-Math.min(...attempts)<=1);
+  assert.match(result.metadata.selection,/No complexity objective/);
+});
+
+test('family mutations respect integer ranges and select choices',()=>{
+  const result=mine({parents:families.map(f=>createFamily(f.id)),seed:701,rounds:2,population:16});
+  for(const record of result.candidates){const family=familyOf(record.config);assert.ok(family);
+    for(const control of family.controls){const value=record.config.design.parameters[control.key];
+      if(control.options)assert.ok(control.options.some(option=>(typeof option==='object'?option.value:option)===value),`${family.id}.${control.key}`);
+      else{assert.ok(value>=control.min&&value<=control.max,`${family.id}.${control.key}`);if(control.step===1&&Number.isInteger(control.min))assert.ok(Number.isInteger(value));}
+    }
+  }
+});
+
+test('edited family metadata never causes custom affine rules to be rebuilt from stale parameters',()=>{
+  const edited=createFamily('alternating');edited.rules[0].translation[0]+=.123456789;
+  assert.equal(familyOf(edited),null);const before=structuredClone(edited);
+  const result=mutateForMining({id:'edited-parent',config:edited},()=>.99,'edited-child',{familyMode:'preserve'});
+  assert.deepEqual(edited,before);assert.equal(result.config.design,undefined);assert.equal(result.config.designInvalidated.familyId,'alternating');
+  assert.deepEqual(clone(result.config.rules[0].matrix),clone(before.rules[0].matrix));assert.deepEqual(clone(result.config.rules[0].translation),clone(before.rules[0].translation));
+  assert.equal(familyOf(result.config),null);
+});
+
+test('explore mode invalidates registered design metadata and uses a different run context',()=>{
+  const parent=createFamily('alternating'),generic=mutateForMining({id:parent.id,config:parent},()=>.99,'explored',{familyMode:'explore'});
+  assert.equal(generic.config.design,undefined);assert.equal(generic.config.designInvalidated.familyId,'alternating');
+  const options={parents:[parent],seed:14,rounds:1,population:2};
+  const preserved=mine({...options,familyMode:'preserve'}),explored=mine({...options,familyMode:'explore'});
+  assert.notEqual(preserved.metadata.contextFingerprint,explored.metadata.contextFingerprint);
+  assert.throws(()=>mine({...options,familyMode:'unknown'}),RangeError);
+});
+
+test('generic mining invalidates source formula and novelty claims while retaining source ancestry',()=>{
+  for(const id of ['necklaces','sculptures']){
+    const parent=createFamily(id),before=structuredClone(parent);
+    assert.equal(parent.provenance.formulaMatched,true);
+    const result=mutateForMining({id:parent.id,config:parent},()=>.99,`generic-${id}`,{familyMode:'explore'});
+    const child=result.config;
+    assert.equal(child.provenance.formulaMatched,false);
+    assert.equal(child.provenance.idealFormulaProperties,undefined);
+    assert.equal(child.provenance.sourcePath,parent.provenance.sourcePath);
+    assert.equal(child.provenance.sourceHash,parent.provenance.sourceHash);
+    assert.equal(child.provenance.caveats.filter(value=>value.includes('ancestry only')).length,1);
+    assert.equal(child.novelty.classification,'Unassessed variation');
+    assert.equal(child.novelty.historicalNovelty,false);
+    assert.equal(child.reference,false);assert.equal(child.verifiedReference,false);
+    assert.equal(familyOf(child),null);
+    assert.deepEqual(parent,before);
+  }
 });

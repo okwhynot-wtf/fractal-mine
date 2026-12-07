@@ -1,6 +1,8 @@
 import {analyzeConfig,generate,validateConfig} from '../engine/index.js';
 import {validateScaffold,portSimilarity} from '../engine/scaffold.js';
 import {IDENTITY,determinant,matMul,rotation} from '../engine/math.js';
+import {invalidateSourceClaims} from './provenance.js';
+import {sampleAttractor} from './sculpture.js';
 
 export function varyConfig(source,{twist=0,scale=1,spacing=1}={}){
   if(![twist,scale,spacing].every(Number.isFinite)||scale<=0||spacing<0)throw new Error('Variation values must be finite and scales positive.');
@@ -31,6 +33,8 @@ export function varyConfig(source,{twist=0,scale=1,spacing=1}={}){
     config.exactScaffold=false;
   }
   if(twist!==0||scale!==1||spacing!==1){
+    invalidateSourceClaims(config);
+    if(config.design){config.designInvalidated={familyId:config.design.familyId,reason:'Affine rules changed outside family controls'};delete config.design;}
     config.grammarMutated=true;config.reference=false;config.verifiedReference=false;
     config.symmetry={label:'Not assessed after variation',verified:false,order:1};
   }
@@ -57,6 +61,7 @@ export function tagsFor(config){
 // Small numerical projection for cards. The interactive viewer remains the
 // authoritative view; this drawing makes no claim about crossings or links.
 export function previewDataURL(config){
+  if(config.presentation?.kind==='sculpture')return sculpturePreview(config);
   const {curves}=generate(config,{depth:1,generations:'all',samples:24,maxCurves:180,maxPoints:8000,maxNodes:2000});
   const project=p=>[(p[0]-.65*p[2]),.5*p[0]-.95*p[1]+.55*p[2]];
   const projected=curves.map(c=>({...c,points:c.points.map(project)})),all=projected.flatMap(c=>c.points);
@@ -64,5 +69,16 @@ export function previewDataURL(config){
   const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
   const scale=190/Math.max(maxX-minX,maxY-minY,.01),cx=(minX+maxX)/2,cy=(minY+maxY)/2;
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220"><g fill="none" stroke-width="1.1" opacity=".85">${projected.map(c=>`<path stroke="${c.generation?'#9ebda9':'#e7c88c'}" d="${c.points.map((p,i)=>`${i?'L':'M'}${(150+(p[0]-cx)*scale).toFixed(2)},${(110+(p[1]-cy)*scale).toFixed(2)}`).join(' ')}${c.closed?'Z':''}"/>`).join('')}</g></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+
+// A small projection of actual finite-word samples for sculptural cards.
+// It deliberately shows the distribution, rather than claiming an exact boundary.
+function sculpturePreview(config){
+  const sample=sampleAttractor(config,{depth:4,maxPoints:1800});
+  const points=sample.points.map(p=>({x:p[0]-.65*p[2],y:.5*p[0]-.95*p[1]+.55*p[2],z:.4*p[0]+.6*p[1]+.8*p[2]}));
+  const minX=Math.min(...points.map(p=>p.x)),maxX=Math.max(...points.map(p=>p.x)),minY=Math.min(...points.map(p=>p.y)),maxY=Math.max(...points.map(p=>p.y)),minZ=Math.min(...points.map(p=>p.z)),maxZ=Math.max(...points.map(p=>p.z));
+  const scale=185/Math.max(maxX-minX,maxY-minY,.01),cx=(minX+maxX)/2,cy=(minY+maxY)/2;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220"><g>${points.sort((a,b)=>a.z-b.z).map(p=>{const light=36+34*(p.z-minZ)/Math.max(maxZ-minZ,.001);return `<circle cx="${(150+(p.x-cx)*scale).toFixed(2)}" cy="${(110+(p.y-cy)*scale).toFixed(2)}" r="2.4" fill="hsl(34 42% ${light.toFixed(1)}%)"/>`;}).join('')}</g></svg>`;
   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 }

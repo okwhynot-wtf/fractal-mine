@@ -4,6 +4,7 @@ import {varyConfig,tagsFor} from '../src/mine/variations.js';
 import {scaffoldSurvey,validateScaffold} from '../src/engine/scaffold.js';
 import {makeExperiment} from '../src/discovery/experiments.js';
 import {analyzeConfig} from '../src/engine/index.js';
+import {createFamily,familyOf} from '../src/families/catalogue.js';
 test('roll variations preserve independently checked port connections and source',()=>{
   const source=scaffoldSurvey()[0],before=JSON.stringify(source),next=varyConfig(source,{twist:.77});
   assert.equal(validateScaffold(next).valid,true);assert.equal(analyzeConfig(next).contractive,true);assert.equal(JSON.stringify(source),before);
@@ -30,4 +31,25 @@ test('tags handle nested groups and do not call independent types mutually recur
   const source={components:[{id:'A',seed:{type:'group',seeds:[{type:'group',seeds:[{type:'hopfLink'}]}]}},{id:'B',seed:{type:'circle'}}],rules:[{from:'A',to:'A'},{from:'B',to:'B'}]};
   const tags=tagsFor(source);assert.ok(tags.includes('linked seeds'));assert.ok(!tags.includes('mutual recursion'));
   source.rules=[{from:'A',to:'B'},{from:'B',to:'A'}];assert.ok(tagsFor(source).includes('mutual recursion'));
+});
+
+test('generic variations invalidate inherited source theorems while neutral resets preserve the source recipe',()=>{
+  for(const id of ['necklaces','sculptures']){
+    const source=createFamily(id),before=structuredClone(source);
+    assert.equal(source.provenance.formulaMatched,true);
+    assert.deepEqual(varyConfig(source),source,'A neutral reset must not invalidate an unchanged recipe');
+    const changed=varyConfig(source,{twist:.17,spacing:1.1});
+    assert.equal(changed.provenance.formulaMatched,false);
+    assert.equal(changed.provenance.idealFormulaProperties,undefined);
+    assert.equal(changed.provenance.sourcePath,source.provenance.sourcePath);
+    assert.equal(changed.provenance.sourceHash,source.provenance.sourceHash);
+    assert.match(changed.provenance.caveats.at(-1),/ancestry only/);
+    assert.equal(changed.novelty.classification,'Unassessed variation');
+    assert.equal(changed.novelty.historicalNovelty,false);
+    assert.equal(changed.reference,false);assert.equal(changed.verifiedReference,false);
+    assert.equal(familyOf(changed),null);
+    assert.deepEqual(source,before,'Changing a copy must not alter the original proof metadata');
+    const twice=varyConfig(changed,{twist:.1});
+    assert.equal(twice.provenance.caveats.filter(value=>value.includes('ancestry only')).length,1);
+  }
 });

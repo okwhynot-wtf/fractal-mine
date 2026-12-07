@@ -23,8 +23,10 @@
  */
 import * as THREE from 'three';
 import {palette as colours} from '../viewer.js';
-import {enumerateReturnCycles,generateAdaptive,transformCamera} from '../film/recursion.js';
+import {enumerateReturnCycles,generateAdaptive} from '../film/recursion.js';
 import {IDENTITY,applyAffine,singularValues} from '../engine/math.js';
+import {createStagePath,stageCamera} from './stage-path.js';
+import {attachAdaptiveSculpture} from './sculpture-journey.js';
 
 export const JOURNEY_LIMITS=Object.freeze({maxSegments:100000,maxLeaves:14000,maxCurves:18000,maxNodes:32000,maxCycleLength:12,maxCyclesPerType:24,maxWalksPerType:12000,maxOptions:256,maxRoots:32,maxJourneyCycles:6,minimumScale:1e-5});
 const identity=()=>({matrix:[...IDENTITY],translation:[0,0,0]});
@@ -67,6 +69,7 @@ export function listJourneyCycles(config){
 /** Pure option selection and precision planning; geometry budgets are checked by prepare(). */
 export function planJourney(config,options={}){
   try{
+    if(options.material==='sculpture'&&(config.constructionMode??config.mode)==='condensation')return {supported:false,status:'unsupported',code:'condensation-sculpture',message:'This recipe retains ancestor motifs. Choose Solid tubes for its recursive journey so those motifs remain visible.',notices:[],cycles:[]};
     const listing=listJourneyCycles(config),publicRoutes=listing.routes.map(({cycle,...route})=>route),notices=[...listing.notices];
     if(!listing.routes.length)return {supported:false,status:'unsupported',code:'no-proper-return-cycle',message:'No supported proper-similarity return cycle was found for the initial component types. Recursive zoom is unavailable for this configuration.',notices,cycles:publicRoutes};
     let route;
@@ -82,7 +85,7 @@ export function planJourney(config,options={}){
     const precision=precisionCycleLimit(route.scale,requestedCycles);
     if(!precision.cycles)return {supported:false,status:'unsupported',code:'precision-limit',message:'Even one return cycle exceeds the minimum camera-scale guard. Select a more slowly contracting route.',notices,cycles:publicRoutes};
     if(precision.reduced)notices.push(`Precision guard reduced the journey from ${requestedCycles} to ${precision.cycles} cycles (minimum camera scale ${JOURNEY_LIMITS.minimumScale}).`);
-    const settings={schema:'recursive-journey-v1',cycleId:route.cycleId,rootIndex:route.rootIndex,cycles:precision.cycles,requestedCycles,localDepth,contextDepth:clamp(Math.round(Number(options.contextDepth??1)),0,2),seconds,palette:['generation','component','uniform'].includes(options.palette)?options.palette:'generation',view:['iso','front','top','side'].includes(options.view)?options.view:'iso',samples:clamp(Math.round(Number(options.samples??32)),16,48),minimumScale:JOURNEY_LIMITS.minimumScale,thickness:Number(options.thickness??(config.family==='edge-scaffold'?.035:.025)),fovDegrees:clamp(Number(options.fovDegrees??37),20,75),trajectory:'cosine inward-and-return',contextOpacity:'1 - 0.975 * smoothstep(depth, max(0,band)+0.15, max(0,band)+0.9)'};
+    const settings={schema:'recursive-journey-v1',cycleId:route.cycleId,rootIndex:route.rootIndex,cycles:precision.cycles,requestedCycles,localDepth,contextDepth:clamp(Math.round(Number(options.contextDepth??1)),0,2),seconds,palette:['generation','component','uniform'].includes(options.palette)?options.palette:'generation',view:['iso','front','top','side'].includes(options.view)?options.view:'iso',samples:clamp(Math.round(Number(options.samples??32)),16,48),minimumScale:JOURNEY_LIMITS.minimumScale,thickness:Number(options.thickness??(config.family==='edge-scaffold'?.035:.025)),fovDegrees:clamp(Number(options.fovDegrees??37),20,75),material:options.material==='sculpture'?'sculpture':'solid',trajectory:'cosine inward-and-return through each child map',contextOpacity:'1 - 0.975 * smoothstep(depth, max(0,band)+0.15, max(0,band)+0.9)'};
     if(![settings.contextDepth,settings.samples,settings.thickness,settings.fovDegrees].every(Number.isFinite)||settings.thickness<=0)throw new Error('Invalid finite camera or geometry settings');
     settings.thickness=clamp(settings.thickness,.002,.05);
     return {supported:true,status:'planned',message:'A recursive return route is available.',notices,cycles:publicRoutes,route,settings,precision};
@@ -110,12 +113,12 @@ export class RecursiveJourney {
       const config=copy(configuration),plan=planJourney(config,options);
       if(!plan.supported)return this._emit('unsupported',plan.message,{...plan,settings:null});
       await new Promise(resolve=>setTimeout(resolve,0));if(ticket!==this._version)return {supported:false,status:'cancelled',message:'Preparation was superseded.'};
-      const notices=[...plan.notices],requestedDetail=plan.settings.localDepth,requestedDepth=plan.settings.cycles;
+      const notices=[...plan.notices],requestedDetail=plan.settings.material==='sculpture'?1:plan.settings.localDepth,requestedDepth=plan.settings.cycles;
       let geometry=null,effectiveCycles=requestedDepth,effectiveDetail=requestedDetail,lastStats=null;
       // Preserve requested local detail first. If no complete route fits, reduce local detail.
       outer:for(let detail=requestedDetail;detail>=1;detail--)for(let cycles=requestedDepth;cycles>=1;cycles--){
         const attempt=generateAdaptive(config,{cycle:plan.route.cycle,initialIndex:plan.route.rootIndex,cycleDepths:cycles,localDepth:detail,contextDepth:plan.settings.contextDepth,samples:plan.settings.samples,maxLeaves:JOURNEY_LIMITS.maxLeaves,maxCurves:JOURNEY_LIMITS.maxCurves,maxSegments:JOURNEY_LIMITS.maxSegments,maxNodes:JOURNEY_LIMITS.maxNodes});lastStats=attempt.stats;
-        if(!attempt.stats.truncated){geometry=attempt;effectiveCycles=cycles;effectiveDetail=detail;break outer;}
+        if(!attempt.stats.truncated&&(plan.settings.material!=='sculpture'||attempt.leaves.length<=80)){geometry=attempt;effectiveCycles=cycles;effectiveDetail=detail;break outer;}
         await new Promise(resolve=>setTimeout(resolve,0));if(ticket!==this._version)return {supported:false,status:'cancelled',message:'Preparation was superseded.'};
       }
       if(!geometry)return this._emit('unsupported','A complete recursive neighbourhood cannot fit the geometry budget for this route. Choose another route or a simpler configuration.',{supported:false,code:'geometry-budget',cycles:plan.cycles,notices,stats:lastStats});
@@ -123,17 +126,17 @@ export class RecursiveJourney {
       if(effectiveCycles!==requestedDepth)notices.push(`Geometry budget reduced the journey from ${requestedDepth} to ${effectiveCycles} cycles.`);
       if(effectiveDetail!==requestedDetail)notices.push(`Geometry budget reduced local detail from ${requestedDetail} to ${effectiveDetail} levels.`);
       this._settings={...plan.settings,cycles:effectiveCycles,localDepth:effectiveDetail,geometryOptions:{maxLeaves:JOURNEY_LIMITS.maxLeaves,maxCurves:JOURNEY_LIMITS.maxCurves,maxSegments:JOURNEY_LIMITS.maxSegments,maxNodes:JOURNEY_LIMITS.maxNodes,samples:plan.settings.samples,contextDepth:plan.settings.contextDepth},generator:geometry.stats.generator};
-      this._config=config;this._cycle=plan.route.cycle;this._initial=rootsOf(config)[plan.route.rootIndex];this._origin=new THREE.Vector3(...applyAffine(this._initial,this._cycle.fixedPoint));this._geometry=geometry;this._baseCameras=new Map();
+      this._config=config;this._cycle=plan.route.cycle;this._stagePath=createStagePath(config,this._cycle);this._initial=rootsOf(config)[plan.route.rootIndex];this._origin=new THREE.Vector3(...applyAffine(this._initial,this._cycle.fixedPoint));this._geometry=geometry;this._baseCameras=new Map();
       // Rebase fresh render data only; the source configuration and affine maps remain unchanged.
       for(const curve of geometry.curves)for(const point of curve.points){point[0]-=this._origin.x;point[1]-=this._origin.y;point[2]-=this._origin.z;}
       this._captureViewer();this.viewer.controls.enabled=false;this.viewer.controls.autoRotate=false;
       const groups=new Map(),prefixes=geometry.spine.nodes.filter((_,i)=>i%this._cycle.length===0).map(n=>n.address),components=config.components.map(c=>c.id);
       const renderCurves=geometry.curves.map(curve=>{let band=-1;for(let i=0;i<prefixes.length;i++)if(curve.address===prefixes[i]||curve.address.startsWith(prefixes[i]+'/'))band=i;const colour=this._settings.palette==='uniform'?0:this._settings.palette==='component'?Math.max(0,components.indexOf(curve.component)):curve.generation,key=`journey:${band}:${colour}`;if(!groups.has(key))groups.set(key,{band,colour});return {...curve,component:key};});
-      this.viewer.setCurves(renderCurves,{mode:'solid',colorBy:'component',thickness:this._settings.thickness});
-      [...groups.values()].forEach((group,i)=>{const mesh=this.viewer.group.children[i];if(!mesh)return;mesh.userData.focusDepth=group.band;for(const material of materialList(mesh)){material.color?.set(colours[group.colour%colours.length]);material.metalness=.55;material.roughness=.32;}});
+      let sculptureStats;if(this._settings.material==='sculpture'){sculptureStats=attachAdaptiveSculpture(this.viewer,config,geometry,{origin:this._origin,prefixes});notices.push('The surface is a finite sampled envelope. Its thickness is a display choice; local detail is repeated along the exact recursive maps.');}else this.viewer.setCurves(renderCurves,{mode:'solid',colorBy:'component',thickness:this._settings.thickness});
+      if(this._settings.material!=='sculpture')[...groups.values()].forEach((group,i)=>{const mesh=this.viewer.group.children[i];if(!mesh)return;mesh.userData.focusDepth=group.band;for(const material of materialList(mesh)){material.color?.set(colours[group.colour%colours.length]);material.metalness=.55;material.roughness=.32;}});
       this.viewer.camera.fov=this._settings.fovDegrees;this.viewer.camera.updateProjectionMatrix();this.viewer.axes.visible=false;this.viewer.renderer.setClearColor(0x0b1217,1);
       this._prepared=true;this._playing=false;this._lastTime=null;this._preparationToken=ticket;this.viewer.renderer.setAnimationLoop(this._tick);this._applyFrame(0,true);
-      return this._emit('ready',notices.length?'Recursive journey ready with the stated adjustments.':'Recursive journey ready.',{supported:true,code:null,notices,cycles:plan.cycles,stats:{...geometry.stats,renderOrigin:this._origin.toArray(),minimumCameraScale:Math.pow(this._cycle.scale,effectiveCycles)}});
+      return this._emit('ready',notices.length?'Recursive journey ready with the stated adjustments.':'Recursive journey ready.',{supported:true,code:null,notices,cycles:plan.cycles,stats:{...geometry.stats,sculpture:sculptureStats,renderOrigin:this._origin.toArray(),minimumCameraScale:Math.pow(this._cycle.scale,effectiveCycles)}});
     }catch(error){this._restoreViewer();this._prepared=false;return this._emit('error',error.message,{supported:false,code:'preparation-error'});}
   }
 
@@ -158,11 +161,11 @@ export class RecursiveJourney {
   }
   _applyFrame(progress,notify=true){
     if(!this._prepared)return null;const u=clamp(Number(progress),0,1);if(!Number.isFinite(u))throw new Error('Journey progress must be finite');this._progress=u;
-    const v=this.viewer,depth=journeyDepth(u,this._settings.cycles),pose=transformCamera(this._baseForAspect(v.camera.aspect),{cycle:this._cycle,progress:depth,initial:this._initial}),target=new THREE.Vector3(...pose.target).sub(this._origin);
+    const v=this.viewer,depth=journeyDepth(u,this._settings.cycles),pose=stageCamera(this._baseForAspect(v.camera.aspect),this._stagePath,depth*this._cycle.length,this._initial),target=new THREE.Vector3(...pose.target).sub(this._origin);
     v.camera.position.fromArray(pose.position).sub(this._origin);v.camera.up.fromArray(pose.up);v.camera.lookAt(target);
     for(const mesh of v.group.children){const alpha=contextOpacity(depth,mesh.userData.focusDepth??0);for(const material of materialList(mesh)){material.opacity=alpha;material.transparent=alpha<.999;material.depthWrite=alpha>=.999;}mesh.renderOrder=alpha<.999?1:0;}
     const distance=v.camera.position.distanceTo(target);v.camera.near=Math.max(1e-8,distance/1000);v.camera.far=Math.max(distance*10,v.camera.position.distanceTo(v.center??new THREE.Vector3())+(v.radius??2)*3);v.camera.updateProjectionMatrix();v.renderer.render(v.scene,v.camera);
-    const frame={progress:u,cycleDepth:depth,zoom:Math.pow(this._cycle.scale,-depth),seconds:u*this._settings.seconds,duration:this._settings.seconds,playing:this._playing};if(notify)this.onFrame(frame);return frame;
+    const frame={progress:u,cycleDepth:depth,generation:pose.generation,stage:pose.stage,nextStage:pose.nextStage,stageIndex:pose.stageIndex,stageProgress:pose.stageProgress,stages:this._stagePath.stages,zoom:1/pose.scale,seconds:u*this._settings.seconds,duration:this._settings.seconds,playing:this._playing};if(notify)this.onFrame(frame);return frame;
   }
   play(){if(!this._prepared||this._disposed)return false;this._playing=true;this._lastTime=null;this._emit('playing','Playing the recursive journey.');return true;}
   pause(){if(!this._prepared)return false;this._playing=false;this._lastTime=null;this._emit('paused','Recursive journey paused.');return true;}
