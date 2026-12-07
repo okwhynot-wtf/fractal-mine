@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {familyEntries,familyOf} from '../src/families/catalogue.js';
+import * as THREE from 'three';
+import {familyEntries,legacyFamilyEntries,familyOf,verifyFamilySymmetry} from '../src/families/catalogue.js';
 import {createRecord,exportRecord,importRecord} from '../src/mine/records.js';
-import {planJourney} from '../src/mine/journey.js';
+import {planJourney,RecursiveJourney,JOURNEY_LIMITS} from '../src/mine/journey.js';
 import {createStagePath,stageCamera} from '../src/mine/stage-path.js';
 import {attachAdaptiveSculpture} from '../src/mine/sculpture-journey.js';
 
@@ -44,6 +45,7 @@ test('all 24 family presets keep validated parameters and selected journeys afte
     const restoredFamily=familyOf(imported.config);
     assert.equal(restoredFamily?.id,family.id,'sanitization must preserve the validated family');
     assert.deepEqual(restoredFamily.parameters,family.parameters);
+    assert.equal(verifyFamilySymmetry(imported.config).valid,true,'import clears cached labels but retains independently checkable symmetry data');
     const restored=planJourney(imported.config,imported.journeySettings);
     assert.equal(restored.supported,true,restored.message);
     assert.deepEqual(restored.settings,plan.settings);
@@ -66,6 +68,39 @@ test('all 24 family presets keep validated parameters and selected journeys afte
       assert.equal(newPath.rules[1].to,newPath.rules[0].from);
     }
   });
+});
+
+test('all earlier v1 presets retain their generating geometry and journey route on import',async()=>{
+  for(const entry of legacyFamilyEntries()){
+    const plan=planJourney(entry.config),record=await createRecord({config:entry.config,journeySettings:plan.settings}),restored=await importRecord(await exportRecord(record));
+    assert.equal(plan.supported,true,entry.id);assert.equal(familyOf(restored.config)?.version,'v1');
+    assert.deepEqual(json(restored.config.components),json(entry.config.components));assert.deepEqual(json(restored.config.rules),json(entry.config.rules));
+    const reopened=planJourney(restored.config,restored.journeySettings);assert.equal(reopened.supported,true,entry.id);assert.deepEqual(reopened.route.ruleIndices,plan.route.ruleIndices);
+  }
+});
+
+function budgetViewer(){
+  const group=new THREE.Group(),scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(37,4/3,.001,1000);scene.add(group);camera.position.set(4,3,5);
+  const original=new THREE.Mesh(new THREE.BoxGeometry(),new THREE.MeshBasicMaterial());group.add(original);
+  let size=new THREE.Vector2(640,480),ratio=1,colour=new THREE.Color(0),alpha=0,loop=null;
+  const renderer={setAnimationLoop(fn){loop=fn;},getAnimationLoop(){return loop;},getSize(v){return v.copy(size);},setSize(w,h){size.set(w,h);},getPixelRatio(){return ratio;},setPixelRatio(r){ratio=r;},getClearColor(v){return v.copy(colour);},getClearAlpha(){return alpha;},setClearColor(c,a){colour.set(c);alpha=a;},render(){}};
+  const viewer={group,scene,camera,renderer,axes:{visible:true},controls:{enabled:true,autoRotate:false,enableDamping:true,target:new THREE.Vector3(),update(){}},bounds:new THREE.Box3(new THREE.Vector3(-1,-1,-1),new THREE.Vector3(1,1,1)),center:new THREE.Vector3(),radius:2,curves:[],clear(){for(const mesh of [...group.children]){mesh.geometry?.dispose();mesh.material?.dispose();group.remove(mesh);}},setCurves(curves){this.clear();this.curves=curves;this.bounds=new THREE.Box3();for(const curve of curves)for(const p of curve.points)this.bounds.expandByPoint(new THREE.Vector3(...p));for(const type of new Set(curves.map(c=>c.component))){const mesh=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshStandardMaterial());mesh.userData.component=type;group.add(mesh);}this.center=this.bounds.getCenter(new THREE.Vector3());this.radius=this.bounds.getSize(new THREE.Vector3()).length()/2;}};
+  return {viewer,original};
+}
+
+test('all 24 v2 presets prepare real complete journeys within geometry and precision budgets',async t=>{
+  let maxSegments=0,maxLeaves=0,maxTriangles=0,reduced=0;
+  for(const entry of familyEntries()){
+    const {viewer,original}=budgetViewer(),journey=new RecursiveJourney(viewer);
+    const result=await journey.prepare(entry.config,{cycles:3,localDepth:2,material:entry.config.presentation.kind==='sculpture'?'sculpture':'solid'});
+    assert.equal(result.supported,true,`${entry.id}: ${result.message}`);assert.equal(result.stats.truncated,false,entry.id);
+    assert.ok(result.stats.segmentCount<=JOURNEY_LIMITS.maxSegments);assert.ok(result.stats.leafCount<=JOURNEY_LIMITS.maxLeaves);assert.ok(result.stats.nodeCount<=JOURNEY_LIMITS.maxNodes);assert.ok(result.stats.curveCount<=JOURNEY_LIMITS.maxCurves);assert.ok(result.stats.minimumCameraScale>=JOURNEY_LIMITS.minimumScale*(1-1e-10));
+    maxSegments=Math.max(maxSegments,result.stats.segmentCount);maxLeaves=Math.max(maxLeaves,result.stats.leafCount);if(result.settings.cycles<3||result.settings.localDepth<2)reduced++;
+    if(result.stats.sculpture){assert.ok(result.stats.sculpture.instances<=80);assert.ok(result.stats.sculpture.triangleCount<=480000);maxTriangles=Math.max(maxTriangles,result.stats.sculpture.triangleCount);}
+    for(const u of [0,.25,.5,.75,1]){journey.renderAt(u);assert.ok(viewer.camera.position.toArray().every(Number.isFinite));assert.ok(viewer.camera.projectionMatrix.elements.every(Number.isFinite));}
+    journey.stop();assert.deepEqual(viewer.group.children,[original]);journey.dispose();viewer.clear();
+  }
+  t.diagnostic(JSON.stringify({presets:24,maxSegments,maxLeaves,maxTriangles,adjustedDetailOrCycles:reduced}));
 });
 
 test('retained-seed families reject leaf-only sculpture journeys while keeping their tube journeys',()=>{

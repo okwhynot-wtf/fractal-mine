@@ -1,8 +1,10 @@
-import {analyzeConfig,generate,validateConfig} from '../engine/index.js';
+import {analyzeConfig,validateConfig} from '../engine/index.js';
 import {validateScaffold,portSimilarity} from '../engine/scaffold.js';
 import {IDENTITY,determinant,matMul,rotation} from '../engine/math.js';
 import {invalidateSourceClaims} from './provenance.js';
 import {sampleAttractor} from './sculpture.js';
+import {completePreview} from './complete-preview.js';
+import {verifyFamilySymmetry,verifyPortConnections} from '../families/symmetry.js';
 
 export function varyConfig(source,{twist=0,scale=1,spacing=1}={}){
   if(![twist,scale,spacing].every(Number.isFinite)||scale<=0||spacing<0)throw new Error('Variation values must be finite and scales positive.');
@@ -52,7 +54,8 @@ export function tagsFor(config){
   const ids=config.components.map(c=>c.id),reach=ids.map(id=>ids.map(other=>id===other||config.rules.some(r=>r.from===id&&r.to===other)));
   for(let k=0;k<ids.length;k++)for(let i=0;i<ids.length;i++)for(let j=0;j<ids.length;j++)reach[i][j]||=reach[i][k]&&reach[k][j];
   if(ids.some((_,i)=>ids.some((__,j)=>i!==j&&reach[i][j]&&reach[j][i])))tags.push('mutual recursion');
-  if(validateScaffold(config)?.valid)tags.push('connected scaffold');
+  if(validateScaffold(config)?.valid||verifyPortConnections(config).valid)tags.push('connected scaffold');
+  if(verifyFamilySymmetry(config).valid&&config.symmetryAction.group.every(g=>determinant(g.matrix)>0))tags.push('rotational symmetry');
   if(config.constructionMode==='condensation')tags.push('retained generations');
   if(config.rules.some(r=>determinant(r.matrix??IDENTITY)<0))tags.push('reflections');
   return tags;
@@ -62,7 +65,7 @@ export function tagsFor(config){
 // authoritative view; this drawing makes no claim about crossings or links.
 export function previewDataURL(config){
   if(config.presentation?.kind==='sculpture')return sculpturePreview(config);
-  const {curves}=generate(config,{depth:1,generations:'all',samples:24,maxCurves:180,maxPoints:8000,maxNodes:2000});
+  const {curves}=completePreview(config,{depth:1,generations:'all',samples:24,maxCurves:600,maxPoints:16000,maxNodes:2000});
   const project=p=>[(p[0]-.65*p[2]),.5*p[0]-.95*p[1]+.55*p[2]];
   const projected=curves.map(c=>({...c,points:c.points.map(project)})),all=projected.flatMap(c=>c.points);
   if(!all.length)return '';

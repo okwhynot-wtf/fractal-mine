@@ -4,21 +4,21 @@ A browser playground and research laboratory for recursive spatial forms. Start 
 
 ## Integrated discovery journey
 
-The homepage combines eight visual construction families, **24 named starting presets**, the research catalogue, novelty mining, saved variations and recursive animation. Choose a family, change its shape controls, **Save variation**, then play its **Recursive journey**. **Share** creates a compressed, versioned URL containing the recipe and camera settings. **Save GIF** creates a portrait animation entirely in the browser, without uploading a video. See the [family guide](public/families.md) for the forms, source recipes and limits.
+The homepage combines eight visual construction families, **24 current presets and 24 preserved earlier recipes**, the research catalogue, novelty mining, saved variations and recursive animation. **Prefer symmetry** is the default, including for alternating motifs; **Unrestricted** remains available. Choose a family, change its shape and connection controls, **Save variation**, then play its **Recursive journey**. **Share** creates a compressed, versioned URL containing the recipe and camera settings. **Save GIF** creates a portrait animation entirely in the browser, without uploading a video. See the [family guide](public/families.md) for the forms, source recipes and limits.
 
-- **Discover:** three presets for each of eight families, twenty selected research candidates, the full 631-entry survey and bounded novelty searches (36 or 72 variations).
+- **Discover:** three current presets for each of eight families, the 24 earlier recipes, twenty selected research candidates, the full 631-entry survey and bounded novelty searches (36 or 72 variations).
 - **Explore:** family-specific shape controls, alternate camera routes, portrait framing and component/generation inspection. The camera reaches the actual selected child placement at every generation, including intermediate stages of alternating recipes.
-- **Alternate:** choose two motifs, such as cage → braid. A produces B, then B produces A; the rules contain no same-type shortcut. Both motifs remain visible in the retained-seed construction.
+- **Alternate:** choose two motifs, such as cage → braid. A produces B, then B produces A; the rules contain no same-type shortcut. Complete rotational map orbits and shared endpoint ports connect the stages. These retained-seed recipes keep both motifs and their ancestors.
 - **My finds:** immutable validated recipes in localStorage, with JSON collection export/import. Browser storage is local to this origin; keep exports for backups. Saved entries are not automatically published to the curated catalogue.
 - **Mining:** search within one family, around the current find, or across all eight. Family-aware searches change meaningful shape parameters and rebuild valid rules; broad searches balance family coverage. Archive-distance selection rewards structural difference, not just more detail. The score does not certify historical novelty. Custom recipes retain the general grammar search.
 - **Sharing:** versioned compressed recipes with exact matrices, seeds, lineage and journey settings. A link can reopen without access to the sender's local collection. Oversized recipes use JSON instead.
 - **GIF:** 360×640, 120 frames, 12 seconds, fixed first-frame palette, infinite playback. Colour quantization and 10fps are preview compromises; interactive playback is preferable for inspection. Export can be cancelled and restores the previous view.
 
-The central necklace and Sixfold sculpture presets follow the supplied source recipes. Other presets vary those recipes or combine familiar loop and graph motifs; the family names are visual categories, not claims of mathematical novelty. Sculptures display a finite sampled envelope: its thickness is a display choice, and visible holes are not a topology certificate. Sculpture journeys currently support replacement recipes; retained-seed recipes use tubes so ancestor motifs remain visible.
+The current presets use version 2 symmetry-aware constructions, with rings, shared ribs, braces and branch bridges. Independent numerical checks compare the actual seed segments, typed maps and initial placements under the declared rotation group. The original necklace and Sixfold source reconstructions remain under **Earlier recipes** with their version 1 maps intact. Family names are visual categories, not claims of mathematical novelty. Sculptures display a finite sampled envelope: its thickness is a display choice, and visible holes are not a topology certificate. Sculpture journeys currently support replacement recipes; retained-seed recipes use tubes so ancestor motifs remain visible. See the [symmetry and connection audit](public/research/family-guide.md) for proof scope and limits.
 
 The advanced laboratory remains at `lab.html`, and the local MP4 film tool at `film.html`. The original engine and 631-entry research survey are preserved separately from the new visual presets. A recipe without a suitable recursive camera route still supports free 3D exploration and sharing, with an explicit reason shown. Geometry and precision limits can reduce journey depth.
 
-Release checks include save/reload and share-link reopening, cage → braid stage changes, a 12-result mining run covering all eight families, and a completed 120-frame GIF export. Automated family checks cover all 24 presets and all 36 alternating motif selections.
+Automated family checks cover all 24 current presets, all 36 alternating motif selections, and preservation of all 24 earlier recipes through save/import. Actual journey preparation succeeds for every current preset under the tested default budgets. Browser release checks additionally cover sharing, mining and GIF export; see the verification receipt for the tested release.
 
 Static GitHub Pages deployment uses `.github/workflows/pages.yml`, with a relative asset base for project subpaths. No database, account, secret or rendering server is needed for the integrated site.
 
@@ -68,6 +68,7 @@ The public catalogue can keep its pages, descriptions, tags, posters and recipes
 | Deliverable | Location |
 |---|---|
 | Eight visual families, presets and source limits | [Family guide](public/families.md) |
+| Symmetry, endpoint connections and finite-display scope | [Family mathematical audit](public/research/family-guide.md) |
 | Reference reconstruction and literature | [Research report](public/research/research-report.md) |
 | Systematic experiments, shortlist, generating rules | [Discovery report](public/discovery-report.md) |
 | Candidate-specific prior-art assessment | [Novelty assessment](public/research/novelty-assessment.md) |
@@ -95,7 +96,7 @@ The discovery command writes a new catalogue, previews, configuration files, and
 
 `src/discovery/experiments.js` defines the original twelve research experiments, symmetry controls, and connected scaffold survey. `src/discovery/novelty.js` implements fixed descriptor normalization, nearest-neighbour novelty, archive diversity, seeded mutation and shortlist selection. `src/discovery/benchmark.js` compares an equal mutation budget with random parent selection on independent held-out probes. One such comparison is exploratory evidence, not a universal claim that novelty search performs better.
 
-The newer visual registry is separate: `src/families/catalogue.js` exports `families`, `createFamily(id, parameters)`, `familyEntries()` and `familyOf(config)`. Recipes include complete seeds, affine rules, stage labels and presentation defaults. Family-aware browser mining lives in `src/mine/search.js`; the per-generation camera path is in `src/mine/stage-path.js`. Editing a recipe's mathematical rules invalidates its family controls unless those rules still match the declared family parameters.
+The newer visual registry is separate: `src/families/catalogue.js` exports `families`, `createFamily(id, parameters, {version})`, `familyEntries()` and `familyOf(config)`. Version 2 is the default; `{version:'v1'}` reproduces the preserved earlier compiler. Recipes include complete seeds, affine rules, stage labels and presentation defaults. Family-aware browser mining lives in `src/mine/search.js`; the per-generation camera path is in `src/mine/stage-path.js`. Editing a recipe's mathematical rules invalidates its family controls unless those rules still match the declared family version and parameters.
 
 For an entirely different grammar, supply a JSON configuration directly or call the pure engine:
 

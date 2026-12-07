@@ -35,7 +35,7 @@ test('tags handle nested groups and do not call independent types mutually recur
 
 test('generic variations invalidate inherited source theorems while neutral resets preserve the source recipe',()=>{
   for(const id of ['necklaces','sculptures']){
-    const source=createFamily(id),before=structuredClone(source);
+    const source=createFamily(id,{}, {version:'v1'}),before=structuredClone(source);
     assert.equal(source.provenance.formulaMatched,true);
     assert.deepEqual(varyConfig(source),source,'A neutral reset must not invalidate an unchanged recipe');
     const changed=varyConfig(source,{twist:.17,spacing:1.1});

@@ -5,7 +5,7 @@ import { createSearchWorkerHandler } from '../src/mine/search-worker.js';
 import { makeExperiment } from '../src/discovery/experiments.js';
 import { evaluateConfig } from '../src/discovery/novelty.js';
 import { scaffoldSurvey, validateScaffold } from '../src/engine/scaffold.js';
-import {families,createFamily,familyOf,familyEntries} from '../src/families/catalogue.js';
+import {families,createFamily,familyOf,familyEntries,verifyFamilySymmetry} from '../src/families/catalogue.js';
 
 const clone = value => JSON.parse(JSON.stringify(value));
 const rawParent = () => ({ id: 'user-loop', name: 'Imported loop', constructionMode: 'condensation',
@@ -160,7 +160,7 @@ test('explore mode invalidates registered design metadata and uses a different r
 
 test('generic mining invalidates source formula and novelty claims while retaining source ancestry',()=>{
   for(const id of ['necklaces','sculptures']){
-    const parent=createFamily(id),before=structuredClone(parent);
+    const parent=createFamily(id,{},{version:'v1'}),before=structuredClone(parent);
     assert.equal(parent.provenance.formulaMatched,true);
     const result=mutateForMining({id:parent.id,config:parent},()=>.99,`generic-${id}`,{familyMode:'explore'});
     const child=result.config;
@@ -175,4 +175,63 @@ test('generic mining invalidates source formula and novelty claims while retaini
     assert.equal(familyOf(child),null);
     assert.deepEqual(parent,before);
   }
+});
+
+test('legacy families keep v1 semantics during default mining without implicit symmetry conversion',()=>{
+  const parent=createFamily('necklaces',{openness:.65},{version:'v1'}),before=structuredClone(parent);
+  assert.equal(familyOf(parent).version,'v1');
+  const child=mutateForMining({id:parent.id,config:parent},()=>.3,'legacy-descendant').config;
+  const family=familyOf(child);assert.equal(family.version,'v1');
+  assert.equal(child.design.parameters.symmetryMode,undefined);
+  assert.equal(miningGeometryKey(child),miningGeometryKey(createFamily(family.id,family.parameters,{version:'v1'})));
+  assert.deepEqual(parent,before);
+});
+
+test('strict mining accepts only actual independently verified symmetry and ignores labels',()=>{
+  const result=mine({parents:familyEntries(),symmetryMode:'strict',seed:1229,rounds:2,population:16});
+  assert.ok(result.candidates.length>0);
+  for(const candidate of result.candidates){assert.equal(verifyFamilySymmetry(candidate.config).verified,true);assert.equal(candidate.miningSymmetry.verified,true);}
+  assert.equal(result.metadata.symmetryCoverage.verified,result.candidates.length);
+  assert.equal(result.metadata.symmetryCoverage.unrestricted,0);
+  const forged=rawParent();forged.symmetry={verified:true,order:12,status:'certified'};
+  const rejected=mine({parents:[forged],symmetryMode:'strict',seed:9,rounds:1,population:4});
+  assert.equal(rejected.candidates.length,0);assert.equal(rejected.metadata.rejected.symmetry,4);
+  assert.equal(rejected.metadata.failures.length,0);
+  assert.ok(rejected.metadata.warnings.some(w=>/no verified, distinct, uncapped result/.test(w)));
+  assert.throws(()=>mutateForMining({id:forged.id,config:forged},()=>.4,'nope',{symmetryMode:'strict'}),error=>error.code==='symmetry-required');
+});
+
+test('verified custom configurations receive whole-group perturbations without a family rebuild',()=>{
+  const custom=createFamily('crowns',{symmetryMode:'prefer',symmetryOrder:'4'});delete custom.design;
+  custom.id='custom-crown';custom.rules[0].customNote='Keep this explicit equation';
+  assert.equal(familyOf(custom),null);assert.equal(verifyFamilySymmetry(custom).verified,true);
+  const before=structuredClone(custom),child=mutateForMining({id:custom.id,config:custom},()=>.3,'custom-child',{symmetryMode:'strict'});
+  assert.equal(child.kind,'group-compatible-scalar-perturbation');assert.equal(child.symmetry.verified,true);
+  assert.equal(child.config.design,undefined);assert.deepEqual(child.config.components,clone(custom.components));
+  assert.deepEqual(child.config.rules.map(rule=>[rule.from,rule.to]),custom.rules.map(rule=>[rule.from,rule.to]));
+  assert.equal(child.config.rules[0].customNote,'Keep this explicit equation');
+  assert.notDeepEqual(child.config.rules[0].matrix,custom.rules[0].matrix);
+  assert.deepEqual(custom,before);
+});
+
+test('prefer mode is reproducible and reports both guided and deliberate unrestricted exploration',()=>{
+  const options={parents:familyEntries(),symmetryMode:'prefer',seed:65537,rounds:4,population:24};
+  const result=mine(options);assert.deepEqual(result,mine(options));
+  assert.ok(result.metadata.symmetryAttempts.preserving>=.75*result.metadata.attemptedOffspring);
+  assert.ok(result.metadata.symmetryAttempts.deliberateUnrestricted>0);
+  assert.ok(result.metadata.symmetryOffspring.verified>result.metadata.symmetryOffspring.unrestricted);
+  assert.ok(result.metadata.lineage.some(row=>row.symmetryBranch==='deliberate-unrestricted'&&!row.rejected));
+  assert.ok(result.candidates.some(record=>record.provenance.symmetryBranch==='deliberate-unrestricted'&&!record.miningSymmetry.verified));
+  assert.ok(result.metadata.symmetryCoverage.verified>=Math.ceil(result.candidates.length*.8));
+  assert.deepEqual(result.metadata.symmetryCoverage,{verified:result.candidates.filter(r=>verifyFamilySymmetry(r.config).verified).length,unrestricted:result.candidates.filter(r=>!verifyFamilySymmetry(r.config).verified).length,total:result.candidates.length});
+  assert.match(result.metadata.symmetryPolicy,/no symmetry or complexity bonus/);
+});
+
+test('symmetry mode changes the deterministic run context and invalid modes fail clearly',()=>{
+  const parent=createFamily('alternating'),base={parents:[parent],seed:5,rounds:1,population:2};
+  const preferred=mine({...base,symmetryMode:'prefer'}),free=mine({...base,symmetryMode:'unrestricted'});
+  assert.notEqual(preferred.metadata.contextFingerprint,free.metadata.contextFingerprint);
+  for(const row of free.metadata.lineage)assert.equal(row.symmetryBranch,'unrestricted');
+  assert.throws(()=>mine({...base,symmetryMode:'decorative'}),/symmetryMode/);
+  assert.throws(()=>mutateForMining({id:parent.id,config:parent},()=>.4,'bad',{symmetryMode:'decorative'}),/symmetryMode/);
 });

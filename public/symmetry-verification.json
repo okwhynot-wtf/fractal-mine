@@ -1,0 +1,1245 @@
+{
+  "schema": "fractal-mine-symmetry-audit-v1",
+  "generatedAt": "2026-12-07T02:00:49.118Z",
+  "sourceHashes": {
+    "src/families/catalogue.js": "c047651bbf5e7bf0c5cdad2893c4c62bf10d20a42b0a66384e9fa91e7e6d6146",
+    "src/families/legacy.js": "9de2674d880664d818f68d442be7b71a2fae8b44e0ca65ffa2b74b6acd1c1ec7",
+    "src/families/orbit-compiler.js": "a7014f7e97f587c909da4c883ac263f55acf7931c1d38c75aefac0d6d5a574bf",
+    "src/families/symmetry.js": "b41596f63063e858d0f8cc1e010ea352f81109707af1cfa01c9c5da01d9f2e2a",
+    "src/mine/complete-preview.js": "34d781ddad7116556dfa1c3e1fbee4ba78afc939329529c18bf951714904b0ba",
+    "src/mine/journey.js": "702495a31a601d1ee1722e1f1f9dc43430049f963b3e27c1121f2a8fc68e063f",
+    "src/mine/sculpture-journey.js": "b9fab24da997ec89fab6d40867087b23c0eb7f95f04d4cad4580b027bddbd990",
+    "tests/symmetry-integration.test.js": "c02228566e5c46f445a09e5679aa077f06d0380b4a4bb359c5eca1506969238d",
+    "tests/family-journey.test.js": "f2ca031e940c900d10eeb7f4bb5552790e259bd3384273c5e5942d205d68f0ac",
+    "src/mine/search.js": "d6bc4284e90d9c396115c8568ced57ac8421f96df96a2a343f4ea67df289ba37",
+    "src/mine/app.js": "9a0f85dd32ef5e16c0173454921a49505ba9d51093ae882c8a2d86498562ffbf",
+    "src/mine/variations.js": "632401c79488cff0c69a817d7ad3d98a5852174ded96bbac3d668d84b295a162",
+    "src/worker.js": "a89487bf5c0d3679147f7c60b8d6efbf97bd74c6ba633f2720e8997222312583"
+  },
+  "scope": "Current default presets and all alternating motif selections at default symmetry order; not a proof over every slider combination.",
+  "currentPresetCount": 24,
+  "preservedEarlierPresetCount": 24,
+  "allCurrentPresetsContractive": true,
+  "allCurrentPresetsNumericallySymmetric": true,
+  "allDefaultPreviewsComplete": true,
+  "alternatingSelections": 36,
+  "allAlternatingEndpointAttachmentsPass": true,
+  "adversarialChecks": [
+    "missing orbit member",
+    "duplicate replacing a missing map",
+    "changed seed vertex",
+    "changed affine translation",
+    "changed root placement",
+    "nonfinite matrix",
+    "unbounded or invalid tolerance",
+    "incomplete or nonorthogonal group",
+    "type relabelling without spatial rotation"
+  ],
+  "journeyPreparation": {
+    "source": "tests/family-journey.test.js actual RecursiveJourney.prepare pipeline with mock display surface",
+    "currentPresets": 24,
+    "allSupported": true,
+    "allAdaptiveNeighbourhoodsComplete": true,
+    "maxSegments": 92016,
+    "maxLeaves": 3052,
+    "maxSculpturalTriangles": 81648,
+    "adjustedDetailOrCycles": 6,
+    "requestedCycles": 3,
+    "requestedLocalDepth": 2,
+    "limits": {
+      "segments": 100000,
+      "leaves": 14000,
+      "nodes": 32000,
+      "curves": 18000,
+      "sculpturalInstances": 80,
+      "sculpturalTriangles": 480000,
+      "minimumCameraScale": 0.00001
+    },
+    "caveat": "Maxima come from different presets. This checks finite geometry and camera arithmetic, not device frame rate."
+  },
+  "savedRecipeRoundtrip": {
+    "current": 24,
+    "earlier": 24,
+    "geometryAndRoutesPreserved": true,
+    "oldNecklaceAndSixfoldMapsMatchSourceAdapters": true
+  },
+  "browserQA": {
+    "source": "Local production-preview browser observations, 2026-12-07",
+    "searchSeed": 104729,
+    "searchAcrossFamilies": {
+      "prefer": {
+        "returned": 12,
+        "verifiedSymmetry": 10
+      },
+      "strict": {
+        "returned": 12,
+        "verifiedSymmetry": 12
+      },
+      "unrestricted": {
+        "returned": 12,
+        "verifiedSymmetry": 0
+      },
+      "allEightFamiliesRepresented": true,
+      "coverageObservation": "All eight family names were observed in the Prefer result list."
+    },
+    "fivefoldAlternatingSaveReloadShare": true,
+    "twelvefoldDepthFourPreview": {
+      "effectiveDepth": 1,
+      "complete": true
+    },
+    "cageToNecklaceGif": {
+      "frames": 120,
+      "consoleErrors": false,
+      "displayedSize": "11.3 MB"
+    },
+    "legacyCopperSixfoldMaps": 6,
+    "fullscreenAndBackPreserved": true
+  },
+  "records": [
+    {
+      "id": "FAMILY-V2-NECKLACES-01",
+      "name": "Joined necklace",
+      "mode": "replacement",
+      "mapCount": 12,
+      "mapsByType": {
+        "A": 12
+      },
+      "contractive": true,
+      "allSimilarities": true,
+      "symmetry": {
+        "valid": true,
+        "order": 4,
+        "maxResidual": 1.5700924586837752e-16,
+        "arithmetic": "floating-point residual check; not an exact or interval certificate"
+      },
+      "connections": {
+        "valid": true,
+        "allEdgesCovered": true,
+        "coverageRequired": true,
+        "maxResidual": 2.220446049250313e-16,
+        "status": "numerically verified connected seed graphs and child endpoint joins"
+      },
+      "preview": {
+        "requestedDepth": 2,
+        "effectiveDepth": 2,
+        "reduced": false,
+        "curves": 144,
+        "points": 1872,
+        "truncated": false
+      }
+    },
+    {
+      "id": "FAMILY-V2-NECKLACES-02",
+      "name": "Open necklace",
+      "mode": "replacement",
+      "mapCount": 12,
+      "mapsByType": {
+        "A": 12
+      },
+      "contractive": true,
+      "allSimilarities": true,
+      "symmetry": {
+        "valid": true,
+        "order": 4,
+        "maxResidual": 2.0735719603162986e-16,
+        "arithmetic": "floating-point residual check; not an exact or interval certificate"
+      },
+      "connections": {
+        "valid": true,
+        "allEdgesCovered": true,
+        "coverageRequired": true,
+        "maxResidual": 1.1102230246251565e-16,
+        "status": "numerically verified connected seed graphs and child endpoint joins"
+      },
+      "preview": {
+        "requestedDepth": 2,
+        "effectiveDepth": 2,
+        "reduced": false,
+        "curves": 144,
+        "points": 1872,
+        "truncated": false
+      }
+    },
+    {
+      "id": "FAMILY-V2-NECKLACES-03",
+      "name": "Sixfold necklace",
+      "mode": "replacement",
+      "mapCount": 18,
+      "mapsByType": {
+        "A": 18
+      },
+      "contractive": true,
+      "allSimilarities": true,
+      "symmetry": {
+        "valid": true,
+        "order": 6,
+        "maxResidual": 5.117875266520903e-16,
+        "arithmetic": "floating-point residual check; not an exact or interval certificate"
+      },
+      "connections": {
+        "valid": true,
+        "allEdgesCovered": true,
+        "coverageRequired": true,
+        "maxResidual": 4.0029660424867215e-16,
+        "status": "numerically verified connected seed graphs and child endpoint joins"
+      },
+      "preview": {
+        "requestedDepth": 2,
+        "effectiveDepth": 2,
+        "reduced": false,
+        "curves": 324,
+        "points": 6156,
+        "truncated": false
+      }
+    },
+    {
+      "id": "FAMILY-V2-CROWNS-01",
+      "name": "Fivefold crown",
+      "mode": "replacement",
+      "mapCount": 30,
+      "mapsByType": {
+        "A": 30
+      },
+      "contractive": true,
+      "allSimilarities": true,
+      "symmetry": {
+        "valid": true,
+        "order": 5,
+        "maxResidual": 2.482534153247273e-16,
+        "arithmetic": "floating-point residual check; not an exact or interval certificate"
+      },
+      "connections": {
+        "valid": true,
+        "allEdgesCovered": true,
+        "coverageRequired": true,
+        "maxResidual": 4.652682298944613e-16,
+        "status": "numerically verified connected seed graphs and child endpoint joins"
+      },
+      "preview": {
+        "requestedDepth": 2,
+        "effectiveDepth": 2,
+        "reduced": false,
+        "curves": 900,
+        "points": 27900,
+        "truncated": false
+      }
+    },
+    {
+      "id": "FAMILY-V2-CROWNS-02",
+      "name": "Low crown",
+      "mode": "replacement",
+      "mapCount": 24,
+      "mapsByType": {
+        "A": 24
+      },
+      "contractive": true,
+      "allSimilarities": true,
+      "symmetry": {
+        "valid": true,
+        "order": 4,
+        "maxResidual": 1.5700924586837752e-16,
+        "arithmetic": "floating-point residual check; not an exact or interval certificate"
+      },
+      "connections": {
+        "valid": true,
+        "allEdgesCovered": true,
+        "coverageRequired": true,
+        "maxResidual": 4.440892098500626e-16,
+        "status": "numerically verified connected seed graphs and child endpoint joins"
+      },
+      "preview": {
+        "requestedDepth": 2,
+        "effectiveDepth": 2,
+        "reduced": false,
+        "curves": 576,
+        "points": 14400,
+        "truncated": false
+      }
+    },
+    {
+      "id": "FAMILY-V2-CROWNS-03",
+      "name": "Six-point crown",
+      "mode": "replacement",
+      "mapCount": 36,
+      "mapsByType": {
+        "A": 36
+      },
+      "contractive": true,
+      "allSimilarities": true,
+      "symmetry": {
+        "valid": true,
+        "order": 6,
+        "maxResidual": 5.117875266520903e-16,
+        "arithmetic": "floating-point residual check; not an exact or interval certificate"
+      },
+      "connections": {
+        "valid": true,
+        "allEdgesCovered": true,
+        "coverageRequired": true,
+        "maxResidual": 3.7238012298709097e-16,
+        "status": "numerically verified connected seed graphs and child endpoint joins"
+      },
+      "preview": {
+        "requestedDepth": 2,
+        "effectiveDepth": 2,
+        "reduced": false,
+        "curves": 1296,
+        "points": 47952,
+        "truncated": false
+      }
+    },
+    {
+      "id": "FAMILY-V2-SCULPTURES-01",
+      "name": "Balanced sculpture",
+      "mode": "replacement",
+      "mapCount": 6,
+      "mapsByType": {
+        "A": 6
+      },
+      "contractive": true,
+      "allSimilarities": true,
+      "symmetry": {
+        "valid": true,
+        "order": 6,
+        "maxResidual": 6.77599954797753e-16,
+        "arithmetic": "floating-point residual check; not an exact or interval certificate"
+      },
+      "connections": {
+        "valid": false,
+        "allEdgesCovered": false,
+        "coverageRequired": null,
+        "maxResidual": 0,
+        "status": "endpoint joins unavailable"
+      },
+      "preview": {
+        "requestedDepth": 2,
+        "effectiveDepth": 2,
+        "reduced": false,
+        "curves": 36,
+        "points": 468,
+        "truncated": false
+      }
+    },
+    {
+      "id": "FAMILY-V2-SCULPTURES-02",
+      "name": "Open sculpture",
+      "mode": "replacement",
+      "mapCount": 6,
+      "mapsByType": {
+        "A": 6
+      },
+      "contractive": true,
+      "allSimilarities": true,
+      "symmetry": {
+        "valid": true,
+        "order": 6,
+        "maxResidual": 6.77599954797753e-16,
+        "arithmetic": "floating-point residual check; not an exact or interval certificate"
+      },
+      "connections": {
+        "valid": false,
+        "allEdgesCovered": false,
+        "coverageRequired": null,
+        "maxResidual": 0,
+        "status": "endpoint joins unavailable"
+      },
+      "preview": {
+        "requestedDepth": 2,
+        "effectiveDepth": 2,
+        "reduced": false,
+        "curves": 36,
+        "points": 468,
+        "truncated": false
+      }
+    },
+    {
+      "id": "FAMILY-V2-SCULPTURES-03",
+      "name": "Fourfold sculpture",
+      "mode": "replacement",
+      "mapCount": 4,
+      "mapsByType": {
+        "A": 4
+      },
+      "contractive": true,
+      "allSimilarities": true,
+      "symmetry": {
+        "valid": true,
+        "order": 4,
+        "maxResidual": 2.1553783664993416e-16,
+        "arithmetic": "floating-point residual check; not an exact or interval certificate"
+      },
+      "connections": {
+        "valid": false,
+        "allEdgesCovered": false,
+        "coverageRequired": null,
+        "maxResidual": 0,
+        "status": "endpoint joins unavailable"
+      },
+      "preview": {
+        "requestedDepth": 2,
+        "effectiveDepth": 2,
+        "reduced": false,
+        "curves": 16,
+        "points": 144,
+        "truncated": false
+      }
+    },
+    {
+      "id": "FAMILY-V2-BRAIDS-01",
+      "name": "Three-strand braid",
+      "mode": "replacement",
+      "mapCount": 12,
+      "mapsByType": {
+        "A": 12
+      },
+      "contractive": true,
+      "allSimilarities": true,
+      "symmetry": {
+        "valid": true,
+        "order": 3,
+        "maxResidual": 5.117875266520903e-16,
+        "arithmetic": "floating-point residual check; not an exact or interval certificate"
+      },
+      "connections": {
+        "valid": true,
+        "allEdgesCovered": true,
+        "coverageRequired": true,
+        "maxResidual": 1.1443916996305594e-16,
+        "status": "numerically verified connected seed graphs and child endpoint joins"
+      },
+      "preview": {
+        "requestedDepth": 2,
+        "effectiveDepth": 2,
+        "reduced": false,
+        "curves": 144,
+        "points": 1872,
+        "truncated": false
+      }
+    },
+    {
+      "id": "FAMILY-V2-BRAIDS-02",
+      "name": "Four-strand braid",
+      "mode": "replacement",
+      "mapCount": 16,
+      "mapsByType": {
+        "A": 16
+      },
+      "contractive": true,
+      "allSimilarities": true,
+      "symmetry": {
+        "valid": true,
+        "order": 4,
+        "maxResidual": 1.5700924586837752e-16,
+        "arithmetic": "floating-point residual check; not an exact or interval certificate"
+      },
+      "connections": {
+        "valid": true,
+        "allEdgesCovered": true,
+        "coverageRequired": true,
+        "maxResidual": 1.289262095662079e-16,
+        "status": "numerically verified connected seed graphs and child endpoint joins"
+      },
+      "preview": {
+        "requestedDepth": 2,
+        "effectiveDepth": 2,
+        "reduced": false,
+        "curves": 256,
+        "points": 4352,
+        "truncated": false
+      }
+    },
+    {
+      "id": "FAMILY-V2-BRAIDS-03",
+      "name": "Tight weave",
+      "mode": "replacement",
+      "mapCount": 12,
+      "mapsByType": {
+        "A": 12
+      },
+      "contractive": true,
+      "allSimilarities": true,
+      "symmetry": {
+        "valid": true,
+        "order": 3,
+        "maxResidual": 3.925231146709438e-16,
+        "arithmetic": "floating-point residual check; not an exact or interval certificate"
+      },
+      "connections": {
+        "valid": true,
+        "allEdgesCovered": true,
+        "coverageRequired": true,
+        "maxResidual": 1.2719202621569003e-16,
+        "status": "numerically verified connected seed graphs and child endpoint joins"
+      },
+      "preview": {
+        "requestedDepth": 2,
+        "effectiveDepth": 2,
+        "reduced": false,
+        "curves": 144,
+        "points": 1872,
+        "truncated": false
+      }
+    },
+    {
+      "id": "FAMILY-V2-CAGES-01",
+      "name": "Ring chamber",
+      "mode": "replacement",
+      "mapCount": 20,
+      "mapsByType": {
+        "A": 20
+      },
+      "contractive": true,
+      "allSimilarities": true,
+      "symmetry": {
+        "valid": true,
+        "order": 4,
+        "maxResidual": 1.5700924586837752e-16,
+        "arithmetic": "floating-point residual check; not an exact or interval certificate"
+      },
+      "connections": {
+        "valid": true,
+        "allEdgesCovered": true,
+        "coverageRequired": true,
+        "maxResidual": 1.1102230246251565e-16,
+        "status": "numerically verified connected seed graphs and child endpoint joins"
+      },
+      "preview": {
+        "requestedDepth": 2,
+        "effectiveDepth": 2,
+        "reduced": false,
+        "curves": 400,
+        "points": 8400,
+        "truncated": false
+      }
+    },
+    {
+      "id": "FAMILY-V2-CAGES-02",
+      "name": "Braced chamber",
+      "mode": "replacement",
+      "mapCount": 24,
+      "mapsByType": {
+        "A": 24
+      },
+      "contractive": true,
+      "allSimilarities": true,
+      "symmetry": {
+        "valid": true,
+        "order": 4,
+        "maxResidual": 1.5700924586837752e-16,
+        "arithmetic": "floating-point residual check; not an exact or interval certificate"
+      },
+      "connections": {
+        "valid": true,
+        "allEdgesCovered": true,
+        "coverageRequired": true,
+        "maxResidual": 2.746647069238739e-16,
+        "status": "numerically verified connected seed graphs and child endpoint joins"
+      },
+      "preview": {
+        "requestedDepth": 2,
+        "effectiveDepth": 2,
+        "reduced": false,
+        "curves": 2304,
+        "points": 16128,
+        "truncated": false
+      }
+    },
+    {
+      "id": "FAMILY-V2-CAGES-03",
+      "name": "Tall cage",
+      "mode": "replacement",
+      "mapCount": 20,
+      "mapsByType": {
+        "A": 20
+      },
+      "contractive": true,
+      "allSimilarities": true,
+      "symmetry": {
+        "valid": true,
+        "order": 4,
+        "maxResidual": 1.5700924586837752e-16,
+        "arithmetic": "floating-point residual check; not an exact or interval certificate"
+      },
+      "connections": {
+        "valid": true,
+        "allEdgesCovered": true,
+        "coverageRequired": true,
+        "maxResidual": 1.1102230246251565e-16,
+        "status": "numerically verified connected seed graphs and child endpoint joins"
+      },
+      "preview": {
+        "requestedDepth": 2,
+        "effectiveDepth": 2,
+        "reduced": false,
+        "curves": 400,
+        "points": 8400,
+        "truncated": false
+      }
+    },
+    {
+      "id": "FAMILY-V2-NETWORKS-01",
+      "name": "Bridged network",
+      "mode": "replacement",
+      "mapCount": 28,
+      "mapsByType": {
+        "A": 28
+      },
+      "contractive": true,
+      "allSimilarities": true,
+      "symmetry": {
+        "valid": true,
+        "order": 4,
+        "maxResidual": 1.942890293094024e-16,
+        "arithmetic": "floating-point residual check; not an exact or interval certificate"
+      },
+      "connections": {
+        "valid": true,
+        "allEdgesCovered": true,
+        "coverageRequired": true,
+        "maxResidual": 1.5700924586837752e-16,
+        "status": "numerically verified connected seed graphs and child endpoint joins"
+      },
+      "preview": {
+        "requestedDepth": 2,
+        "effectiveDepth": 2,
+        "reduced": false,
+        "curves": 784,
+        "points": 22736,
+        "truncated": false
+      }
+    },
+    {
+      "id": "FAMILY-V2-NETWORKS-02",
+      "name": "Branching junctions",
+      "mode": "replacement",
+      "mapCount": 19,
+      "mapsByType": {
+        "A": 19
+      },
+      "contractive": true,
+      "allSimilarities": true,
+      "symmetry": {
+        "valid": true,
+        "order": 3,
+        "maxResidual": 7.550332863779066e-16,
+        "arithmetic": "floating-point residual check; not an exact or interval certificate"
+      },
+      "connections": {
+        "valid": true,
+        "allEdgesCovered": true,
+        "coverageRequired": true,
+        "maxResidual": 1.594436429147036e-16,
+        "status": "numerically verified connected seed graphs and child endpoint joins"
+      },
+      "preview": {
+        "requestedDepth": 2,
+        "effectiveDepth": 2,
+        "reduced": false,
+        "curves": 722,
+        "points": 7581,
+        "truncated": false
+      }
+    },
+    {
+      "id": "FAMILY-V2-NETWORKS-03",
+      "name": "Fivefold web",
+      "mode": "replacement",
+      "mapCount": 34,
+      "mapsByType": {
+        "A": 34
+      },
+      "contractive": true,
+      "allSimilarities": true,
+      "symmetry": {
+        "valid": true,
+        "order": 5,
+        "maxResidual": 2.8449465006019636e-16,
+        "arithmetic": "floating-point residual check; not an exact or interval certificate"
+      },
+      "connections": {
+        "valid": true,
+        "allEdgesCovered": true,
+        "coverageRequired": true,
+        "maxResidual": 2.2887833992611187e-16,
+        "status": "numerically verified connected seed graphs and child endpoint joins"
+      },
+      "preview": {
+        "requestedDepth": 2,
+        "effectiveDepth": 2,
+        "reduced": false,
+        "curves": 2312,
+        "points": 41616,
+        "truncated": false
+      }
+    },
+    {
+      "id": "FAMILY-V2-LINKS-01",
+      "name": "Joined Hopf clusters",
+      "mode": "condensation",
+      "mapCount": 6,
+      "mapsByType": {
+        "A": 6
+      },
+      "contractive": true,
+      "allSimilarities": true,
+      "symmetry": {
+        "valid": true,
+        "order": 3,
+        "maxResidual": 7.108895957933346e-16,
+        "arithmetic": "floating-point residual check; not an exact or interval certificate"
+      },
+      "connections": {
+        "valid": true,
+        "allEdgesCovered": false,
+        "coverageRequired": false,
+        "maxResidual": 2.220446049250313e-16,
+        "status": "numerically verified connected seed graphs and child endpoint joins"
+      },
+      "preview": {
+        "requestedDepth": 2,
+        "effectiveDepth": 2,
+        "reduced": false,
+        "curves": 430,
+        "points": 4945,
+        "truncated": false
+      }
+    },
+    {
+      "id": "FAMILY-V2-LINKS-02",
+      "name": "Fourfold links",
+      "mode": "condensation",
+      "mapCount": 8,
+      "mapsByType": {
+        "A": 8
+      },
+      "contractive": true,
+      "allSimilarities": true,
+      "symmetry": {
+        "valid": true,
+        "order": 4,
+        "maxResidual": 2.6256427373719254e-16,
+        "arithmetic": "floating-point residual check; not an exact or interval certificate"
+      },
+      "connections": {
+        "valid": true,
+        "allEdgesCovered": false,
+        "coverageRequired": false,
+        "maxResidual": 3.431524309670138e-17,
+        "status": "numerically verified connected seed graphs and child endpoint joins"
+      },
+      "preview": {
+        "requestedDepth": 2,
+        "effectiveDepth": 2,
+        "reduced": false,
+        "curves": 876,
+        "points": 11096,
+        "truncated": false
+      }
+    },
+    {
+      "id": "FAMILY-V2-LINKS-03",
+      "name": "Tilted links",
+      "mode": "condensation",
+      "mapCount": 6,
+      "mapsByType": {
+        "A": 6
+      },
+      "contractive": true,
+      "allSimilarities": true,
+      "symmetry": {
+        "valid": true,
+        "order": 3,
+        "maxResidual": 5.900916318210353e-16,
+        "arithmetic": "floating-point residual check; not an exact or interval certificate"
+      },
+      "connections": {
+        "valid": true,
+        "allEdgesCovered": false,
+        "coverageRequired": false,
+        "maxResidual": 7.850462293418876e-17,
+        "status": "numerically verified connected seed graphs and child endpoint joins"
+      },
+      "preview": {
+        "requestedDepth": 2,
+        "effectiveDepth": 2,
+        "reduced": false,
+        "curves": 430,
+        "points": 4945,
+        "truncated": false
+      }
+    },
+    {
+      "id": "FAMILY-V2-ALTERNATING-01",
+      "name": "Cage → necklace",
+      "mode": "condensation",
+      "mapCount": 32,
+      "mapsByType": {
+        "A": 20,
+        "B": 12
+      },
+      "contractive": true,
+      "allSimilarities": true,
+      "symmetry": {
+        "valid": true,
+        "order": 4,
+        "maxResidual": 1.5700924586837752e-16,
+        "arithmetic": "floating-point residual check; not an exact or interval certificate"
+      },
+      "connections": {
+        "valid": true,
+        "allEdgesCovered": true,
+        "coverageRequired": false,
+        "maxResidual": 2.3055512673781017e-16,
+        "status": "numerically verified connected seed graphs and child endpoint joins"
+      },
+      "preview": {
+        "requestedDepth": 2,
+        "effectiveDepth": 2,
+        "reduced": false,
+        "curves": 261,
+        "points": 5321,
+        "truncated": false
+      }
+    },
+    {
+      "id": "FAMILY-V2-ALTERNATING-02",
+      "name": "Crown → braid",
+      "mode": "condensation",
+      "mapCount": 40,
+      "mapsByType": {
+        "A": 24,
+        "B": 16
+      },
+      "contractive": true,
+      "allSimilarities": true,
+      "symmetry": {
+        "valid": true,
+        "order": 4,
+        "maxResidual": 1.5700924586837752e-16,
+        "arithmetic": "floating-point residual check; not an exact or interval certificate"
+      },
+      "connections": {
+        "valid": true,
+        "allEdgesCovered": true,
+        "coverageRequired": false,
+        "maxResidual": 4.577566798522237e-16,
+        "status": "numerically verified connected seed graphs and child endpoint joins"
+      },
+      "preview": {
+        "requestedDepth": 2,
+        "effectiveDepth": 2,
+        "reduced": false,
+        "curves": 409,
+        "points": 10033,
+        "truncated": false
+      }
+    },
+    {
+      "id": "FAMILY-V2-ALTERNATING-03",
+      "name": "Network → links",
+      "mode": "condensation",
+      "mapCount": 25,
+      "mapsByType": {
+        "A": 19,
+        "B": 6
+      },
+      "contractive": true,
+      "allSimilarities": true,
+      "symmetry": {
+        "valid": true,
+        "order": 3,
+        "maxResidual": 5.967448757360216e-16,
+        "arithmetic": "floating-point residual check; not an exact or interval certificate"
+      },
+      "connections": {
+        "valid": true,
+        "allEdgesCovered": false,
+        "coverageRequired": false,
+        "maxResidual": 2.237726045655905e-16,
+        "status": "numerically verified connected seed graphs and child endpoint joins"
+      },
+      "preview": {
+        "requestedDepth": 2,
+        "effectiveDepth": 2,
+        "reduced": false,
+        "curves": 420,
+        "points": 4600,
+        "truncated": false
+      }
+    }
+  ],
+  "alternating": [
+    {
+      "motifA": "necklace",
+      "motifB": "necklace",
+      "maps": 24,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": true,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "necklace",
+      "motifB": "crown",
+      "maps": 36,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": true,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "necklace",
+      "motifB": "braid",
+      "maps": 28,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": true,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "necklace",
+      "motifB": "cage",
+      "maps": 32,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": true,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "necklace",
+      "motifB": "network",
+      "maps": 36,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": true,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "necklace",
+      "motifB": "link",
+      "maps": 20,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": false,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "crown",
+      "motifB": "necklace",
+      "maps": 36,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": true,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "crown",
+      "motifB": "crown",
+      "maps": 48,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": true,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "crown",
+      "motifB": "braid",
+      "maps": 40,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": true,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "crown",
+      "motifB": "cage",
+      "maps": 44,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": true,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "crown",
+      "motifB": "network",
+      "maps": 48,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": true,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "crown",
+      "motifB": "link",
+      "maps": 32,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": false,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "braid",
+      "motifB": "necklace",
+      "maps": 28,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": true,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "braid",
+      "motifB": "crown",
+      "maps": 40,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": true,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "braid",
+      "motifB": "braid",
+      "maps": 32,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": true,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "braid",
+      "motifB": "cage",
+      "maps": 36,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": true,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "braid",
+      "motifB": "network",
+      "maps": 40,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": true,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "braid",
+      "motifB": "link",
+      "maps": 24,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": false,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "cage",
+      "motifB": "necklace",
+      "maps": 32,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": true,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "cage",
+      "motifB": "crown",
+      "maps": 44,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": true,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "cage",
+      "motifB": "braid",
+      "maps": 36,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": true,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "cage",
+      "motifB": "cage",
+      "maps": 40,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": true,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "cage",
+      "motifB": "network",
+      "maps": 44,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": true,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "cage",
+      "motifB": "link",
+      "maps": 28,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": false,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "network",
+      "motifB": "necklace",
+      "maps": 36,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": true,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "network",
+      "motifB": "crown",
+      "maps": 48,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": true,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "network",
+      "motifB": "braid",
+      "maps": 40,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": true,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "network",
+      "motifB": "cage",
+      "maps": 44,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": true,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "network",
+      "motifB": "network",
+      "maps": 48,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": true,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "network",
+      "motifB": "link",
+      "maps": 32,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": false,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "link",
+      "motifB": "necklace",
+      "maps": 20,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": false,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "link",
+      "motifB": "crown",
+      "maps": 32,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": false,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "link",
+      "motifB": "braid",
+      "maps": 24,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": false,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "link",
+      "motifB": "cage",
+      "maps": 28,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": false,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "link",
+      "motifB": "network",
+      "maps": 32,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": false,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    },
+    {
+      "motifA": "link",
+      "motifB": "link",
+      "maps": 16,
+      "symmetry": true,
+      "endpointAttachment": true,
+      "allEdgesCovered": false,
+      "coverageRequired": false,
+      "crossTypeOnly": true
+    }
+  ],
+  "caveats": [
+    "Numerical symmetry checks support the declared subgroup and are not exact or interval certificates.",
+    "Generic sculpture maps have no endpoint-connectedness witness.",
+    "Retained linked motifs can pass endpoint attachment while allEdgesCovered is false; replacement coverage is a separate requirement.",
+    "No historical novelty, exact dimension, complete topology or ambient isotopy is certified.",
+    "Version 1 recipes and the historical research verification receipt are not rewritten by this audit."
+  ],
+  "fullSuite": {
+    "command": "npm test",
+    "passed": 184,
+    "failed": 0
+  }
+}
