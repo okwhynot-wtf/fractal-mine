@@ -190,6 +190,19 @@ export async function saveRecord(record,{storage}={}){
   const target=storageOrDefault(storage),valid=await importRecord(record,{allowRawConfig:false});
   return queuedWrite(target,async()=>{const records=[...await loadCollection(target)],index=records.findIndex(r=>r.id===valid.id);if(index<0)records.unshift(valid);else records[index]=await createRecord({...valid,createdAt:records[index].createdAt});return writeCollection(target,records);});
 }
+/** Quick-save without replacing an existing record's notes, name or journey.
+ * Rechecks the collection inside this app's write queue rather than trusting a
+ * caller's cached list. An existing entry performs no write at all. This is not
+ * cross-tab compare-and-swap: localStorage offers no transaction across tabs.
+ */
+export async function saveRecordIfAbsent(record,{storage}={}){
+  const target=storageOrDefault(storage),valid=await importRecord(record,{allowRawConfig:false});
+  return queuedWrite(target,async()=>{
+    const records=await loadCollection(target);
+    if(records.some(existing=>existing.id===valid.id))return records;
+    return writeCollection(target,[valid,...records]);
+  });
+}
 export async function removeRecord(id,{storage}={}){const target=storageOrDefault(storage);return queuedWrite(target,async()=>writeCollection(target,(await loadCollection(target)).filter(r=>r.id!==id)));}
 
 /** Explicit, additive migration. Never deletes or rewrites either legacy key. */

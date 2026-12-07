@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {gzipSync} from 'node:zlib';
 import {makeExperiment} from '../src/discovery/experiments.js';
 import {scaffoldSurvey} from '../src/engine/scaffold.js';
-import {RECORD_SCHEMA,COLLECTION_SCHEMA,COLLECTION_KEY,LEGACY_KEYS,LIMITS,createRecord,importRecord,updateMetadata,fingerprintConfig,canonicalStringify,sanitizeConfig,saveRecord,loadCollection,removeRecord,migrateLegacy,encodeShare,decodeShare,buildShareHash,buildShareURL,exportRecord} from '../src/mine/records.js';
+import {RECORD_SCHEMA,COLLECTION_SCHEMA,COLLECTION_KEY,LEGACY_KEYS,LIMITS,createRecord,importRecord,updateMetadata,fingerprintConfig,canonicalStringify,sanitizeConfig,saveRecord,saveRecordIfAbsent,loadCollection,removeRecord,migrateLegacy,encodeShare,decodeShare,buildShareHash,buildShareURL,exportRecord} from '../src/mine/records.js';
 
 const date='2026-12-07T00:00:00.000Z';
 const config=()=>makeExperiment('mutual-pair',{scale:.3712345678901234,twist:.92718273645});
@@ -112,6 +112,39 @@ test('failed writes and corrupt collections never erase the previous stored valu
 test('concurrent writes in one app serialize instead of dropping discoveries',async()=>{
   const storage=new MemoryStorage(),a=await record(),b=await record({config:makeExperiment('screw')});await Promise.all([saveRecord(a,{storage}),saveRecord(b,{storage})]);
   assert.equal((await loadCollection(storage)).length,2);
+});
+
+test('quick-save rereads storage and preserves an existing record even when the caller cached an empty collection',async()=>{
+  const storage=new MemoryStorage(),cached=await loadCollection(storage);
+  const existing=await record({name:'Personal title',notes:'Preserve these field notes',parentId:'original-parent',journeySettings:{cycles:5,view:'side',seconds:36}});
+  await saveRecord(existing,{storage});assert.equal(cached.length,0,'The caller still has its stale empty list');
+  const quick=await record({name:'Default card title',notes:'',tags:[],parentId:'card-parent',createdAt:'2026-12-08T00:00:00.000Z',journeySettings:{}});
+  const before=storage.getItem(COLLECTION_KEY);storage.failWrites=true;
+  const result=await saveRecordIfAbsent(quick,{storage});
+  assert.deepEqual(result,[existing]);assert.equal(storage.getItem(COLLECTION_KEY),before,'Existing entry must cause no storage write');
+  assert.ok(Object.isFrozen(result)&&Object.isFrozen(result[0].journeySettings));
+});
+
+test('quick-save inserts an absent recipe once and retains unrelated saved metadata',async()=>{
+  const storage=new MemoryStorage(),existing=await record(),fresh=await record({config:makeExperiment('screw'),name:'New favourite',notes:'A useful seed',journeySettings:{cycles:2}});
+  await saveRecord(existing,{storage});const first=await saveRecordIfAbsent(fresh,{storage});
+  assert.deepEqual(first,[fresh,existing]);assert.deepEqual(await loadCollection(storage),first);
+  const before=storage.getItem(COLLECTION_KEY);assert.deepEqual(await saveRecordIfAbsent(await updateMetadata(fresh,{notes:'Should not replace the original'}),{storage}),first);
+  assert.equal(storage.getItem(COLLECTION_KEY),before);
+});
+
+test('quick-save shares the write queue with ordinary saves and never replaces an explicit metadata save',async()=>{
+  const storage=new MemoryStorage(),quick=await record({name:'Quick default',notes:'',journeySettings:{}}),explicit=await updateMetadata(quick,{name:'Edited name',notes:'Edited field notes',journeySettings:{cycles:4,view:'front'}}),other=await record({config:makeExperiment('screw')});
+  await Promise.all([saveRecord(explicit,{storage}),saveRecordIfAbsent(quick,{storage}),saveRecordIfAbsent(other,{storage})]);
+  const final=await loadCollection(storage);assert.equal(final.length,2);assert.deepEqual(final.find(r=>r.id===explicit.id),explicit);assert.deepEqual(final.find(r=>r.id===other.id),other);
+});
+
+test('failed or invalid quick-saves preserve the existing collection and release the write queue',async()=>{
+  const storage=new MemoryStorage(),existing=await record(),fresh=await record({config:makeExperiment('screw')});await saveRecord(existing,{storage});
+  const before=storage.getItem(COLLECTION_KEY);storage.failWrites=true;
+  await assert.rejects(saveRecordIfAbsent(fresh,{storage}),code('storage-quota'));assert.equal(storage.getItem(COLLECTION_KEY),before);
+  storage.failWrites=false;assert.equal((await saveRecordIfAbsent(fresh,{storage})).length,2);
+  storage.setItem(COLLECTION_KEY,'damaged collection');await assert.rejects(saveRecordIfAbsent(existing,{storage}),code('invalid-json'));assert.equal(storage.getItem(COLLECTION_KEY),'damaged collection');
 });
 
 test('legacy migration is additive, idempotent, and leaves original archives byte-for-byte intact',async()=>{
