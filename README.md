@@ -1,8 +1,10 @@
 # Fractal Mine: recursive spatial discovery
 
+Open [Three planes → Five-link chain](https://okwhynot-wtf.github.io/fractal-mine/#loom-14) and choose **Recursive journey**. The [Hopf Loom field guide](public/research/loom-study.md) introduces the 12 linked layouts, 20 starting recipes and 11,478 browsable trials. **Isolate links** reveals a three-way link. **Bottlenecks** traces the parts of the spine shared by every route. Run `node scripts/loom-study.mjs` to regenerate the selection.
+
 A browser playground and research laboratory for recursive spatial forms. Start with woven edges, polyhedral chambers or threaded scales, or revisit necklaces, crowns, sculptures, braids, cages, networks, links and alternating motifs. Explore their smaller copies, mine variations, and save or share the results. The application uses Three.js; the mathematical engine and novelty search also run independently in Node.
 
-The three version 3 construction mechanisms add nine presets to the existing eight families and 24 current presets, for **11 families and 33 starting recipes**, alongside 24 preserved earlier recipes. Read the [new construction guide](public/research/broader-construction-rules.md) or open the [59-recipe comparison sheet](public/research/construction-campaign.html). The sheet combines nine presets, eighteen systematic variations/controls and 32 accepted finds from a reproducible 36-attempt search. Exact recipes and bounded local evidence are included; no historical novelty is claimed.
+The library now offers **12 families and 53 starting recipes** alongside 24 preserved earlier recipes. The previous three construction mechanisms contributed nine of those starting recipes. Read the [new construction guide](public/research/broader-construction-rules.md) or open the [59-recipe comparison sheet](public/research/construction-campaign.html). The sheet combines nine presets, eighteen systematic variations/controls and 32 accepted finds from a reproducible 36-attempt search. Exact recipes and bounded local evidence are included; no historical novelty is claimed.
 
 ## Integrated discovery journey
 

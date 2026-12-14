@@ -1,13 +1,16 @@
 import { mutate, seededRandom } from '../discovery/novelty.js';
-import {MINING_DESCRIPTOR_VERSION,descriptorDefinitions,evaluateMiningConfig,descriptorDistance,noveltyScores,miningGeometryKey} from './descriptor.js';
+import {MINING_DESCRIPTOR_VERSION,descriptorDefinitions,evaluateMiningConfig,descriptorDistance,noveltyScores,miningGeometryKey,comparablePeers} from './descriptor.js';
 import {analyzeConfig} from '../engine/index.js';
 import { compileScaffold, validateScaffold } from '../engine/scaffold.js';
 import { IDENTITY,operatorNorm } from '../engine/math.js';
 import {createFamily,familyOf,familyEntries,verifyFamilySymmetry} from '../families/catalogue.js';
 import {invalidateSourceClaims} from './provenance.js';
 import {mine as mineV2} from './search-v2.js';
+import {mutateLoom,loomDistance,LOOM_EVALUATOR} from './hopf-search.js';
+import {LOOM_ID,LOOM_VERSION} from '../families/hopf-loom.js';
 import {constructionFamilies,constructionEntries} from '../families/experimental-catalogue.js';
 
+export const LOOM_SEARCH_VERSION='persistent-mining-v4-loom';
 export const MINING_LIMITS = Object.freeze({ rounds: 6, population: 24, parents: 24, archive: 160, archiveEvaluations: 48, archiveInputs: 2000, symmetrySegments:512, symmetryRules:160 });
 export const MINING_EVALUATION = Object.freeze({ depth: 2, samples: 24, maxCurves: 2400, maxPoints: 80000 });
 export {MINING_DESCRIPTOR_VERSION,miningGeometryKey} from './descriptor.js';
@@ -28,13 +31,13 @@ function boundedInteger(value, name, min, max) {
 function evaluationOptions(options = {}) {
   const e = { ...MINING_EVALUATION, ...options };
   boundedInteger(e.depth, 'Mining depth', 0, 3); boundedInteger(e.samples, 'Mining samples', 8, 64);
-  boundedInteger(e.maxCurves, 'Mining curve budget', 1, 2400); boundedInteger(e.maxPoints, 'Mining point budget', 2, 80000);
+  boundedInteger(e.maxCurves, 'Mining curve budget', 1, 10000); boundedInteger(e.maxPoints, 'Mining point budget', 2, 80000);
   return { depth: e.depth, samples: e.samples, maxCurves: e.maxCurves, maxPoints: e.maxPoints };
 }
 function prepareConfig(input, fallbackId) {
   const raw = input?.config ?? input;
   if (!raw || !Array.isArray(raw.components) || !Array.isArray(raw.rules)) throw new Error('Mining parents need components and rules.');
-  if (!raw.components.length || raw.components.length > 16 || !raw.rules.length || raw.rules.length > 160) throw new Error('Mining supports 1–16 types and 1–160 rules per parent.');
+  if (!raw.components.length || raw.components.length > 16 || !raw.rules.length || raw.rules.length > 192 || (raw.rules.length>160&&familyOf(raw)?.id!==LOOM_ID)) throw new Error('Mining supports 1–16 types and 1–160 rules per parent, or up to 192 for paired Loom layouts.');
   if ((raw.initial?.length ?? 0) > 24) throw new Error('Mining supports at most 24 initial placements.');
   let seedNodes = 0;
   const checkSeed = (seed, depth = 0) => {
@@ -79,7 +82,7 @@ function symmetryModeOption(value='prefer'){
   return value;
 }
 function checkedSymmetry(config){
-  const result=verifyFamilySymmetry(config,{maxSegments:MINING_LIMITS.symmetrySegments,maxRules:MINING_LIMITS.symmetryRules}),verified=result.valid===true&&result.verified===true;
+  const result=verifyFamilySymmetry(config,{maxSegments:MINING_LIMITS.symmetrySegments,maxRules:config.design?.schema===LOOM_VERSION?192:MINING_LIMITS.symmetryRules}),verified=result.valid===true&&result.verified===true;
   return {verified,order:verified?result.order:null,status:result.status??'No independently verified symmetry action',arithmetic:result.arithmetic??'Floating-point check, not an exact or interval certificate',maxResidual:Number.isFinite(result.maxResidual)?result.maxResidual:null};
 }
 function finishMutation(result,symmetryMode,branch){
@@ -172,6 +175,10 @@ export function mutateForMining(parent, rng, id, {familyMode='preserve',ruleMode
   modeOption(familyMode);ruleModeOption(ruleMode);symmetryModeOption(symmetryMode);
   const original = prepareConfig(parent, parent.id ?? 'parent');
   const family=familyOf(original),sourceSymmetry=checkedSymmetry(original),canGuide=['v2','v3'].includes(family?.version)||sourceSymmetry.verified;
+  if(family?.id===LOOM_ID){
+    const child=mutateLoom(original,rng,id,parent.id??original.id,ruleMode,symmetryMode);
+    return finishMutation(child,symmetryMode,child.branch);
+  }
   const preserveSymmetry=symmetryMode==='strict'||symmetryMode==='prefer'&&canGuide&&rng()<.9;
   const branch=symmetryMode==='unrestricted'?'unrestricted':preserveSymmetry?'symmetry-preserving':canGuide?'deliberate-unrestricted':family?.version==='v1'?'legacy-version-preserved':'custom-unrestricted';
   if(family?.version==='v3'){
@@ -299,9 +306,17 @@ function stamp(record, evaluation) {
 
 function explainNovelty(record,known){
   let nearest=null,distance=Infinity;
-  for(const other of known){if(other.id===record.id)continue;const d=descriptorDistance(record,other);if(d<distance-1e-14||Math.abs(d-distance)<=1e-14&&other.id.localeCompare(nearest?.id??'')<0){nearest=other;distance=d;}}
-  const scope='Nearest evaluated definition in the working archive and starting parents before this run; finite descriptor comparison only.';
+  for(const other of comparablePeers(record,known)){const d=descriptorDistance(record,other);if(d<distance-1e-14||Math.abs(d-distance)<=1e-14&&other.id.localeCompare(nearest?.id??'')<0){nearest=other;distance=d;}}
+  const scope=nearest&&loomDistance(record,nearest)!==null?
+    'Closest comparable Hopf Loom in the working archive and starting parents before this run.':
+    'Nearest evaluated definition in the working archive and starting parents before this run. Finite descriptor comparison only.';
   if(!nearest)return {scope,nearest:null,differences:[],historicalNovelty:false};
+  const loomDifferences=[];
+  if(loomDistance(record,nearest,loomDifferences)!==null){
+    const ranked=loomDifferences.sort((a,b)=>b.weightedContribution-a.weightedContribution);
+    const differences=ranked.filter((d,i)=>ranked.findIndex(item=>item.name===d.name)===i).slice(0,4);
+    return {scope,nearest:{id:nearest.provenance?.sourceId??nearest.id,recordId:nearest.id,name:nearest.name,distance},differences,evaluator:LOOM_EVALUATOR,historicalNovelty:false};
+  }
   const joint=descriptorDefinitions.map((d,i)=>({d,i})).filter(({i})=>record.descriptorValidity?.[i]!==false&&nearest.descriptorValidity?.[i]!==false),weight=joint.reduce((sum,{d})=>sum+d.weight,0);
   const differences=joint.map(({d,i})=>({name:d.name,label:d.label??d.name.replaceAll('-',' '),value:record.descriptor[i],neighbourValue:nearest.descriptor[i],difference:record.descriptor[i]-nearest.descriptor[i],weightedContribution:weight?d.weight*(record.descriptor[i]-nearest.descriptor[i])**2/weight:0})).filter(d=>d.weightedContribution>1e-16).sort((a,b)=>b.weightedContribution-a.weightedContribution||a.name.localeCompare(b.name)).slice(0,4);
   return {scope,nearest:{id:nearest.provenance?.sourceId??nearest.id,recordId:nearest.id,name:nearest.name??nearest.id,family:nearest.family??'custom',distance:Number.isFinite(distance)?distance:null},differences,unassessedFeatures:descriptorDefinitions.filter((_,i)=>record.descriptorValidity?.[i]===false||nearest.descriptorValidity?.[i]===false).map(d=>d.name),historicalNovelty:false};
@@ -329,7 +344,11 @@ function mineCurrent({parents=[],archive=[],seed=20261207,rounds=3,population=12
   boundedInteger(rounds,'Mining rounds',1,MINING_LIMITS.rounds);boundedInteger(population,'Mining population',1,MINING_LIMITS.population);
   if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw new RangeError('Mining seed must be an unsigned 32-bit integer.');
   if(!Array.isArray(parents))throw new TypeError('Mining parents must be an array.');
-  const evaluation=evaluationOptions(requestedEvaluation),settings={seed,rounds,population,familyMode,ruleMode,symmetryMode,selection,evaluation};
+  const hasLoom=inputs=>Array.isArray(inputs)&&inputs.some(r=>(r?.config??r)?.design?.schema===LOOM_VERSION);
+  const useLoom=replayInput?replayInput.searchVersion===LOOM_SEARCH_VERSION:hasLoom(parents)||hasLoom(archive?.records??archive);
+  const searchVersion=useLoom?LOOM_SEARCH_VERSION:MINING_SEARCH_VERSION;
+  const requested=useLoom&&requestedEvaluation===MINING_EVALUATION?{...requestedEvaluation,maxCurves:10000}:requestedEvaluation;
+  const evaluation=evaluationOptions(requested),settings={seed,rounds,population,familyMode,ruleMode,symmetryMode,selection,evaluation};
   const counts={parentEvaluations:0,archiveEvaluations:0,archiveCurrentReevaluations:0,archiveStaleEvaluations:0,archiveReused:0,offspringEvaluations:0};
   const rejected={invalid:0,noncontractive:0,truncated:0,duplicateDefinition:0,redundantDescriptor:0,symmetry:0};
   const failures=[],rejectionReasons=[],lineage=[],history=[];
@@ -347,7 +366,7 @@ function mineCurrent({parents=[],archive=[],seed=20261207,rounds=3,population=12
     }catch(error){rejected.invalid++;lastRejection=error.message;failures.push({stage,id:config.id,message:error.message});rejectionReasons.push({stage,id:config.id,reason:error.message});return null;}
   };
   if(replayInput){
-    if(replayInput.schema!==MINING_RECEIPT_SCHEMA||replayInput.evaluatorVersion!==MINING_DESCRIPTOR_VERSION||replayInput.searchVersion!==MINING_SEARCH_VERSION)throw new Error('This replay receipt uses a different search or evaluator version. Start an explicit re-evaluation run instead.');
+    if(replayInput.schema!==MINING_RECEIPT_SCHEMA||replayInput.evaluatorVersion!==MINING_DESCRIPTOR_VERSION||replayInput.searchVersion!==searchVersion)throw new Error('This replay receipt uses a different search or evaluator version. Start an explicit re-evaluation run instead.');
     if(canonical(replayInput.settings)!==canonical(settings))throw new Error('Replay settings differ from the recorded run.');
     if(replayInput.inputFingerprint!==fingerprint(canonical(receiptCore(replayInput))))throw new Error('The replay input receipt is damaged or has been changed.');
     if(!Array.isArray(replayInput.reference)||replayInput.reference.length>MINING_LIMITS.archive||!Array.isArray(replayInput.parents)||replayInput.parents.length>MINING_LIMITS.parents)throw new Error('Replay inputs exceed the working-set limits.');
@@ -395,9 +414,9 @@ function mineCurrent({parents=[],archive=[],seed=20261207,rounds=3,population=12
     if(!inputsForParents.length)inputsForParents=ruleMode==='explore'?constructionEntries():familyEntries();
     const selectedParents=spreadInputs(inputsForParents,MINING_LIMITS.parents);archiveCoverage.parentInputsOmitted=inputsForParents.length-selectedParents.length;
     for(const [index,input] of selectedParents.entries())try{preparedParents.push(prepareConfig(input,`parent-${index+1}`));}catch(error){rejected.invalid++;failures.push({stage:'parent-input',id:input?.id??null,message:error.message});rejectionReasons.push({stage:'parent-input',id:input?.id??null,reason:error.message});}
-    receipt=sealReceipt({schema:MINING_RECEIPT_SCHEMA,evaluatorVersion:MINING_DESCRIPTOR_VERSION,searchVersion:MINING_SEARCH_VERSION,settings,reference,parents:preparedParents,inputAudit:{counts,rejected,failures,rejectionReasons,archiveCoverage},scope:'Exact bounded effective search inputs. Original request counts and exclusions are preserved; raw user request is stored separately by the campaign session.'});
+    receipt=sealReceipt({schema:MINING_RECEIPT_SCHEMA,evaluatorVersion:MINING_DESCRIPTOR_VERSION,searchVersion,settings,reference,parents:preparedParents,inputAudit:{counts,rejected,failures,rejectionReasons,archiveCoverage},scope:'Exact bounded effective search inputs. Original request counts and exclusions are preserved; raw user request is stored separately by the campaign session.'});
   }
-  const context=fingerprint(canonical({settings,evaluator:MINING_DESCRIPTOR_VERSION,search:MINING_SEARCH_VERSION,reference:reference.map(r=>({id:r.id,config:r.config,descriptor:r.descriptor,validity:r.descriptorValidity})),parents:preparedParents}));
+  const context=fingerprint(canonical({settings,evaluator:MINING_DESCRIPTOR_VERSION,search:searchVersion,reference:reference.map(r=>({id:r.id,config:r.config,descriptor:r.descriptor,validity:r.descriptorValidity})),parents:preparedParents}));
   let memory=reference.map(clone);const starters=[],sourceParents=[],parentKeys=new Set();
   for(const [index,parentConfig] of preparedParents.entries()){
     const config=clone(parentConfig),sourceId=config.id,key=miningGeometryKey(config);
@@ -446,7 +465,7 @@ function mineCurrent({parents=[],archive=[],seed=20261207,rounds=3,population=12
   const symmetryCoverage=symmetryCounts(candidates),familyCoverage=groups.map(group=>({group,sourceFamilyId:starters.find(r=>r.provenance.familyGroup===group).provenance.sourceFamilyId,parents:starters.filter(r=>r.provenance.familyGroup===group).length,attempted:lineage.filter(r=>r.familyGroup===group).length,accepted:offspring.filter(r=>r.provenance.familyGroup===group).length,returned:candidates.filter(r=>r.provenance.familyGroup===group).length}));
   const omitted=archiveCoverage.omittedInputLimit+archiveCoverage.omittedCurrentLimit+archiveCoverage.omittedStaleLimit+archiveCoverage.omittedWorkingSet;
   const mechanismCoverage=constructionFamilies.map(family=>({mechanism:family.id,attempted:lineage.filter(row=>row.mechanism===family.id).length,accepted:offspring.filter(record=>record.provenance.mechanism===family.id).length,returned:candidates.filter(record=>record.provenance.mechanism===family.id).length})).filter(row=>row.attempted||row.accepted);
-  const metadata={seed,familyMode,ruleMode,symmetryMode,selectionMode:selection,evaluatorVersion:MINING_DESCRIPTOR_VERSION,searchVersion:MINING_SEARCH_VERSION,contextFingerprint:context,inputFingerprint:receipt.inputFingerprint,rounds,population,evaluation,descriptorVersion:MINING_DESCRIPTOR_VERSION,
+  const metadata={seed,familyMode,ruleMode,symmetryMode,selectionMode:selection,evaluatorVersion:MINING_DESCRIPTOR_VERSION,searchVersion,contextFingerprint:context,inputFingerprint:receipt.inputFingerprint,rounds,population,evaluation,descriptorVersion:MINING_DESCRIPTOR_VERSION,
     requestedOffspring:rounds*population,attemptedOffspring:lineage.length,acceptedOffspring:offspring.length,returnedCandidates:candidates.length,returnedDiscoveries:discoveries.length,archiveSize:archiveRecords.length,archiveCoverage,
     counts,rejected,rejectionReasons,failures,history,lineage,parentIds:sourceParents,familyCoverage,mechanismCoverage,symmetryCoverage,symmetryOffspring:symmetryCounts(offspring),symmetryParents:symmetryCounts(starters),symmetryAttempts:{preserving:lineage.filter(r=>r.symmetryBranch==='symmetry-preserving').length,deliberateUnrestricted:lineage.filter(r=>r.symmetryBranch==='deliberate-unrestricted').length,other:lineage.filter(r=>!['symmetry-preserving','deliberate-unrestricted'].includes(r.symmetryBranch)).length},
     preservedScaffoldOffspring:offspring.filter(r=>r.config.exactScaffold).length,returnedScaffoldCount:candidates.filter(r=>r.config.exactScaffold).length,limits:MINING_LIMITS,
@@ -454,10 +473,11 @@ function mineCurrent({parents=[],archive=[],seed=20261207,rounds=3,population=12
     selection:`Attempts are allocated across source families. ${selection==='random'?'Uniform parent selection (benchmark baseline)':'Three-way k=8 archive-relative novelty tournaments'} uses independent per-slot parent and mutation random streams. Recommendations preserve family coverage and fill by descriptor diversity. No complexity objective.`,
     deduplication:'Versioned sufficient numerical geometry/equation key only. Zero or small descriptor distance never rejects a distinct definition: finite measurements and unknown masks cannot prove equivalence. This is not complete attractor equivalence or ambient-isotopy testing.',
     familyMutation:'Registered recipes retain their compiler version. Semantic recompilation requires an actual geometry match; custom edits use inherited rules. Legacy recipes are never implicitly converted to v2.',
+    ...(useLoom?{loomEvaluator:LOOM_EVALUATOR,loomPolicy:'Keep layouts locks both stages. Explore mixes port-aligned layouts with common symmetry where possible. Within Loom, use wiring, link witnesses, transport and angular distributions in stage order, reducing equivalent child rolls by the common rotation group.'}:{}),
     constructionRulePolicy:'Family mode keeps each registered v3 mechanism. Explore allows a seeded 25% switch among the three registered v3 mechanisms. Within-mechanism mutations prioritize a declared discrete structural control in 60% of attempts. V1/v2 and custom equations are never implicitly converted to v3. Lineage records source and resulting mechanisms; successful mechanisms and source families are kept visible where the shortlist budget permits. No score bonus or historical novelty claim is attached to a mechanism change.',
     symmetryPolicy:'Prefer uses a seeded 90% guided choice and 10% deliberate unrestricted choice where a group action is available. Shortlists of at least five retain one accepted exploratory result and aim for 80% verified symmetry while keeping families represented. Strict requires actual numerical group/seed/map/root verification. Novelty distances and scores have no symmetry or complexity bonus.',
     cachePolicy:'Exact evaluator/settings/definition matching is required for explicit trusted in-memory reuse. Untrusted current checkpoints up to 160 are re-evaluated completely. At most 48 uniformly selected stale or unstamped inputs are migrated; omissions are reported. Replay independently verifies its recorded reference.',
-    historicalNoveltyProven:false,warnings:[...(omitted?[`${omitted} archive inputs were outside the bounded effective context; inspect archiveCoverage. Their records are not deleted from the campaign.`]:[]),...(!starters.length?['No contractive, uncapped parent survived.']:[]),...(symmetryMode==='strict'&&rejected.symmetry?[`${rejected.symmetry} offspring failed independent symmetry checks; no implicit family conversion was performed.`]:[]),...(symmetryMode==='strict'&&!candidates.length?['Strict symmetry produced no verified, distinct, uncapped result within this budget.']:[]),...(symmetryMode==='prefer'&&starters.some(r=>!r.miningSymmetry.verified&&!['v2','v3'].includes(familyOf(r.config)?.version))?['Some custom or legacy parents lack a verified group action; original equations and versions are retained.']:[]),...(symmetryMode==='prefer'&&candidates.length>=5&&symmetryCoverage.verified<Math.ceil(candidates.length*.8)?['Accepted alternatives could not reach 80% verified symmetry while retaining family and exploratory coverage.']:[]),...familyCoverage.filter(f=>!f.accepted).map(f=>`No distinct, uncapped offspring was accepted from ${f.sourceFamilyId??f.group} in this budget.`),...mechanismCoverage.filter(row=>row.accepted&&!row.returned).map(row=>`Accepted ${row.mechanism} variations did not fit all shortlist coverage constraints; they remain in discoveries.`),'Descriptor novelty is relative to the effective archive, not historical novelty.','Finite measurements do not certify infinite topology.']};
+    historicalNoveltyProven:false,warnings:[...(omitted?[`${omitted} archive inputs were outside the bounded effective context; inspect archiveCoverage. Their records are not deleted from the campaign.`]:[]),...(!starters.length?['No contractive, uncapped parent survived.']:[]),...(symmetryMode==='strict'&&rejected.symmetry?[`${rejected.symmetry} offspring failed independent symmetry checks; no implicit family conversion was performed.`]:[]),...(symmetryMode==='strict'&&!candidates.length?['Strict symmetry produced no verified, distinct, uncapped result within this budget.']:[]),...(symmetryMode==='prefer'&&starters.some(r=>!r.miningSymmetry.verified&&!['v2','v3','v4'].includes(familyOf(r.config)?.version))?['Some custom or legacy parents lack a verified group action; original equations and versions are retained.']:[]),...(symmetryMode==='prefer'&&candidates.length>=5&&symmetryCoverage.verified<Math.ceil(candidates.length*.8)?['Accepted alternatives could not reach 80% verified symmetry while retaining family and exploratory coverage.']:[]),...familyCoverage.filter(f=>!f.accepted).map(f=>`No distinct, uncapped offspring was accepted from ${f.sourceFamilyId??f.group} in this budget.`),...mechanismCoverage.filter(row=>row.accepted&&!row.returned).map(row=>`Accepted ${row.mechanism} variations did not fit all shortlist coverage constraints; they remain in discoveries.`),'Descriptor novelty is relative to the effective archive, not historical novelty.','Finite measurements do not certify infinite topology.']};
   const replayOptions={...settings,replayInput:receipt};
   onProgress({phase:'complete',completed:lineage.length,total:rounds*population,accepted:offspring.length,returned:candidates.length});
   return clone({candidates,discoveries,archiveRecords,metadata,receipt,replayOptions});

@@ -4,6 +4,8 @@
  * Intrinsic features contain no declared symmetry score or axis-aligned voxel counts.
  */
 import {analyzeConfig,IDENTITY,compose,applyAffine,norm,sub,singularValues,determinant} from '../engine/index.js';
+import {loomDescriptor,loomDistance} from './hopf-search.js';
+import {loomKey} from '../families/hopf-loom.js';
 import {canonicalModel,typeCenters} from './descriptor-model.js';
 import {inspectSeedTopology} from './descriptor-topology.js';
 export const MINING_DESCRIPTOR_VERSION='spatial-mining-v2';
@@ -63,13 +65,29 @@ function geometryStats(samples){
 }
 const vectorsOf=value=>Array.isArray(value)?value:value.descriptor??value.vector;
 const validityOf=value=>Array.isArray(value)?null:value.descriptorValidity??value.metrics?.featureValidity;
-export function descriptorDistance(a,b){const av=vectorsOf(a),bv=vectorsOf(b),am=validityOf(a),bm=validityOf(b);if(!Array.isArray(av)||!Array.isArray(bv)||av.length!==descriptorDefinitions.length||bv.length!==descriptorDefinitions.length)throw new Error('Descriptor version or feature count mismatch');let total=0,weight=0;for(let i=0;i<descriptorDefinitions.length;i++){if(am?.[i]===false||bm?.[i]===false)continue;const w=descriptorDefinitions[i].weight;total+=w*(av[i]-bv[i])**2;weight+=w;}return weight?Math.sqrt(total/weight):0;}
-export function noveltyScores(records,archive=[],{k=8}={}){const all=[...archive,...records];return records.map(record=>{const distances=all.filter(other=>other.id!==record.id).map(other=>descriptorDistance(record,other)).sort((a,b)=>a-b);return distances.length?mean(distances.slice(0,k)):1;});}
-export function miningGeometryKey(config){return canonicalModel(config).key;}
+export function descriptorDistance(a,b){const loom=loomDistance(a,b);if(loom!==null)return loom;const av=vectorsOf(a),bv=vectorsOf(b),am=validityOf(a),bm=validityOf(b);if(!Array.isArray(av)||!Array.isArray(bv)||av.length!==descriptorDefinitions.length||bv.length!==descriptorDefinitions.length)throw new Error('Descriptor version or feature count mismatch');let total=0,weight=0;for(let i=0;i<descriptorDefinitions.length;i++){if(am?.[i]===false||bm?.[i]===false)continue;const w=descriptorDefinitions[i].weight;total+=w*(av[i]-bv[i])**2;weight+=w;}return weight?Math.sqrt(total/weight):0;}
+// Do not let an unrelated family with a similar bounding box crowd out
+// neighbours for which comparable wiring measurements are available.
+export function comparablePeers(record,all){
+  const peers=all.filter(other=>other.id!==record.id);
+  const version=record.metrics?.loom?.version;
+  if(!version)return peers;
+  const looms=peers.filter(other=>other.metrics?.loom?.version===version);
+  return looms.length?looms:peers;
+}
+export function noveltyScores(records,archive=[],{k=8}={}){
+  const all=[...archive,...records];
+  return records.map(record=>{
+    const distances=comparablePeers(record,all).map(other=>descriptorDistance(record,other)).sort((a,b)=>a-b);
+    return distances.length?mean(distances.slice(0,k)):1;
+  });
+}
+export function miningGeometryKey(config){return loomKey(config)??canonicalModel(config).key;}
 
 export function evaluateMiningConfig(config,options={}){
   const depth=integer(options.depth,2,0,4,'Depth'),samples=integer(options.samples,24,8,128,'Seed samples'),maxCurves=integer(options.maxCurves,2400,1,100000,'Copy budget'),maxPoints=integer(options.maxPoints,80000,1,1000000,'Point budget');
   const analysis=analyzeConfig(config);if(!analysis.valid)throw new Error(`Invalid configuration: ${analysis.errors.join('; ')}`);
+  const loom=loomDescriptor(config);
   const canonical=canonicalModel(config,{samples}),c=modelConfig(canonical),centers=typeCenters(c.components,c.rules,canonical.mode),grammar=grammarStats(c),retained=canonical.mode==='condensation';
   const byType=retained?c.components.map(t=>({type:t.id,...inspectSeedTopology(t.segments,options.topology??{})})):[];
   const seed={paths:byType.reduce((s,t)=>s+t.paths,0),cycles:byType.reduce((s,t)=>s+t.cycles,0),junctions:byType.reduce((s,t)=>s+t.junctions,0),components:byType.reduce((s,t)=>s+t.components,0),links:byType.reduce((s,t)=>s+t.links,0),knots:null,closed:byType.reduce((s,t)=>s+t.closed,0),byType,scope:retained?'Retained polygonal seed graphs only. No limit Betti numbers; no generic knot classifier.':'Display seed is irrelevant to a replacement attractor and is excluded from every descriptor feature and equality key.'};
@@ -80,7 +98,7 @@ export function evaluateMiningConfig(config,options={}){
   const descriptorValidity=descriptor.map(()=>true);for(const i of [2,3,5])descriptorValidity[i]=retained;descriptorValidity[4]=linkComplete;for(let i=14;i<19;i++)descriptorValidity[i]=geometry.valid&&centers.valid&&!finite.stats.truncated;descriptorValidity[19]=rootComplete;
   const {classes,originalTypeCount,quotientTypeCount,mergedTypeCount}=canonical.model;
   return {id:config.id,name:config.name,family:config.family,experiment:config.experiment,parameters:config.parameters,config,descriptor,descriptorValidity,miningDescriptorVersion:MINING_DESCRIPTOR_VERSION,
-    metrics:{analysis,generation:finite.stats,grammar,declaredGrammar:grammar,seed,geometry,quotient:{classes,originalTypeCount,quotientTypeCount,mergedTypeCount,method:'Canonical geometric segment equations; replacement display seeds ignored; numerical bisimulation at 1e-9',scope:canonical.normalization.scope},normalization:canonical.normalization,featureValidity:descriptorValidity,meanContraction:mean(scales),scaleVariation:sd(scales),anisotropy,reflectionFraction:reflection,rootLinking:rootEvidence?.linking.pairs??[],rootLinkedPairs:rootLinks,rootLinkingEvidence:rootEvidence,rootLinkingScope:retained?'Selected disjoint cycles in the union of actual initial seed placements. Includes cross-component/root pairs; no higher-order or cross-scale linking classification.':'Replacement display scaffolds are excluded from linking scores.',linking:{complete:linkComplete,observedLinkedPairs:seed.links,status:retained?(linkComplete?'complete for selected seed-cycle checks':'unknown or incomplete'):'not a replacement-attractor seed invariant'},graphSignature:{value:JSON.stringify(grammar.outDegrees.slice().sort((a,b)=>a-b)),exact:false,method:'Degree summary; equality key uses full normalized equations'}},
-    rankings:{topologicalComplexity:retained?seed.cycles+2*seed.junctions+3*seed.links:0,geometricComplexity:geometry.radialSpread??0,symmetry:null,structuralNovelty:0,visualDistinctiveness:0},noveltyScore:0,
+    metrics:{...(loom?{loom}:{}),analysis,generation:finite.stats,grammar,declaredGrammar:grammar,seed,geometry,quotient:{classes,originalTypeCount,quotientTypeCount,mergedTypeCount,method:'Canonical geometric segment equations; replacement display seeds ignored; numerical bisimulation at 1e-9',scope:canonical.normalization.scope},normalization:canonical.normalization,featureValidity:descriptorValidity,meanContraction:mean(scales),scaleVariation:sd(scales),anisotropy,reflectionFraction:reflection,rootLinking:rootEvidence?.linking.pairs??[],rootLinkedPairs:rootLinks,rootLinkingEvidence:rootEvidence,rootLinkingScope:retained?'Selected disjoint cycles in the union of actual initial seed placements. Includes cross-component/root pairs; no higher-order or cross-scale linking classification.':'Replacement display scaffolds are excluded from linking scores.',linking:{complete:linkComplete,observedLinkedPairs:seed.links,status:retained?(linkComplete?'complete for selected seed-cycle checks':'unknown or incomplete'):'not a replacement-attractor seed invariant'},graphSignature:{value:JSON.stringify(grammar.outDegrees.slice().sort((a,b)=>a-b)),exact:false,method:'Degree summary; equality key uses full normalized equations'}},
+    rankings:{topologicalComplexity:loom?loom.stages[0].cycles:retained?seed.cycles+2*seed.junctions+3*seed.links:0,geometricComplexity:geometry.radialSpread??0,symmetry:null,structuralNovelty:0,visualDistinctiveness:0},noveltyScore:0,
     novelty:{classification:'Unverified exploration within explicit finite equations',confidence:'low',historicalNoveltyProven:false,description:'Distances compare versioned rule, retained-seed and finite-measure features. They do not establish historical novelty or limit topology.'},notes:[...(Array.isArray(config.notes)?config.notes:[]),'Unknown features are masked out of descriptor distances; a zero placeholder is not zero-linking evidence.'],evidence:{contraction:analysis.contractive?'numerically checked sufficient contraction bound':'not certified',finiteGeometry:finite.stats.sampling,limitTopology:'unresolved by this evaluator',historicalNovelty:'unverified'}};
 }

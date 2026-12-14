@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import {drawLoom,loomCamera} from './mine/loom-viewer.js';
 
 export const palette = ['#f0bf75', '#7ee3ce', '#809dfa', '#ce9be5', '#ee9a8c', '#b6d587', '#91cbeb'];
 export class LoopViewer {
@@ -23,12 +24,29 @@ export class LoopViewer {
     this.group = new THREE.Group(); this.scene.add(this.group);
     this.axes = new THREE.AxesHelper(1.5); this.axes.visible=false; this.scene.add(this.axes);
     this.resizeObserver = new ResizeObserver(()=>this.resize()); this.resizeObserver.observe(container);
-    this.renderer.setAnimationLoop(()=>{this.controls.update();this.renderer.render(this.scene,this.camera);});
+    // The largest loom contains hundreds of thousands of segments. Leave
+    // its preserved frame in place once damping settles, including while
+    // the user is browsing other finds.
+    this.controls.addEventListener('change',()=>{this.needsFrame=true;});
+    this.renderer.domElement.addEventListener('webglcontextrestored',()=>{this.needsFrame=true;});
+    this.renderLoop=()=>{
+      this.controls.update();
+      if(this.curves?.kind==='loom-instances'){
+        if(!this.needsFrame)return;
+        this.camera.near=Math.max(1e-8,this.camera.position.distanceTo(this.controls.target)*.001);
+        this.camera.far=Math.max(100,this.camera.near*2000);
+        this.camera.updateProjectionMatrix();
+        this.needsFrame=false;
+      }
+      this.renderer.render(this.scene,this.camera);
+    };
+    this.renderer.setAnimationLoop(this.renderLoop);
   }
-  resize(){const w=this.container.clientWidth,h=this.container.clientHeight;if(!w||!h)return;this.renderer.setSize(w,h);this.camera.aspect=w/h;this.camera.updateProjectionMatrix();}
-  clear(){for(const child of [...this.group.children]){child.geometry?.dispose();if(Array.isArray(child.material))child.material.forEach(m=>m.dispose());else child.material?.dispose();this.group.remove(child);}}
+  resize(){const w=this.container.clientWidth,h=this.container.clientHeight;if(!w||!h)return;this.renderer.setSize(w,h);this.camera.aspect=w/h;this.camera.updateProjectionMatrix();this.needsFrame=true;}
+  clear(){for(const child of [...this.group.children]){if(child.isInstancedMesh)child.dispose();child.geometry?.dispose();if(Array.isArray(child.material))child.material.forEach(m=>m.dispose());else child.material?.dispose();this.group.remove(child);}}
   setCurves(curves, {mode='solid', colorBy='generation', thickness=.012, components=null, paths=null}={}) {
-    this.clear(); this.curves=curves;
+    this.clear(); this.curves=curves; this.needsFrame=true;
+    if(curves.kind==='loom-instances')return drawLoom(this,curves,{mode,colorBy,thickness,components},palette);
     const componentIds=[...new Set(curves.map(c=>c.component))];
     const buckets = new Map();
     const visible=curves.filter(c=>(!components||components.has(c.component))&&(!paths||paths.has(`${c.component}:${c.pathIndex}`)));
@@ -56,6 +74,20 @@ export class LoopViewer {
     return {visibleCurves:visible.length};
   }
   fit(view='iso'){
+    if(this.curves?.kind==='loom-instances'){
+      this.resize();
+      const frame=loomCamera(this.curves,view,this.camera.aspect,this.camera.fov,this.camera.aspect<.8);
+      // Rotate the entire display frame to keep OrbitControls' vertical
+      // axis unchanged, even when switching to or from a portrait journey.
+      this.loomFrameRotation=frame.frameRotation;
+      for(const mesh of this.group.children)mesh.rotation.z=frame.frameRotation;
+      const z=new THREE.Vector3(0,0,1);
+      this.camera.position.fromArray(frame.position).applyAxisAngle(z,frame.frameRotation);
+      this.camera.near=frame.distance*.001;this.camera.far=100;this.camera.updateProjectionMatrix();
+      this.controls.target.fromArray(frame.target).applyAxisAngle(z,frame.frameRotation);this.controls.update();
+      this.axes.position.copy(this.controls.target);this.axes.scale.setScalar(this.radius*.65);
+      return;
+    }
     const c=this.center||new THREE.Vector3(),r=this.radius||2;
     const directions={iso:[1,.72,1.25],front:[0,0,1],top:[0,1,.001],side:[1,0,0]};
     const d=new THREE.Vector3(...(directions[view]||directions.iso)).normalize();
@@ -63,11 +95,16 @@ export class LoopViewer {
     this.camera.position.copy(c).addScaledVector(d,fit);this.controls.target.copy(c);this.camera.near=Math.max(.0001,r/10000);this.camera.far=Math.max(100,r*1000);this.camera.updateProjectionMatrix();this.controls.update();
     this.axes.position.copy(c);this.axes.scale.setScalar(r*.65);
   }
-  exportImage(filename='loop-lab.png',width=3200){
+  exportImage(filename='loop-lab.png',longEdge=3200){
     const old=new THREE.Vector2();this.renderer.getSize(old);const ratio=this.renderer.getPixelRatio();
-    const height=Math.round(width/this.camera.aspect);this.renderer.setPixelRatio(1);this.renderer.setSize(width,height,false);this.renderer.setClearColor(0x0c1216,1);this.renderer.render(this.scene,this.camera);
-    this.renderer.domElement.toBlob(blob=>{if(blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}},'image/png');
-    this.renderer.setPixelRatio(ratio);this.renderer.setSize(old.x,old.y,false);this.renderer.setClearColor(0x0c1216,0);
+    const colour=this.renderer.getClearColor(new THREE.Color()),alpha=this.renderer.getClearAlpha();
+    const width=Math.round(longEdge*Math.min(1,this.camera.aspect)),height=Math.round(longEdge/Math.max(1,this.camera.aspect));
+    try{
+      this.renderer.setPixelRatio(1);this.renderer.setSize(width,height,false);this.renderer.setClearColor(0x0c1216,1);this.renderer.render(this.scene,this.camera);
+      this.renderer.domElement.toBlob(blob=>{if(blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}},'image/png');
+    }finally{
+      this.renderer.setPixelRatio(ratio);this.renderer.setSize(old.x,old.y,false);this.renderer.setClearColor(colour,alpha);this.needsFrame=true;
+    }
   }
 }
 

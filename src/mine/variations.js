@@ -1,10 +1,12 @@
 import {analyzeConfig,validateConfig} from '../engine/index.js';
 import {validateScaffold,portSimilarity} from '../engine/scaffold.js';
-import {IDENTITY,determinant,matMul,rotation} from '../engine/math.js';
+import {IDENTITY,determinant,matMul,rotation,applyAffine} from '../engine/math.js';
 import {invalidateSourceClaims} from './provenance.js';
 import {sampleAttractor} from './sculpture.js';
 import {completePreview} from './complete-preview.js';
 import {verifyFamilySymmetry,verifyPortConnections} from '../families/symmetry.js';
+import {loomModel} from './loom-preview.js';
+import {loomFacts} from '../families/hopf-loom.js';
 
 export function varyConfig(source,{twist=0,scale=1,spacing=1}={}){
   if(![twist,scale,spacing].every(Number.isFinite)||scale<=0||spacing<0)throw new Error('Variation values must be finite and scales positive.');
@@ -44,6 +46,14 @@ export function varyConfig(source,{twist=0,scale=1,spacing=1}={}){
 }
 
 export function tagsFor(config){
+  const loom=loomFacts(config);
+  if(loom){
+    const tags=['Hopf Loom',...new Set(loom.stages.map(s=>s.name)),'linked loops','loops','spatial graphs'];
+    if(loom.stages.length===2)tags.push('Alternating','mutual recursion');
+    if(loom.stages.some(s=>s.metrics.brunnianWitness))tags.push('Brunnian triple');
+    if(loom.order>1)tags.push('rotational symmetry','C'+loom.order+' symmetry');
+    return tags;
+  }
   const kinds=seed=>seed.type==='group'?seed.seeds.flatMap(kinds):[seed.type??'circle'];
   const types=new Set(config.components.flatMap(c=>kinds(c.seed)));
   const tags=[];
@@ -64,6 +74,8 @@ export function tagsFor(config){
 // Small numerical projection for cards. The interactive viewer remains the
 // authoritative view; this drawing makes no claim about crossings or links.
 export function previewDataURL(config){
+  const model=loomModel(config);
+  if(model)return loomCard(model);
   if(config.presentation?.kind==='sculpture')return sculpturePreview(config);
   const {curves}=completePreview(config,{depth:1,generations:'all',samples:24,maxCurves:600,maxPoints:16000,maxNodes:2000});
   const project=p=>[(p[0]-.65*p[2]),.5*p[0]-.95*p[1]+.55*p[2]];
@@ -72,6 +84,39 @@ export function previewDataURL(config){
   const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
   const scale=190/Math.max(maxX-minX,maxY-minY,.01),cx=(minX+maxX)/2,cy=(minY+maxY)/2;
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220"><g fill="none" stroke-width="1.1" opacity=".85">${projected.map(c=>`<path stroke="${c.generation?'#9ebda9':'#e7c88c'}" d="${c.points.map((p,i)=>`${i?'L':'M'}${(150+(p[0]-cx)*scale).toFixed(2)},${(110+(p[1]-cy)*scale).toFixed(2)}`).join(' ')}${c.closed?'Z':''}"/>`).join('')}</g></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+
+// All depth-two segments from the recipe, with cool transverse edges and a
+// quieter spine. Batch by hue and depth so even 90² edges need only 24 paths.
+function loomCard({stages}){
+  const first=stages[0],child=stages.at(-1);
+  const xy=[],groups=[];
+  let x0=Infinity,y0=Infinity,z0=Infinity,x1=-Infinity,y1=-Infinity,z1=-Infinity;
+  const c=Math.cos(-.56),s=Math.sin(-.56),u=Math.sin(.61),v=Math.cos(.61);
+  for(const [i,map] of first.rules.entries()){
+    const [a,b]=first.edges[i];
+    const group=!a[1]&&!a[2]&&!b[1]&&!b[2]?0:a[0]!==b[0]?1:2;
+    for(const edge of child.edges){
+      groups.push(group);
+      for(const p of edge){
+        const [x,y,z]=applyAffine(map,p),X=x*c-y*s,Y=(x*s+y*c)*u-z*v,Z=(x*s+y*c)*v+z*u;
+        xy.push(X,Y,Z);
+        x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y);z0=Math.min(z0,Z);z1=Math.max(z1,Z);
+      }
+    }
+  }
+  const scale=Math.min(2640/(x1-x0),1870/(y1-y0)),cx=(x1+x0)/2,cy=(y1+y0)/2;
+  const paths=Array(24).fill('');
+  for(let i=0;i<groups.length;i++){
+    const j=i*6;
+    const band=Math.min(7,Math.floor(4*(xy[j+2]+xy[j+5]-2*z0)/(z1-z0)));
+    const x=k=>Math.round(1500+(xy[k]-cx)*scale),y=k=>Math.round(1100+(xy[k+1]-cy)*scale);
+    paths[3*band+groups[i]]+='M'+x(j)+','+y(j)+'L'+x(j+3)+','+y(j+3);
+  }
+  const colours=['#b2bdac','#f4c67c','#8bdbce'],width=Math.min(14,8.6*Math.sqrt(3000/groups.length));
+  const art=paths.map((d,i)=>d?'<path d="'+d+'" opacity="'+((.48+.074*Math.floor(i/3))*(i%3===0?.72:1)).toFixed(2)+'" stroke="'+colours[i%3]+'"/>':'').join('');
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3000 2200"><g fill="none" stroke-linecap="round" stroke-width="'+width.toFixed(1)+'">'+art+'</g></svg>';
   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 }
 

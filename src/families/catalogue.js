@@ -1,4 +1,5 @@
 /** Versioned visual family registry. V1 recipes are never silently migrated. */
+import {LOOM_ID,LOOM_VERSION,createLoom,loomOf} from './hopf-loom.js';
 import {IDENTITY} from '../engine/math.js';
 import {families as legacyFamilies,createFamily as legacyCreate,familyOf as legacyOf,familyEntries as legacyEntries} from './legacy.js';
 import {compileSymmetricFamily} from './orbit-compiler.js';
@@ -31,6 +32,7 @@ function hash(v){let h=2166136261;for(const ch of stable(v)){h^=ch.charCodeAt(0)
 function geometryKey(c){return stable({mode:c.constructionMode??c.mode??'replacement',components:c.components.map(x=>({id:x.id,seed:x.seed})),rules:c.rules.map(r=>({from:r.from,to:r.to,matrix:r.matrix??IDENTITY,translation:r.translation??[0,0,0]})),initial:(c.initial??c.components.map(x=>({type:x.id}))).map(r=>({type:r.type,matrix:r.matrix??IDENTITY,translation:r.translation??[0,0,0]}))});}
 /** Default v2; explicit {version:'v1'} reproduces the original compiler byte for byte. */
 export function createFamily(id,input={},options={}){
+ if(id===LOOM_ID&&(!options.version||options.version==='v4'))return createLoom(input);
  if(options.version==='v3'||!options.version&&constructionFamilies.some(f=>f.id===id))return createConstruction(id,input,options);
  if(options.version==='v1')return legacyCreate(id,input);if(options.version&&options.version!=='v2')throw new Error(`Unknown family version: ${options.version}`);
  return compileFamily(id,input,true);
@@ -54,6 +56,7 @@ function compileFamily(id,input,verify){
 }
 /** Verify mathematical definition, not a mutable label. Display and lineage fields may change. */
 export function familyOf(config){
+ if(config?.design?.schema===LOOM_VERSION)return loomOf(config);
  if(config?.design?.schema==='fractal-family-v3')return constructionOf(config);
  try{if(config?.design?.schema==='fractal-family-v1'){const f=legacyOf(config);return f?{...f,version:'v1'}:null;}
   if(config?.design?.schema!=='fractal-family-v2')return null;const family=families.find(f=>f.id===config.design.familyId);if(!family)return null;
