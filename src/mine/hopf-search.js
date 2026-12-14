@@ -1,3 +1,4 @@
+import {layoutInfo} from '../families/hopf-geometry.js';
 import {createLoom,loomFacts,layouts,patterns} from '../families/hopf-loom.js';
 import {graphFeatures,graphVector} from '../families/hopf-metrics.js';
 
@@ -56,7 +57,7 @@ const pick=(list,rng)=>list[Math.floor(rng()*list.length)];
 export function mutateLoom(original,rng,id,parentId,ruleMode,symmetryMode){
   const before=original.design.parameters,p={...before};
   const exploring=ruleMode==='explore';
-  const balanced=id=>id==='none'||layouts.find(l=>l.id===id).order>1;
+  const balanced=id=>id==='none'||layoutInfo(id).order>1;
   const canGuide=exploring||balanced(p.layout)&&balanced(p.alternate);
   const guide=symmetryMode==='strict'||(symmetryMode==='prefer'&&canGuide&&rng()<.9);
   const branch=guide?'symmetry-preserving':symmetryMode==='prefer'&&canGuide?'deliberate-unrestricted':'unrestricted';

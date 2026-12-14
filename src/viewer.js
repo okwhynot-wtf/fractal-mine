@@ -44,7 +44,7 @@ export class LoopViewer {
   }
   resize(){const w=this.container.clientWidth,h=this.container.clientHeight;if(!w||!h)return;this.renderer.setSize(w,h);this.camera.aspect=w/h;this.camera.updateProjectionMatrix();this.needsFrame=true;}
   clear(){for(const child of [...this.group.children]){if(child.isInstancedMesh)child.dispose();child.geometry?.dispose();if(Array.isArray(child.material))child.material.forEach(m=>m.dispose());else child.material?.dispose();this.group.remove(child);}}
-  setCurves(curves, {mode='solid', colorBy='generation', thickness=.012, components=null, paths=null}={}) {
+  setCurves(curves, {mode='solid', colorBy='generation', thickness=.012, components=null, paths=null, colours=palette}={}) {
     this.clear(); this.curves=curves; this.needsFrame=true;
     if(curves.kind==='loom-instances')return drawLoom(this,curves,{mode,colorBy,thickness,components},palette);
     const componentIds=[...new Set(curves.map(c=>c.component))];
@@ -58,7 +58,7 @@ export class LoopViewer {
     }
     if(!box.isEmpty()){this.bounds=box;this.center=box.getCenter(new THREE.Vector3());let radius=0;for(const c of visible)for(const p of c.points)radius=Math.max(radius,Math.hypot(p[0]-this.center.x,p[1]-this.center.y,p[2]-this.center.z));this.radius=Math.max(.1,radius);}
     for(const [key,group] of buckets){
-      const color=palette[((Number(key)%palette.length)+palette.length)%palette.length];
+      const color=colours[((Number(key)%colours.length)+colours.length)%colours.length];
       if(mode==='solid'){
         const positions=[],normals=[],indices=[];
         for(const curve of group)appendTube(curve,thickness*(curve.worldScale??Math.pow(.5,curve.generation)),positions,normals,indices);

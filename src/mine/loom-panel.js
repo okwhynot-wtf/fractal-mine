@@ -1,6 +1,8 @@
 import {bottleneckTrace} from '../families/loom-bottlenecks.js';
 import {loomModel,bridgePreview} from './loom-preview.js';
-import {makeGraph} from '../families/hopf-geometry.js';
+import {ringColours,linkMap} from './link-map.js';
+import {latticeCode,describeLinks} from '../families/loom-lattice.js';
+import {makeGraph,findLoomTriple} from '../families/hopf-geometry.js';
 import {loomFacts} from '../families/hopf-loom.js';
 
 const $=s=>document.querySelector(s);
@@ -33,7 +35,7 @@ export function wireLoom({getViewer,stop,render,flush,safe}){
     <button data-depth="1">1 · Layout</button><button data-depth="2">2 · Copies</button><button data-depth="3">3 · Detail</button>
   </div><button id="trace-loom" aria-pressed="false">Isolate links</button><button id="loom-bridges" aria-pressed="false">Bottlenecks</button><span class="small" id="loom-hint"></span></div>
   <div id="bridge-study" hidden><div id="bridge-bands" aria-hidden="true"></div><p class="small" role="status"></p></div>
-  <div id="loom-isolation" hidden><div class="loom-row"><select id="loom-mark" aria-label="Loops to isolate"></select><div id="loom-legend"></div></div><p class="small" id="loom-insight"></p></div>`;
+  <div id="loom-isolation" hidden><div id="loom-network" hidden></div><div class="loom-row"><select id="loom-mark" aria-label="Loops to isolate"></select><div id="loom-legend"></div></div><p class="small" id="loom-insight"></p></div>`;
   let active=false,marks=[],facts=null,model=null;
   const bridges=$('#loom-bridges'),study=$('#bridge-study');
   const mark=$('#loom-mark'),trace=$('#trace-loom'),legend=$('#loom-legend');
@@ -74,21 +76,29 @@ export function wireLoom({getViewer,stop,render,flush,safe}){
     stop();showBridges(Math.max(1,+$('#depth').value),true);
   });
   function draw(fit){
-    const {paths,span,triple}=marks[+mark.value];
+    const {paths,span,triple,network}=marks[+mark.value];
+    const visible=i=>legend.children[i].getAttribute('aria-pressed')==='true';
     const loops=paths.map((path,i)=>({points:mapped(path,span),component:'links',generation:i,closed:true,worldScale:1/span}))
-      .filter((_,i)=>legend.children[i].getAttribute('aria-pressed')==='true');
+      .filter((_,i)=>visible(i));
     if(!loops.length)return;
     const viewer=getViewer();
-    viewer.setCurves(loops,{mode:'solid',colorBy:'generation',thickness:.068});
+    viewer.setCurves(loops,{mode:'solid',colorBy:'generation',thickness:.068,colours:ringColours});
     if(fit)viewer.fit($('#viewpoint').value);
     $('#stage-readout').textContent=loops.length+' OF '+paths.length+' LOOPS';
     $('#stage-mode').textContent='LINK STUDY / DRAG TO ORBIT';
     $('#loom-insight').textContent=triple?'Hide any one frame. The other two can separate. All three together are interlocked.':'Toggle a colour to follow one loop. The spine and other connections are hidden.';
+    const diagram=$('#loom-network');
+    diagram.hidden=!network;
+    if(network){
+      const count=network.pairs.filter(([i,j])=>visible(i)&&visible(j)).length;
+      diagram.innerHTML=linkMap(paths.length,network.pairs,visible);
+      $('#loom-insight').textContent=count+' of '+network.pairs.length+' linked pairs visible. Each dot is a frame. Lines join linked pairs. '+(network.disjoint?'The frames are disjoint.':'Some other frames touch or share edges.');
+    }
     $('#journey-status').textContent='Isolated generator loops. Playing a journey restores the full network.';
   }
   function isolate(){
     const {paths}=marks[+mark.value];
-    legend.innerHTML=paths.map((_,i)=>`<button aria-pressed="true">${labels[i]??'Loop '+(i+1)}</button>`).join('');
+    legend.innerHTML=paths.map((_,i)=>`<button style="--ring:${ringColours[i]}" aria-label="Frame ${i+1} ${labels[i]??''}" aria-pressed="true">${paths.length>5?i+1:labels[i]}</button>`).join('');
     for(const b of legend.children)b.onclick=()=>{
       if(b.getAttribute('aria-pressed')==='true'&&legend.querySelectorAll('[aria-pressed=true]').length===1)return;
       b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');draw(false);
@@ -120,15 +130,18 @@ export function wireLoom({getViewer,stop,render,flush,safe}){
     const back=$('[data-family-control="returnRoll"]');
     if(back)back.closest('label').hidden=p.alternate==='none';
     for(const s of facts.stages){
-      const {loops,pairs}=makeGraph(s.id,s.span);
-      const add=(title,paths,triple=false)=>marks.push({title:s.name+' · '+title,paths,span:s.span,triple});
-      if(s.metrics.brunnianWitness)add('Three-way link',loops.slice(0,3),true);
-      if(s.id==='chain'||s.id==='crown'||s.id==='twin')add('All linked loops',loops);
+      const graph=makeGraph(s.id,s.span),{loops,pairs}=graph;
+      const add=(title,paths,triple=false,network=null)=>marks.push({title:s.name+' · '+title,paths,span:s.span,triple,network});
+      if(s.metrics.brunnianWitness)add('Three-way link',findLoomTriple(graph),true);
+      if(latticeCode(s.id)||s.id==='chain'||s.id==='crown'||s.id==='twin'){
+        const {disjoint}=describeLinks(graph);
+        add('All marked frames',loops,false,{pairs,disjoint});
+      }
       pairs.forEach(([i,j],k)=>add('Linked pair '+(k+1),[loops[i],loops[j]]));
     }
     mark.replaceChildren(...marks.map((m,i)=>new Option(m.title,String(i))));
     $('#loom-hint').textContent=facts.stages.some(s=>s.metrics.brunnianWitness)?'Isolate the three-way link and hide a frame.':
-      facts.stages.map(s=>s.span+'×').join(' then ')+' closer per step · D '+facts.dimension.toFixed(3);
+      (latticeCode(p.layout)?'Isolate links to see the frame map · ':facts.stages.map(s=>s.span+'×').join(' then ')+' closer per step · ')+'D '+facts.dimension.toFixed(3);
     $('#loom-png').onclick=()=>getViewer().exportImage('hopf-loom.png');
     syncDepth();
   }

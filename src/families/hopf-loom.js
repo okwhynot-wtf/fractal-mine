@@ -1,12 +1,16 @@
 /** Hopf Loom. The maps encode the generator and the level-zero drawing is
  * the port interval, so level 1 is the graph. Both stages use a common cone. */
 import {matMul,rotation} from '../engine/math.js';
-import {makeGraph,layouts} from './hopf-geometry.js';
+import {latticeCode} from './loom-lattice.js';
+import selection from './loom-selection.json' with {type:'json'};
+import {makeGraph,layouts,layoutInfo} from './hopf-geometry.js';
 import {measureGraph} from './hopf-metrics.js';
 
 export {layouts};
 export const LOOM_ID='hopf-loom', LOOM_VERSION='fractal-family-v4';
-const options=layouts.map(({id:value,name:label})=>({value,label}));
+// The original twelve are frozen for v4 replay and the numbered sweep.
+const options=layouts.map(({id:value,name:label})=>({value,label}))
+  .concat(selection.picks.map(({layout:value,name:label})=>({value,label})));
 export const patterns=[
   {value:'uniform',label:'Same turn everywhere'},
   {value:'counter',label:'Spine against loops'},
@@ -26,7 +30,7 @@ export const loomFamily={
   description:'Linked loops hide inside every strand. Turn the copies, lengthen the spine or alternate two layouts.',
   controls,defaults:Object.fromEntries(controls.map(c=>[c.key,c.default]))
 };
-const choice=id=>layouts.find(l=>l.id===id);
+const choice=layoutInfo;
 const mod=(x,n)=>((x%n)+n)%n;
 const pretty=p=>choice(p.layout).name+(p.alternate==='none'?'':' → '+choice(p.alternate).name);
 const data=new Map();
@@ -36,6 +40,7 @@ function stage(id,extension){
     const layout=choice(id),span=layout.minSpan+extension;
     const graph=makeGraph(id,span);
     if(graph.beta!==.9||graph.order!==layout.order||graph.edges.length>96||!graph.pairs.length)throw new Error('Invalid Hopf Loom layout');
+    if(data.size>=300)data.delete(data.keys().next().value);
     data.set(key,{layout,span,graph,metrics:measureGraph(graph)});
   }
   return data.get(key);
@@ -46,7 +51,8 @@ function normalize(input){
   for(const c of controls){
     let value=input[c.key]??c.default;
     if(c.type==='select'){
-      if(!c.options.some(o=>o.value===value))throw new Error('Unknown '+c.label+' option');
+      if((c.key==='layout'||c.key==='alternate')&&latticeCode(value))choice(value);
+      else if(!c.options.some(o=>o.value===value))throw new Error('Unknown '+c.label+' option');
     }else{
       value=Number(value);
       if(!Number.isFinite(value))throw new Error(c.label+' must be finite');
@@ -114,7 +120,12 @@ function matched(c){
 }
 export function loomOf(c){
   const built=matched(c);
-  return built?{...loomFamily,parameters:built.config.design.parameters}:null;
+  if(!built)return null;
+  const extra=built.steps.map(s=>s.layout).filter(l=>!options.some(o=>o.value===l.id));
+  const additions=[...new Set(extra.map(l=>l.id))].map(value=>({value,label:choice(value).name}));
+  const fields=additions.length?controls.map(c=>c.key==='layout'||c.key==='alternate'
+    ?{...c,options:c.options.concat(additions)}:c):controls;
+  return {...loomFamily,controls:fields,parameters:built.config.design.parameters};
 }
 const gcd=(a,b)=>b?gcd(b,a%b):a;
 

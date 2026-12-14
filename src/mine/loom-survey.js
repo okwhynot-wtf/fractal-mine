@@ -1,3 +1,4 @@
+import {matchingGraphs,graphEntry} from '../families/loom-atlas.js';
 import {layouts,patterns} from '../families/hopf-loom.js';
 import {gridRolls} from '../families/loom-grid.js';
 import {sweepRows,trialEntry} from '../families/hopf-catalogue.js';
@@ -9,16 +10,32 @@ export function matchingTrials({layout,alternate,pattern,roll,extension}){
 }
 
 export function setupSweep(node,refresh){
-  const size=12;
-  let offset=0;
   const layoutOptions=layouts.map(l=>[l.id,l.name]);
-  const control=(key,label,options)=>`<label>${label}<select name="${key}"><option value="">Any</option>${options.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></label>`;
-  node.innerHTML=[
+  return pager(node,refresh,matchingTrials,p=>trialEntry(p.trial),[
     control('layout','First layout',layoutOptions),
     control('alternate','Next layout',[['none','Repeat first'],['pair','Any other layout'],...layoutOptions]),
     control('pattern','Roll pattern',patterns.map(p=>[p.value,p.label])),
     control('roll','Child roll',gridRolls.map(r=>[r,r+'°'])),
     control('extension','Extend spine',Array.from({length:9},(_,i)=>[2*i,'+'+2*i])),
+  ]);
+}
+
+export function setupAtlas(node,refresh,getRows){
+  return pager(node,refresh,q=>matchingGraphs(getRows(),q),graphEntry,[
+    control('order','Rotation',[[4,'Quarter turn'],[2,'Half turn'],[1,'Free layout']]),
+    control('kind','Link pattern',['Linked pair','Pairs','Chain','Hub','Link cycle','Web','Clusters'].map(x=>[x,x])),
+    control('maps','Size and scale',[['small','Up to 36 maps'],['simple','28 maps · span 8'],['sixty','60 maps · span 8'],['over','Dimension above 2']]),
+    control('contact','Frame contact',[['separate','Separate frames'],['shared','Shared vertices']]),
+    control('sort','Sort by',[['small','Fewest maps'],['distance','Furthest from originals'],['links','Most linked pairs'],['cycles','Most cycles'],['dimension','Highest dimension'],['trial','Trial number']],'Mixed')
+  ]);
+}
+function control(key,label,options,empty='Any'){
+  return `<label>${label}<select name="${key}"><option value="">${empty}</option>${options.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></label>`;
+}
+function pager(node,refresh,match,entry,controls){
+  const size=12;
+  let offset=0;
+  node.innerHTML=[...controls,
     '<button type="reset">Clear filters</button><div class="sweep-pager"><button type="button" data-prev>← Previous</button><span class="small" role="status"></span><button type="button" data-next>Next →</button></div>'
   ].join('');
   const back=node.querySelector('[data-prev]'),next=node.querySelector('[data-next]'),count=node.querySelector('[role=status]');
@@ -42,7 +59,7 @@ export function setupSweep(node,refresh){
   return (visible)=>{
     footer.hidden=!visible;
     if(!visible)return null;
-    const rows=matchingTrials(Object.fromEntries(new FormData(node))),total=rows.length;
+    const rows=match(Object.fromEntries(new FormData(node))),total=rows.length;
     if(offset>=total||offset<0)offset=0;
     back.disabled=offset===0;
     next.disabled=offset+size>=total;
@@ -51,6 +68,6 @@ export function setupSweep(node,refresh){
     footer.querySelector('[data-prev]').disabled=back.disabled;
     footer.querySelector('[data-next]').disabled=next.disabled;
     footer.querySelector('span').textContent=count.textContent;
-    return {total,entries:rows.slice(offset,offset+size).map(p=>trialEntry(p.trial))};
+    return {total,entries:rows.slice(offset,offset+size).map(entry)};
   };
 }

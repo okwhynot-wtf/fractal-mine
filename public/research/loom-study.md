@@ -53,7 +53,7 @@ If b intervals are compulsory, the resulting set therefore has dimension log(b) 
 
 Twelve layouts, four turn patterns, eight roll angles and nine even extensions give 3,456 single-layout trials. All 132 ordered pairs of different layouts with the same patterns and angles, extensions 0 and 8, and return angle 45° minus the first angle give 8,448 alternating trials.
 
-Of 11,904 trials, 426 repeated an earlier layout and turn sequence after reducing angles by the shared rotation symmetry. The **Full sweep** retains 3,078 single and 8,400 alternating recipes. Of those, 1,065 carry a fourfold action and 2,319 a twofold action in the construction. Other equivalences and extra symmetries can remain. The grid is a finite sample of the family.
+Of 11,904 trials, 426 repeated an earlier layout and turn sequence after reducing angles by the shared rotation symmetry. The **Roll sweep** retains 3,078 single and 8,400 alternating recipes. Of those, 1,065 carry a fourfold action and 2,319 a twofold action in the construction. Other equivalences and extra symmetries can remain. The grid is a finite sample of the family.
 
 The first thirteen picks introduce all layouts and both reference controls. The remaining seven use farthest-first selection among nonzero-roll pairs with unextended spines. Each layout gets at most one turn in each role in those seven. The distance compares wiring, division of current, loop partners, a particular three-way link and the distribution of child turns. The first and second stages count for 60% and 40%. Mining uses a related nearest-neighbour score against the evolving archive. A low score cannot prove equivalence. Historical novelty remains open.
 

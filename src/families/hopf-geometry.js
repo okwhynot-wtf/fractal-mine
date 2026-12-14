@@ -6,6 +6,9 @@
  */
 import { IDENTITY, matMul, matVec, transpose } from '../engine/math.js';
 
+import {latticeCode,latticeParts,describeLinks} from './loom-lattice.js';
+import selection from './loom-selection.json' with {type:'json'};
+
 const T = [1,0,0, 0,0,-1, 0,1,0];
 const turns = [IDENTITY, T, matMul(T,T), transpose(T)];
 const frames = [IDENTITY, [0,-1,0, 1,0,0, 0,0,1], [0,0,-1, 0,1,0, 1,0,0]];
@@ -74,8 +77,9 @@ for(const loop of triple) subdivide([...loop,loop[0]],witness);
 const stencils = [[0,1,2],[1,2,0],[2,0,1],[0,2,1],[2,1,0],[1,0,2]].map(axes =>
   [...witness.values()].map(edge => edge.map(([x,y,z]) => axes.map(i => [x+3,y+1,z][i]))));
 
-export function hasLoomTriple({edges}) {
-  if(edges.length<witness.size) return false;
+export function hasLoomTriple(graph){return !!findLoomTriple(graph);}
+export function findLoomTriple({edges}) {
+  if(edges.length<witness.size)return null;
   const keys = new Set(edges.map(({a,b}) => key(a,b)));
   for(let {a,b} of edges) {
     if(compare(a,b)>0) [a,b]=[b,a];
@@ -83,16 +87,30 @@ export function hasLoomTriple({edges}) {
     const axis = coordinate(a,b);
     // The first stencil edge starts at the anchor and follows the long side.
     for(const shape of stencils) if(shape[0][1][axis]===1 &&
-        shape.every(([p,q]) => keys.has(key(move(p),move(q))))) return true;
+        shape.every(([p,q]) => keys.has(key(move(p),move(q))))){
+      // Reconstruct the actual three rectangles from the matched stencil.
+      // A generated layout may number its own marked loops differently.
+      let start=0;
+      return [16,12,12].map(size=>{
+        const path=shape.slice(start,start+size).flatMap(edge=>edge.map(move));
+        start+=size;
+        const lo=[0,1,2].map(i=>Math.min(...path.map(p=>p[i])));
+        const hi=[0,1,2].map(i=>Math.max(...path.map(p=>p[i])));
+        const corners=[lo,lo.slice(),hi,hi.slice()];
+        const axis=coordinate(lo,hi);
+        corners[1][axis]=hi[axis];corners[3][axis]=lo[axis];
+        return [...corners,lo];
+      });
+    }
   }
-  return false;
+  return null;
 }
 
 // Intersect the two filled rectangles along the line common to their planes.
 // Both planes must cut through the open interior of the opposite rectangle.
 // Strictly interleaved intervals on this line then give one transverse piercing
 // in each disk and no boundary contact. These tests are integer comparisons.
-function linkedPairs(loops) {
+export function linkedPairs(loops) {
   const bounds = loops.map(points => {
     const intervals = [0,1,2].map(k => {
       const values = points.map(p => p[k]);
@@ -115,22 +133,62 @@ function linkedPairs(loops) {
 // a ball, allowing full radius loss both axially and transversely. Coordinates
 // below are doubled, so h is 200 times the remaining transverse allowance.
 // The axis edges fit directly by comparing their taper with the parent taper.
-function checkCone({a,b}, span) {
+function fitsCone({a,b}, span, shift=0) {
   for(const t of [0,1,2]) {
     const [x,y,z] = a.map((v,k) => (2-t)*v + t*b[k]);
-    const h = 90*Math.min(x,2*span-x) - (t===1 ? 171 : 0);
-    if(h<0 || 10000*(y*y+z*z)>h*h) throw new Error('Loom cell exceeds the common round cone');
+    const h = 90*Math.min(x+2*shift,2*span-x-2*shift) - (t===1 ? 171 : 0);
+    if(h<0 || 10000*(y*y+z*z)>h*h)return false;
   }
+  return true;
 }
 
-export function makeGraph(layout, span) {
-  const index = layouts.findIndex(row => row.id===layout);
-  if(index<0) throw new Error('Unknown Hopf Loom layout');
-  const {minSpan,order} = layouts[index];
+// Fit an entire motif before expanding its rotations. The round cone makes
+// the test identical on all edges of an orbit. Use the shortest passing span.
+const cache=new Map();
+function generated(id){
+  if(cache.has(id))return cache.get(id);
+  const parts=latticeParts(id);
+  const cells=new Map();
+  for(const loop of parts.rectangles)subdivide([...loop,loop[0]],cells);
+  for(const path of parts.connectors)subdivide(path,cells);
+  let minSpan=6;
+  for(const [a,b] of cells.values()){
+    if(!a[1]&&!a[2]&&!b[1]&&!b[2]){
+      minSpan=Math.max(minSpan,2*Math.abs(a[0]),2*Math.abs(b[0]));
+    }else while(!fitsCone({a,b},minSpan,minSpan/2))minSpan+=2;
+  }
+  const motif={...parts,layout:{id,minSpan,order:parts.order}};
+  const graph=assemble(motif,minSpan);
+  if(graph.edges.length>80)throw Error('Lattice recipe exceeds the 80-edge base limit');
+  const {kind,disjoint,counts}=describeLinks(graph);
+  if(counts.some(n=>n===0))throw Error('Every generated frame needs a linked partner');
+  const pick=selection.picks.find(p=>p.layout===id);
+  let hash=0;
+  for(const c of id)hash=(Math.imul(hash,31)+c.charCodeAt(0))>>>0;
+  const name=pick?.name??kind+' '+hash.toString(36).slice(-4).toUpperCase();
+  const description=pick?.description??`${graph.loops.length} marked frames with ${graph.pairs.length} linked ${graph.pairs.length===1?'pair':'pairs'}. ${disjoint?'All marked frames are mutually disjoint.':'Some frames share parts of the network.'}`;
+  motif.layout=Object.freeze({...motif.layout,name,description,kind,disjoint,generated:true});
+  if(cache.size>=256)cache.delete(cache.keys().next().value);
+  cache.set(id,motif);
+  return motif;
+}
+function resolve(id){
+  const motif=motifs.find(m=>m.layout.id===id);
+  if(motif)return motif;
+  if(latticeCode(id))return generated(id);
+  throw Error('Unknown Hopf Loom layout');
+}
+export function layoutInfo(id){return resolve(id).layout;}
+
+export function makeGraph(layout,span){
+  const motif=resolve(layout);
+  const {minSpan}=motif.layout;
   if(span===undefined) span=minSpan;
   if(!Number.isInteger(span) || span%2 || span<minSpan || span>minSpan+16)
     throw new RangeError('Loom span must be even and within the layout range');
-  const {rectangles,connectors} = motifs[index];
+  return assemble(motif,span);
+}
+function assemble({layout:{id:layout,order},rectangles,connectors},span){
   const rotations = turns.filter((_,k) => k%(4/order)===0);
   const segments = new Map(), distinct = new Map();
   const place = (path,R) => path.map(([x,y,z]) => matVec(R,[x+span/2,y,z]));
@@ -162,7 +220,7 @@ export function makeGraph(layout, span) {
       const a=matVec(R,start), b=matVec(R,end);
       if(!segments.delete(key(a,b))) throw new Error('Incomplete loom orbit');
       const edge = {a,b,Q:matMul(matMul(R,frame),transpose(R)),orbit};
-      checkCone(edge,span);
+      if(!fitsCone(edge,span))throw Error('Loom cell exceeds the common round cone');
       edges.push(edge);
     }
     orbit++;

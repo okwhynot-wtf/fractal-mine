@@ -6,6 +6,8 @@ import {sampleAttractor} from './sculpture.js';
 import {completePreview} from './complete-preview.js';
 import {verifyFamilySymmetry,verifyPortConnections} from '../families/symmetry.js';
 import {loomModel} from './loom-preview.js';
+import {layoutInfo} from '../families/hopf-geometry.js';
+import {latticeCode} from '../families/loom-lattice.js';
 import {loomFacts} from '../families/hopf-loom.js';
 
 export function varyConfig(source,{twist=0,scale=1,spacing=1}={}){
@@ -49,6 +51,12 @@ export function tagsFor(config){
   const loom=loomFacts(config);
   if(loom){
     const tags=['Hopf Loom',...new Set(loom.stages.map(s=>s.name)),'linked loops','loops','spatial graphs'];
+    const generated=loom.stages.find(s=>latticeCode(s.id));
+    if(generated){
+      const details=layoutInfo(generated.id);
+      tags.unshift(details.kind,generated.metrics.linkedPairs===1?'1 linked pair':generated.metrics.linkedPairs+' linked pairs',generated.metrics.cycles+' cycles');
+      tags.push('Lattice graphs',details.disjoint?'Separate frames':'Shared vertices');
+    }
     if(loom.stages.length===2)tags.push('Alternating','mutual recursion');
     if(loom.stages.some(s=>s.metrics.brunnianWitness))tags.push('Brunnian triple');
     if(loom.order>1)tags.push('rotational symmetry','C'+loom.order+' symmetry');

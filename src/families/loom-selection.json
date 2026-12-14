@@ -1,0 +1,105 @@
+{
+  "report": {
+    "seed": 19331,
+    "draws": 18000,
+    "grid": 810,
+    "attempts": 18810,
+    "invalidGrowth": 175,
+    "tooLarge": 6804,
+    "repeated": 3185,
+    "kept": 8646,
+    "profiles": 1585,
+    "disjoint": 2560,
+    "orders": {
+      "1": 5543,
+      "2": 2772,
+      "4": 331
+    }
+  },
+  "picks": [
+    {
+      "trial": 423,
+      "name": "Roundabout",
+      "layout": "g12_242655355526",
+      "roll": 70,
+      "description": "Four separate frames form a necklace. Each threads two neighbours. Hide any one to open the circuit."
+    },
+    {
+      "trial": 685,
+      "name": "Lattice shuttle",
+      "layout": "g14_243544354435",
+      "roll": 70,
+      "description": "Fourfold symmetry with only 36 maps. Follow the two interlocked pairs along the same spine."
+    },
+    {
+      "trial": 8299,
+      "name": "Star chamber",
+      "layout": "g14_352544444635464435",
+      "roll": 70,
+      "description": "Twenty-eight independent cycles fit around a spine of length eight. The infinite network has dimension above two."
+    },
+    {
+      "trial": 1359,
+      "name": "Small clasp",
+      "layout": "g11_352444443535",
+      "roll": 70,
+      "description": "Two squares interlock in 23 maps, the smallest count in this survey. One square shares a side with the spine."
+    },
+    {
+      "trial": 1333,
+      "name": "Twin crowns",
+      "layout": "g14_353555442426",
+      "roll": 70,
+      "description": "Eight marked frames form two groups of four. Every route between the ends uses the entire spine."
+    },
+    {
+      "trial": 1972,
+      "name": "Crossweave",
+      "layout": "g14_354644443536",
+      "roll": 70,
+      "description": "Each of the eight marked frames links three others. Compare this with Fourfold at the same scale and map count."
+    },
+    {
+      "trial": 2974,
+      "name": "Double fan",
+      "layout": "g14_353544444635464435",
+      "roll": 70,
+      "description": "Two frames have three linked partners apiece. This layout has twenty independent cycles, eight more than Twin crowns."
+    },
+    {
+      "trial": 1555,
+      "name": "Orbit",
+      "layout": "g14_353314442626",
+      "roll": 70,
+      "description": "One central square links four separate outer frames. Isolate the loops and hide the centre."
+    },
+    {
+      "trial": 5363,
+      "name": "Butterfly",
+      "layout": "g12_136624254733466624",
+      "roll": 70,
+      "description": "Two chains, each with three disjoint frames, face each other across the spine."
+    },
+    {
+      "trial": 4791,
+      "name": "Pendant",
+      "layout": "g11_153744364425442536446835",
+      "roll": 70,
+      "description": "Three mutually linked frames and a fourth hanging from one of them. All four have separate boundaries."
+    },
+    {
+      "trial": 2219,
+      "name": "Loom bridge",
+      "layout": "g12_262544272544550435554735",
+      "roll": 70,
+      "description": "Eight marked frames and sixteen linked pairs. Every frame threads four partners. Some frames share edges."
+    },
+    {
+      "trial": 4518,
+      "name": "Double clasp",
+      "layout": "g11_354644443525443535",
+      "roll": 70,
+      "description": "Two linked pairs share a partner. The network has the same contraction and map count as Simple."
+    }
+  ]
+}

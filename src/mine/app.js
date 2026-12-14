@@ -15,7 +15,8 @@ import {attachSculpture} from './sculpture.js';
 import {createSessionView} from './session-view.js';
 import {constructionFamilies,constructionEntries} from '../families/experimental-catalogue.js';
 import {loomFamily,LOOM_ID} from '../families/hopf-loom.js';
-import {setupSweep} from './loom-survey.js';
+import {graphEntry,graphPicks,parseGraphIndex,graphReport} from '../families/loom-atlas.js';
+import {setupSweep,setupAtlas} from './loom-survey.js';
 import {loomEntries,study,trialEntry,equalDimensionEntries} from '../families/hopf-catalogue.js';
 import {wireLoom,showLoomFacts} from './loom-panel.js';
 import {verifyThreading} from '../families/threaded-grammar.js';
@@ -29,8 +30,8 @@ let catalogue,saved=[],mined=[],selected,baseConfig,config,viewer,journey;
 let displayLimit=24,scope='loom',renderTicket=0,requestId=0,variationTimer,gifAbort,searchBusy=false,exportBusy=false,activeSettings={},sourceRecord=null;
 let renderPromise=Promise.resolve(),variationDirty=false,gifURL,loadingShared=false;
 let familyFilter='',fullscreen,returnView='catalogue',sessionView;
-const looms=loomEntries(),newTemplates=constructionEntries(),originalTemplates=familyEntries(),families=[loomFamily,...constructionFamilies,...originalFamilies];
-const templates=[...looms,...newTemplates,...originalTemplates],earlierTemplates=legacyFamilyEntries();
+const graphs=graphPicks(),looms=loomEntries(),newTemplates=constructionEntries(),originalTemplates=familyEntries(),families=[loomFamily,...constructionFamilies,...originalFamilies];
+const templates=[...looms,...graphs,...newTemplates,...originalTemplates],earlierTemplates=legacyFamilyEntries();
 const cache=new Map(),pending=new Map();
 const curation=new CurationStore(),entryKeys=new WeakMap(),keyRequests=new WeakMap(),curationBusy=new Set();
 let curationReady=false;
@@ -43,15 +44,16 @@ const safe=fn=>async(...args)=>{try{return await fn(...args);}catch(error){notif
 $('#app').innerHTML=`
 <header class="topbar"><a class="brand" href="#catalogue">${mark}<span>FRACTAL MINE<small>Unfamiliar forms. Simple rules.</small></span></a><nav aria-label="Main navigation"><button data-nav="catalogue" class="active">Discover</button><button data-nav="explore">Explore</button><button data-nav="collection">My finds <span id="saved-count">0</span></button></nav><button id="import-button" class="quiet">Import recipe ↗</button><input id="import-file" type="file" accept=".json,application/json" hidden></header>
 <main><section id="catalogue-view" class="page">
-<div class="intro"><div><p class="eyebrow">FRACTAL MINE  /  HOPF LOOM</p><h1>Follow a loop.<br>Find a new world.</h1><p class="intro-copy">Follow any strand into a smaller copy of the whole. Explore twenty Hopf Loom recipes, uncover their linked loops and mine your own variations.</p><div class="intro-actions"><button id="start-exploring" class="primary">Explore Fourfold ↗</button><button id="open-mining" class="quiet">Mine Hopf Loom ↓</button></div></div><button id="featured" class="featured"><img id="featured-art" alt="The linked frames of Fourfold with a 70 degree roll"><span class="feature-caption"><span>HOPF LOOM  /  CHILD ROLL 70°<br><b id="featured-name">Fourfold</b></span><span>Enter the structure ↗</span></span></button></div>
-<div class="loom-intro"><div><p class="eyebrow">THE LOOM STUDY</p><h2>One link, many worlds.</h2><p>Start with the three interlocked frames, the five-link chain or a layout that changes with every generation.</p></div><div id="loom-tasters"></div><button id="loom-all" class="quiet">Browse all 20 ↓</button></div>
+<div class="intro"><div><p class="eyebrow">FRACTAL MINE  /  HOPF LOOM</p><h1>Follow a loop.<br>Find a new world.</h1><p class="intro-copy">Follow a strand into a smaller copy of the whole. See how four loops form a necklace, then grow your own linked structures.</p><div class="intro-actions"><button id="start-exploring" class="primary">Explore Roundabout ↗</button><button id="open-mining" class="quiet">Mine new graphs ↓</button></div></div><button id="featured" class="featured"><img id="featured-art" alt="Four interlocked rectangular frames repeated at smaller scales"><span class="feature-caption"><span>HOPF LOOM  /  FOUR LINKED FRAMES<br><b id="featured-name">Roundabout</b></span><span>Enter the structure ↗</span></span></button></div>
+<div class="loom-intro"><div><p class="eyebrow">THE LATTICE SEARCH</p><h2>Twelve new starting points.</h2><p>Explore a clasp made with 23 maps, a fourfold weave or a network with dimension above two.</p></div><div id="loom-tasters"></div><div class="graph-browse"><button id="loom-all" class="quiet">See the twelve ↓</button><button id="open-atlas" class="quiet">Graph atlas ↓</button></div></div>
 <section class="family-section" aria-labelledby="families-heading"><div class="section-heading"><div><p class="eyebrow">THE FAMILY LIBRARY</p><h2 id="families-heading">Choose how space repeats.</h2><p class="small">Choose a family to see its recipes and set the starting point for mining.</p></div><button id="show-families" class="quiet">All family recipes ↓</button></div><div id="family-picker" class="family-picker"></div></section>
-<div class="mine-panel" id="mine-panel"><div><p class="eyebrow">SEARCH BEYOND THE FAMILIAR</p><h2>What else could these rules become?</h2><p>The miner looks for differences from your archive. For Hopf Loom it compares connections, how the loops link, the routes through them and how the copies turn.</p></div><div class="mine-controls"><div id="mining-sessions"></div><label>Starting point<select id="mine-origin"><option value="new-rules">Woven, polyhedral and threaded</option><option value="families">Original eight families</option><option value="all-families">All visual families</option><option value="current">Around the current find</option><option value="broad">Across the original survey</option>${families.map(f=>`<option value="family:${esc(f.id)}">${esc(f.name)}</option>`).join('')}</select></label><label>Search rules<select id="mine-rule-mode" aria-describedby="rule-mode-help"><option value="explore">Explore new construction rules</option><option value="family">Stay within the starting family</option></select></label><p id="rule-mode-help" class="small">Switch between the three new mechanisms, as well as changing their attachment and recurrence rules.</p><label>Symmetry<select id="mine-symmetry" aria-describedby="symmetry-help"><option value="prefer" selected>Prefer symmetry</option><option value="strict">Strict symmetry</option><option value="unrestricted">Unrestricted</option></select></label><p id="symmetry-help" class="small">Mostly balanced arrangements, with room for unexpected departures.</p><div class="field-pair"><label>Search seed<input id="mine-seed" type="number" value="104729" min="0" max="4294967295"></label><label>Search size<select id="mine-size"><option value="3">36 attempts</option><option value="6">72 attempts</option></select></label></div><div class="button-row"><button id="mine-button" class="primary" disabled>Mine new variations ↗</button><button id="cancel-mining" hidden>Stop</button></div><p id="mining-status" class="small" role="status">All accepted finds are available; recommendations appear first. Attempts can be filtered out as duplicates or unsuitable structures.</p></div></div>
+<div class="mine-panel" id="mine-panel"><div><p class="eyebrow">SEARCH BEYOND THE FAMILIAR</p><h2>What else could these rules become?</h2><p>The miner looks for differences from your archive. For Hopf Loom it compares connections, how the loops link, the routes through them and how the copies turn.</p></div><div class="mine-controls"><div id="mining-sessions"></div><label>Starting point<select id="mine-origin"><option value="new-rules">Woven, polyhedral and threaded</option><option value="families">Original eight families</option><option value="all-families">All visual families</option><option value="current">Around the current find</option><option value="broad">Across the original survey</option>${families.map(f=>`<option value="family:${esc(f.id)}">${esc(f.name)}</option>`).join('')}</select></label><label>Search rules<select id="mine-rule-mode" aria-describedby="rule-mode-help"><option value="explore">Explore new construction rules</option><option value="family">Stay within the starting family</option><option value="graphs" hidden>Grow new lattice graphs</option></select></label><p id="rule-mode-help" class="small">Switch between the three new mechanisms, as well as changing their attachment and recurrence rules.</p><label>Symmetry<select id="mine-symmetry" aria-describedby="symmetry-help"><option value="prefer" selected>Prefer symmetry</option><option value="strict">Strict symmetry</option><option value="unrestricted">Unrestricted</option></select></label><p id="symmetry-help" class="small">Mostly balanced arrangements, with room for unexpected departures.</p><div class="field-pair"><label>Search seed<input id="mine-seed" type="number" value="104729" min="0" max="4294967295"></label><label>Search size<select id="mine-size"><option value="3">36 attempts</option><option value="6">72 attempts</option></select></label></div><div class="button-row"><button id="mine-button" class="primary" disabled>Mine new variations ↗</button><button id="cancel-mining" hidden>Stop</button></div><p id="mining-status" class="small" role="status">All accepted finds are available; recommendations appear first. Attempts can be filtered out as duplicates or unsuitable structures.</p></div></div>
 <div class="section-heading"><div><p class="eyebrow">THE COLLECTION</p><h2 id="collection-heading">Places to begin</h2></div><div class="button-row"><span id="catalogue-count" class="small">Loading the catalogue…</span><button id="show-all-results" class="quiet" hidden>Show all results</button></div></div>
-<div class="catalogue-tools"><div class="segments" aria-label="Catalogue selection"><button data-scope="loom" class="active">Hopf Loom</button><button data-scope="constructions">Three more families</button><button data-scope="families">All family recipes</button><button data-scope="sources">Earlier recipes</button><button data-scope="curated">Selected finds</button><button data-scope="all">All structures</button><button data-scope="mined">Newly mined <span id="mined-count">0</span></button><button data-scope="favourites">♥ Favourites <span id="favourite-count">0</span></button></div><input id="filter" type="search" placeholder="Search names, tags, families…" aria-label="Search catalogue"><select id="tag-filter" aria-label="Filter by structure"><option value="">Any structure</option>${['linked loops','Brunnian triple','Alternating','new construction rules','threaded generations','polyhedral symmetry','three-stage recursion','spatial graphs','connected scaffold','mutual recursion','loops','linked seeds','knotted seeds','rotational symmetry','reflections'].map(t=>`<option>${t}</option>`).join('')}</select></div>
-<div id="loom-browser" class="loom-browser"><div id="loom-choices" class="segments" aria-label="Hopf Loom groups"></div><span class="small">${study.attempted.toLocaleString()} trials · ${study.duplicates} equivalent recipes filtered</span><button id="loom-method" class="quiet">How were these chosen?</button></div>
+<div class="catalogue-tools"><div class="segments" aria-label="Catalogue selection"><button data-scope="loom" class="active">Hopf Loom</button><button data-scope="constructions">Three more families</button><button data-scope="families">All family recipes</button><button data-scope="sources">Earlier recipes</button><button data-scope="curated">Selected finds</button><button data-scope="all">All structures</button><button data-scope="mined">Newly mined <span id="mined-count">0</span></button><button data-scope="favourites">♥ Favourites <span id="favourite-count">0</span></button></div><input id="filter" type="search" placeholder="Search names, tags, families…" aria-label="Search catalogue"><select id="tag-filter" aria-label="Filter by structure"><option value="">Any structure</option>${['linked loops','Lattice graphs','Separate frames','Brunnian triple','Alternating','new construction rules','threaded generations','polyhedral symmetry','three-stage recursion','spatial graphs','connected scaffold','mutual recursion','loops','linked seeds','knotted seeds','rotational symmetry','reflections'].map(t=>`<option>${t}</option>`).join('')}</select></div>
+<div id="loom-browser" class="loom-browser"><div id="loom-choices" class="segments" aria-label="Hopf Loom groups"></div><span class="small" id="loom-scope-info"></span><button id="loom-method" class="quiet">How were these chosen?</button></div>
 <p id="loom-comparison" class="small" hidden>All five have 28 edges, three independent cycles and one marked linked pair. Choose <strong>Bottlenecks</strong> in Shape and try steps 1, 2 and 3. Watch how much of the spine has no alternative route.</p>
-<form id="loom-sweep" hidden aria-label="Filter the full sweep"></form>
+<form id="graph-atlas" class="loom-filters" hidden aria-label="Filter the graph atlas"></form>
+<form id="loom-sweep" class="loom-filters" hidden aria-label="Filter the full sweep"></form>
 <div id="curation-toolbar" class="curation-toolbar" hidden><p class="small">♥ keeps a recipe in My finds. × hides it from these results. <span id="dismissed-count"></span></p><div class="button-row"><label class="check"><input id="show-dismissed" type="checkbox"> Show dismissed</label><button id="restore-dismissed" class="quiet" hidden>Restore dismissed</button></div></div>
 <div id="catalogue-grid" class="cards"></div><button id="load-more" class="more" hidden>Show more structures ↓</button></section>
 <section id="explore-view" class="page" hidden><div class="explore-heading"><div><button id="back-results" class="back-results quiet">← Back to results</button><p class="eyebrow" id="find-family">RECURSIVE SPATIAL STRUCTURE</p><h1 id="find-name">Choose a find</h1></div><div class="button-row"><button id="mine-this">Mine around this</button><button id="save-find" class="primary">Save variation</button><button id="share-find">Share ↗</button></div></div>
@@ -91,7 +93,7 @@ function art(entry){if(entry.preview)return asset(entry.preview);if(!cache.has(e
 const knownKey=entry=>entry.contentHash??entryKeys.get(entry.config);
 function entryKey(entry){if(knownKey(entry))return Promise.resolve(knownKey(entry));if(!keyRequests.has(entry.config))keyRequests.set(entry.config,fingerprintConfig(entry.config).then(key=>{entryKeys.set(entry.config,key);return key;}));return keyRequests.get(entry.config);}
 const isDismissed=entry=>!!knownKey(entry)&&curation.isDismissed(knownKey(entry));
-function card(entry,index,savedCard=false,dismissible=false){return `<article class="card" data-card="${esc(entry.id)}"><div class="card-media"><button class="card-art" data-open="${esc(entry.id)}"><img src="${esc(art(entry))}" loading="lazy" alt="Spatial preview of ${esc(entry.name)}"><span class="card-index">${entry.trial?'Trial '+entry.trial:String(index+1).padStart(2,'0')}${entry.miningRecommended?' · PICK':''}</span><span class="card-enter">Explore ↗</span></button><div class="card-actions"><button class="card-action heart" data-favourite="${esc(entry.id)}" aria-label="Favourite ${esc(entry.name)}" aria-pressed="false" title="Favourite and save recipe" disabled>${heartIcon}</button>${dismissible?`<button class="card-action dismiss" data-dismiss="${esc(entry.id)}" aria-label="Dismiss ${esc(entry.name)}" title="Dismiss from these results" disabled>×</button>`:''}</div><span class="dismissed-badge" hidden>Dismissed</span></div><div class="card-body"><p class="eyebrow">${esc(entry.config.family?.replaceAll('-',' ')||'spatial structure')}</p><h3><button data-open="${esc(entry.id)}">${esc(entry.name)}</button></h3><div class="tags">${entryTags(entry).slice(0,3).map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="card-meta"><span>${entry.config.components.length} type${entry.config.components.length===1?'':'s'} · ${entry.config.rules.length} maps</span>${savedCard?`<button data-remove="${esc(entry.id)}" aria-label="Remove ${esc(entry.name)}">Remove</button>`:`<span>${entry.noveltyScore?`${entry.miningDescriptorVersion?'Difference':'Survey distance'} ${entry.noveltyScore.toFixed(3)}`:'Recursive spatial form'}</span>`}</div></div></article>`;}
+function card(entry,index,savedCard=false,dismissible=false){return `<article class="card" data-card="${esc(entry.id)}"><div class="card-media"><button class="card-art" data-open="${esc(entry.id)}"><img src="${esc(art(entry))}" loading="lazy" alt="Spatial preview of ${esc(entry.name)}"><span class="card-index">${entry.graphTrial?'Graph '+Number(entry.graphTrial):entry.trial?'Trial '+entry.trial:String(index+1).padStart(2,'0')}${entry.miningRecommended?' · PICK':''}</span><span class="card-enter">Explore ↗</span></button><div class="card-actions"><button class="card-action heart" data-favourite="${esc(entry.id)}" aria-label="Favourite ${esc(entry.name)}" aria-pressed="false" title="Favourite and save recipe" disabled>${heartIcon}</button>${dismissible?`<button class="card-action dismiss" data-dismiss="${esc(entry.id)}" aria-label="Dismiss ${esc(entry.name)}" title="Dismiss from these results" disabled>×</button>`:''}</div><span class="dismissed-badge" hidden>Dismissed</span></div><div class="card-body"><p class="eyebrow">${esc(entry.config.family?.replaceAll('-',' ')||'spatial structure')}</p><h3><button data-open="${esc(entry.id)}">${esc(entry.name)}</button></h3><div class="tags">${entryTags(entry).slice(0,3).map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="card-meta"><span>${entry.config.components.length} type${entry.config.components.length===1?'':'s'} · ${entry.config.rules.length} maps</span>${savedCard?`<button data-remove="${esc(entry.id)}" aria-label="Remove ${esc(entry.name)}">Remove</button>`:`<span>${entry.noveltyScore?`${entry.miningDescriptorVersion?'Difference':'Survey distance'} ${entry.noveltyScore.toFixed(3)}`:entry.graphTrial?'70° child roll':'Recursive spatial form'}</span>`}</div>${entry.graphTrial?`<p class="graph-note">${esc(entry.description)}</p>`:''}</div></article>`;}
 const isFavouriteKey=key=>curation.isFavourite(key)&&saved.some(r=>r.contentHash===key);
 function updateCardActions(article,entry,key){
   const favourite=isFavouriteKey(key),dismissed=curation.isDismissed(key),heart=article.querySelector('[data-favourite]'),dismiss=article.querySelector('[data-dismiss]');
@@ -123,48 +125,87 @@ function bindCards(container,entries){
   container.querySelectorAll('[data-card]').forEach(article=>{const entry=byId.get(article.dataset.card),heart=article.querySelector('[data-favourite]'),dismiss=article.querySelector('[data-dismiss]');heart.onclick=safe(()=>toggleFavourite(entry));if(dismiss)dismiss.onclick=safe(()=>toggleDismissed(entry));const key=knownKey(entry);if(key)updateCardActions(article,entry,key);else entryKey(entry).then(key=>{if(article.isConnected)updateCardActions(article,entry,key);}).catch(error=>{heart.title=error.message;});});
 }
 const loomGroups={
-  'All 20':()=>true,'One layout':e=>e.config.components.length===1,'Alternating':e=>e.config.components.length===2,
+  'Original 20':()=>true,'One layout':e=>e.config.components.length===1,'Alternating':e=>e.config.components.length===2,
   'Symmetric':e=>e.config.symmetry.order>1,'Three-way links':e=>e.tags.includes('Brunnian triple')
 };
 const getSweepPage=setupSweep($('#loom-sweep'),renderCatalogue);
-let loomGroup='All 20';
-function resetLoomGroup(value='All 20'){
+let atlasRows,loadingAtlas;
+const getAtlasPage=setupAtlas($('#graph-atlas'),renderCatalogue,()=>atlasRows);
+async function loadAtlas(){
+  if(atlasRows)return atlasRows;
+  if(!loadingAtlas)loadingAtlas=fetch(asset('research/loom-index.csv')).then(async response=>{
+    if(!response.ok)throw Error('Could not open the graph atlas. Please try again.');
+    atlasRows=parseGraphIndex(await response.text());return atlasRows;
+  }).finally(()=>{loadingAtlas=null;});
+  return loadingAtlas;
+}
+let loomGroup='New graphs';
+function resetLoomGroup(value='New graphs'){
   loomGroup=value;
   for(const b of $$('[data-loom-group]')){b.classList.toggle('active',b.dataset.loomGroup===value);b.setAttribute('aria-pressed',b.dataset.loomGroup===value);}
 }
-$('#loom-choices').innerHTML=Object.keys(loomGroups).concat('Same dimension','Full sweep').map(name=>`<button data-loom-group="${name}">${name}</button>`).join('');
+$('#loom-choices').innerHTML=['New graphs','Graph atlas',...Object.keys(loomGroups),'Same dimension','Roll sweep'].map(name=>`<button data-loom-group="${name}">${name}</button>`).join('');
 resetLoomGroup();
-for(const b of $$('[data-loom-group]'))b.onclick=()=>{resetLoomGroup(b.dataset.loomGroup);renderCatalogue();};
+for(const b of $$('[data-loom-group]'))b.onclick=safe(async()=>{
+  if(b.dataset.loomGroup==='Graph atlas'&&!atlasRows){
+    b.disabled=true;b.textContent='Opening…';
+    try{await loadAtlas();}finally{b.disabled=false;b.textContent='Graph atlas';}
+  }
+  resetLoomGroup(b.dataset.loomGroup);renderCatalogue();
+});
+async function openAtlas(params){
+  await loadAtlas();
+  if(!go('catalogue'))return;
+  const panel=$('#graph-atlas');
+  if(params){
+    for(const field of panel.querySelectorAll('select'))field.value=params.get(field.name)??'';
+    panel.dispatchEvent(new Event('change'));
+  }
+  resetLoomGroup('Graph atlas');setScope('loom');
+  $('#collection-heading').scrollIntoView({block:'start'});
+}
+$('#open-atlas').onclick=safe(()=>openAtlas());
 $('#loom-all').onclick=()=>{
   $('#filter').value=$('#tag-filter').value='';
   resetLoomGroup();setScope('loom');$('#collection-heading').scrollIntoView({behavior:'smooth'});
 };
-$('#loom-method').onclick=()=>dialog('Inside the Loom study',`
+const graphGroup=()=>['New graphs','Graph atlas'].includes(loomGroup);
+$('#loom-method').onclick=()=>graphGroup()?dialog('Growing a graph',`
+  <p>A new rectangle threads an existing frame. The miner adds more frames, rotates the group if requested and joins it to a straight spine. Each edge then receives a smaller copy of the whole network.</p>
+  <p>We tried 810 systematic placements and 18,000 seeded growth attempts. ${graphReport.tooLarge.toLocaleString()} needed more than 80 edges, ${graphReport.invalidGrowth} could not grow and ${graphReport.repeated.toLocaleString()} repeated an earlier shape after ignoring end padding, reflections and quarter turns.</p>
+  <p>The twelve picks show different ways of linking frames at the same 70° roll. In Graph atlas, sort by distance to compare each layout with its closest original using the routes, junctions and linked pairs. Separate frames share no boundary points. Other graphs can have shared edges outside a linked pair.</p>
+  <p>These are differences within this search. Other equivalences and historical examples may exist.</p>
+  <p><a href="./research/loom-graphs.md" target="_blank" rel="noopener">Read the graph study ↗</a></p>`):dialog('Inside the Loom study',`
   <p>We started with twelve linked layouts, tried four ways of turning each child and lengthened the spine in even steps. We also tried every ordered pair of different layouts.</p>
   <p>Of ${study.attempted.toLocaleString()} recipes, ${study.duplicates} repeated a rule we already had after accounting for rotational symmetry. The remaining ${study.retained.toLocaleString()} may still include other equivalent forms.</p>
   <p>The first thirteen examples introduce the layouts and the original Simple and Fourfold designs. For the last seven, each pick maximises the distance to its closest previous pick among eligible compact pairs. Each layout gets one turn in each role at most.</p>
   <p>What counts as different? We compare how loops share partners, how many routes cross the spine, how current divides between them and how the copies turn at each stage. This measures variation within the search. Historical novelty is unverified.</p>
   <p><a href="./research/loom-study.md" target="_blank" rel="noopener">Study guide and recipe ↗</a> · <a href="./research/loom-triple.md" target="_blank" rel="noopener">Read the three-loop argument ↗</a></p>`);
 function renderLoomTasters(){
-  const teasers=[[1,'Three planes','Isolate a triple'],[2,'Five-link chain','Follow a chain'],[13,'Planes → chain','Alternate scales']];
-  $('#loom-tasters').innerHTML=teasers.map(([i,name,caption])=>`<button data-taster="${i}"><img src="${esc(art(looms[i]))}" alt=""><strong>${name}</strong><span>${caption} ↗</span></button>`).join('');
-  for(const b of $$('[data-taster]'))b.onclick=safe(()=>openEntry(looms[+b.dataset.taster]));
+  const teasers=[[3,'Small clasp','23 maps'],[5,'Crossweave','12 linked pairs'],[2,'Star chamber','Dimension 2.08']];
+  $('#loom-tasters').innerHTML=teasers.map(([i,name,caption])=>`<button data-taster="${i}"><img src="${esc(art(graphs[i]))}" alt=""><strong>${name}</strong><span>${caption} ↗</span></button>`).join('');
+  for(const b of $$('[data-taster]'))b.onclick=safe(()=>openEntry(graphs[+b.dataset.taster]));
 }
 const loomPanel=wireLoom({getViewer:()=>viewer,stop:()=>journey.stop(),render:()=>renderGeometry(true),flush:flushVariation,safe});
 
 function renderCatalogue(){
   if(!catalogue)return;
+  // Keep both independent pagers in sync when switching studies.
   $('#loom-browser').hidden=scope!=='loom';
-  const sweep=scope==='loom'&&loomGroup==='Full sweep';
+  const sweep=scope==='loom'&&loomGroup==='Roll sweep';
+  const atlas=scope==='loom'&&loomGroup==='Graph atlas';
+  const picks=scope==='loom'&&loomGroup==='New graphs';
+  $('#loom-scope-info').textContent=graphGroup()?graphReport.kept.toLocaleString()+' graphs · 70° child roll':study.attempted.toLocaleString()+' roll trials · '+study.duplicates+' repeats filtered';
+  $('#graph-atlas').hidden=!atlas;
   const compare=scope==='loom'&&loomGroup==='Same dimension';
   $('#loom-comparison').hidden=!compare;
   $('#loom-sweep').hidden=!sweep;
-  $('#filter').hidden=$('#tag-filter').hidden=sweep;
-  const page=getSweepPage(sweep);
-  let entries=sweep?page.entries:compare?equalDimensionEntries():scope==='loom'?looms.filter(loomGroups[loomGroup]):scope==='constructions'?newTemplates:scope==='families'?templates.filter(e=>!familyFilter||e.config.design.familyId===familyFilter):scope==='sources'?earlierTemplates:scope==='mined'?mined.filter(e=>$('#show-dismissed').checked||!isDismissed(e)):scope==='favourites'?saved.filter(e=>curation.isFavourite(e.contentHash)):scope==='all'?[...templates,...earlierTemplates,...catalogue.candidates]:catalogue.shortlist.map(id=>catalogue.candidates.find(c=>c.id===id)).filter(Boolean);
+  $('#filter').hidden=$('#tag-filter').hidden=sweep||atlas;
+  const rollPage=getSweepPage(sweep),page=getAtlasPage(atlas)??rollPage;
+  let entries=page?page.entries:picks?graphs:compare?equalDimensionEntries():scope==='loom'?looms.filter(loomGroups[loomGroup]):scope==='constructions'?newTemplates:scope==='families'?templates.filter(e=>!familyFilter||e.config.design.familyId===familyFilter):scope==='sources'?earlierTemplates:scope==='mined'?mined.filter(e=>$('#show-dismissed').checked||!isDismissed(e)):scope==='favourites'?saved.filter(e=>curation.isFavourite(e.contentHash)):scope==='all'?[...templates,...earlierTemplates,...catalogue.candidates]:catalogue.shortlist.map(id=>catalogue.candidates.find(c=>c.id===id)).filter(Boolean);
   const query=$('#filter').value.toLowerCase().trim(),tag=$('#tag-filter').value;
-  if(!sweep)entries=entries.filter(c=>(!tag||entryTags(c).includes(tag))&&(!query||`${c.name} ${c.id} ${c.config.family} ${entryTags(c).join(' ')}`.toLowerCase().includes(query)));
-  $('#collection-heading').textContent=sweep?'Hopf Loom · full sweep':compare?'Same dimension, different routes':scope==='loom'?'Hopf Loom · field selection':scope==='constructions'?'Three new ways to build a world':scope==='families'?(families.find(f=>f.id===familyFilter)?.name??`${families.length} families, ${templates.length} starting points`):scope==='sources'?'Earlier recipes · original shapes':scope==='curated'?'Places to begin':scope==='mined'?'Fresh from the mine':scope==='favourites'?'Your favourites':'The wider survey';$('#catalogue-count').textContent=sweep?`${page.total.toLocaleString()} recipes`:scope==='mined'?`Showing ${Math.min(displayLimit,entries.length)} of ${entries.length} finds`:`${entries.length} structures`;$('#mined-count').textContent=mined.filter(e=>!isDismissed(e)).length;$('#favourite-count').textContent=saved.filter(e=>curation.isFavourite(e.contentHash)).length;
+  if(!page)entries=entries.filter(c=>(!tag||entryTags(c).includes(tag))&&(!query||`${c.name} ${c.id} ${c.config.family} ${entryTags(c).join(' ')}`.toLowerCase().includes(query)));
+  $('#collection-heading').textContent=atlas?'Hopf Loom · graph atlas':picks?'The first twelve graphs':sweep?'Hopf Loom · roll sweep':compare?'Same dimension, different routes':scope==='loom'?'Hopf Loom · field selection':scope==='constructions'?'Three new ways to build a world':scope==='families'?(families.find(f=>f.id===familyFilter)?.name??`${families.length} families, ${templates.length} starting points`):scope==='sources'?'Earlier recipes · original shapes':scope==='curated'?'Places to begin':scope==='mined'?'Fresh from the mine':scope==='favourites'?'Your favourites':'The wider survey';$('#catalogue-count').textContent=page?`${page.total.toLocaleString()} ${atlas?'graphs':'recipes'}`:scope==='mined'?`Showing ${Math.min(displayLimit,entries.length)} of ${entries.length} finds`:`${entries.length} structures`;$('#mined-count').textContent=mined.filter(e=>!isDismissed(e)).length;$('#favourite-count').textContent=saved.filter(e=>curation.isFavourite(e.contentHash)).length;
   const dismissedCount=mined.filter(isDismissed).length;$('#curation-toolbar').hidden=scope!=='mined';$('#dismissed-count').textContent=dismissedCount?`${dismissedCount} dismissed.`:'';$('#restore-dismissed').hidden=!dismissedCount;
   $('#catalogue-grid').innerHTML=entries.slice(0,displayLimit).map((c,i)=>card(c,i,false,scope==='mined')).join('')||`<div class="empty">${scope==='favourites'?'Heart a card to keep it here and in My finds.':scope==='mined'&&dismissedCount?'No visible finds match. Show dismissed to review hidden results.':'No structures here yet. Try another filter or start a mining run.'}</div>`;
   const remaining=Math.max(0,entries.length-displayLimit);$('#load-more').hidden=!remaining;$('#load-more').textContent=`Show next ${Math.min(24,remaining)} · ${remaining} remaining ↓`;$('#show-all-results').hidden=scope!=='mined'||!remaining||entries.length>500;$('#show-all-results').textContent=`Show all ${entries.length} finds`;bindCards($('#catalogue-grid'),entries);
@@ -221,7 +262,7 @@ async function openEntry(entry){
   const selectedFamily=familyOf(config);if(selectedFamily?.id===LOOM_ID)selectPanel('shape');$('#variation-help').textContent=selectedFamily?(selectedFamily.version==='v1'?'An earlier recipe, preserved with its original controls and rules.':selectedFamily.version==='v3'?`${selectedFamily.description} Change attachment or recurrence controls to explore its rules; Unrestricted permits departures from symmetry.`:'Symmetry keeps corresponding copies moving together, including both alternating stages. Choose Unrestricted to break that balance.'):connected?'Roll the smaller copies around their shared edges. Their joining points stay aligned.':'Change child orientation, scale and spacing. The original recipe stays available.';
   $('#component').innerHTML='<option value="">All components</option>'+config.components.map(c=>`<option value="${esc(c.id)}">${esc(c.label??c.id)}</option>`).join('');$('#route').innerHTML='<option value="">Choose automatically</option>';
   selectValue('#cycles',activeSettings.requestedCycles??activeSettings.cycles??3);selectValue('#duration',activeSettings.seconds??24);$('#viewpoint').value=activeSettings.view??config.presentation?.view??'iso';$('#palette').value=activeSettings.palette??config.presentation?.palette??'generation';
-  $('#material option[value="sculpture"]').disabled=config.constructionMode==='condensation'||selectedFamily?.id===LOOM_ID;$('#material').value=activeSettings.material??(['solid','wireframe','sculpture'].includes(config.presentation?.material)?config.presentation.material:config.presentation?.kind==='sculpture'?'sculpture':'solid');if($('#material option[value="sculpture"]').disabled&&$('#material').value==='sculpture')$('#material').value='solid';selectValue('#depth',activeSettings.loomDepth??config.presentation?.depth??($('#material').value==='sculpture'?5:2));$('#generations').value=config.presentation?.generations??'all';if(selectedFamily?.id===LOOM_ID){$('#generations').value=activeSettings.loomGenerations??'last';prepareLoomControls();}else loomPanel.configure(config);$('#portrait').checked=!!activeSettings.portrait;$('#stage').classList.toggle('portrait',$('#portrait').checked);go('explore',{top:true,...(entry.trial?{hash:'#trial-'+entry.trial}:Number.isInteger(entry.studyIndex)?{hash:'#loom-'+(entry.studyIndex+1)}:{})});await renderGeometry(true);
+  $('#material option[value="sculpture"]').disabled=config.constructionMode==='condensation'||selectedFamily?.id===LOOM_ID;$('#material').value=activeSettings.material??(['solid','wireframe','sculpture'].includes(config.presentation?.material)?config.presentation.material:config.presentation?.kind==='sculpture'?'sculpture':'solid');if($('#material option[value="sculpture"]').disabled&&$('#material').value==='sculpture')$('#material').value='solid';selectValue('#depth',activeSettings.loomDepth??config.presentation?.depth??($('#material').value==='sculpture'?5:2));$('#generations').value=config.presentation?.generations??'all';if(selectedFamily?.id===LOOM_ID){$('#generations').value=activeSettings.loomGenerations??'last';prepareLoomControls();}else loomPanel.configure(config);$('#portrait').checked=!!activeSettings.portrait;$('#stage').classList.toggle('portrait',$('#portrait').checked);go('explore',{top:true,...(entry.graphTrial?{hash:'#graph-'+entry.graphTrial}:entry.trial?{hash:'#trial-'+entry.trial}:Number.isInteger(entry.studyIndex)?{hash:'#loom-'+(entry.studyIndex+1)}:{})});await renderGeometry(true);
 }
 function selectValue(selector,value){const el=$(selector),text=String(value);if(![...el.options].some(o=>o.value===text)){const option=document.createElement('option');option.value=text;option.textContent=selector==='#duration'?`${text} seconds`:text;el.append(option);}el.value=text;}
 function updateVariationLabels(){$('#twist-value').textContent=$('#twist').value+'°';$('#scale-value').textContent=(+$('#scale').value/100).toFixed(2)+'×';$('#spacing-value').textContent=(+$('#spacing').value/100).toFixed(2)+'×';}
@@ -260,7 +301,7 @@ function renderStageSequence(){
   $('#stage-sequence').innerHTML=stages.length>1?`<span class="sequence-label">AT SUCCESSIVE SCALES</span>${[...stages,stages[0]].map((stage,i)=>`${i?'<span aria-hidden="true">→</span>':''}<span class="stage-chip ${i===0?'active':''}" data-stage-type="${esc(stage.type)}">${esc(stage.label??`Stage ${stage.type}`)}</span>`).join('')}`:'';
 }
 function highlightStage(frame){$$('[data-stage-type]').forEach(chip=>chip.classList.toggle('active',chip.dataset.stageType===frame.stage?.type));}
-async function applyVariation(){variationDirty=false;if(/^#(share=|loom-|trial-)/.test(location.hash))history.replaceState(null,'','#explore');const previousLayout=config.design?.parameters?.layout;const family=familyOf(baseConfig);config=family?createFamily(family.id,readFamilyParameters(family),{version:family.version}):varyConfig(baseConfig,{twist:+$('#twist').value*Math.PI/180,scale:+$('#scale').value/100,spacing:+$('#spacing').value/100});delete activeSettings.cycleId;delete activeSettings.rootIndex;$('#route').innerHTML='<option value="">Choose automatically</option>';updateComponentOptions();if(family?.id===LOOM_ID){$('#component').value='';prepareLoomControls();}sourceRecord=null;updateHeading();$('#find-name').textContent=`${family?.id===LOOM_ID?config.name:family&&config.stages?.length>1?config.stages.map(stage=>(stage.label??('Stage '+stage.type)).replace(/^Stage [A-Z] · /,'')).join(' → '):selected.name} · variation`;await renderGeometry(family?.id===LOOM_ID&&config.design.parameters.layout!==previousLayout);}
+async function applyVariation(){variationDirty=false;if(/^#(share=|loom-|trial-|graph-)/.test(location.hash))history.replaceState(null,'','#explore');const previousLayout=config.design?.parameters?.layout;const family=familyOf(baseConfig);config=family?createFamily(family.id,readFamilyParameters(family),{version:family.version}):varyConfig(baseConfig,{twist:+$('#twist').value*Math.PI/180,scale:+$('#scale').value/100,spacing:+$('#spacing').value/100});delete activeSettings.cycleId;delete activeSettings.rootIndex;$('#route').innerHTML='<option value="">Choose automatically</option>';updateComponentOptions();if(family?.id===LOOM_ID){$('#component').value='';prepareLoomControls();}sourceRecord=null;updateHeading();$('#find-name').textContent=`${family?.id===LOOM_ID?config.name:family&&config.stages?.length>1?config.stages.map(stage=>(stage.label??('Stage '+stage.type)).replace(/^Stage [A-Z] · /,'')).join(' → '):selected.name} · variation`;await renderGeometry(family?.id===LOOM_ID&&config.design.parameters.layout!==previousLayout);}
 async function flushVariation(){clearTimeout(variationTimer);if(variationDirty)await applyVariation();else await renderPromise;}
 for(const id of ['twist','scale','spacing'])$('#'+id).oninput=()=>{variationDirty=true;updateVariationLabels();clearTimeout(variationTimer);variationTimer=setTimeout(safe(applyVariation),160);};
 $('#reset-variation').onclick=safe(()=>openEntry(selected));
@@ -355,7 +396,7 @@ const symmetryHelp={prefer:'Mostly balanced arrangements, with room for unexpect
 $('#mine-symmetry').onchange=()=>{$('#symmetry-help').textContent=symmetryHelp[$('#mine-symmetry').value];};
 sessionView=createSessionView({
   getContext(origin){
-    const parents=origin==='current'?(selected&&config?[{id:selected.id,name:selected.name,config:clone(config)}]:[]):origin==='new-rules'?newTemplates:origin==='families'?originalTemplates:origin==='all-families'?families.flatMap(f=>templates.filter(e=>e.config.design.familyId===f.id).slice(0,2)):origin.startsWith('family:')?templates.filter(e=>e.config.design.familyId===origin.slice(7)):catalogue.shortlist.map(id=>catalogue.candidates.find(c=>c.id===id)).filter(Boolean);
+    const parents=origin==='family:'+LOOM_ID?($('#mine-rule-mode').value==='graphs'?graphs:looms):origin==='current'?(selected&&config?[{id:selected.id,name:selected.name,config:clone(config)}]:[]):origin==='new-rules'?newTemplates:origin==='families'?originalTemplates:origin==='all-families'?families.flatMap(f=>templates.filter(e=>e.config.design.familyId===f.id).slice(0,2)):origin.startsWith('family:')?templates.filter(e=>e.config.design.familyId===origin.slice(7)):catalogue.shortlist.map(id=>catalogue.candidates.find(c=>c.id===id)).filter(Boolean);
     return {catalogue,saved,parents};
   },
   flushVariation,onBusy:busy=>{searchBusy=busy;},
@@ -364,13 +405,23 @@ sessionView=createSessionView({
   notify,download,dialog,
 });
 async function loadShared(){if(!location.hash.startsWith('#share='))return false;const record=await decodeShare(location.hash);loadingShared=true;try{await openEntry(record);await prepareJourney();notify('Shared discovery opened. Explore its structure or play an available recursive journey.');return true;}finally{loadingShared=false;}}
-function linkedLoom(){
+async function linkedLoom(){
+  const graph=/^#graph-(\d{1,5})$/.exec(location.hash);
+  if(graph){
+    const n=Number(graph[1]),pick=graphs.find(e=>e.graphTrial===n);
+    if(pick)return pick;
+    const row=(await loadAtlas()).find(r=>r.trial===n);
+    if(!row){notify('This trial was filtered out of the graph survey.');return null;}
+    return graphEntry(row);
+  }
   const trial=/^#trial-(\d{1,5})$/.exec(location.hash);
   if(trial)return trialEntry(Number(trial[1]));
   const match=/^#loom-(\d{1,2})$/.exec(location.hash);
   return match?looms[Number(match[1])-1]:null;
 }
-window.addEventListener('hashchange',safe(async()=>{if(location.hash.startsWith('#share='))await loadShared();else if(linkedLoom())await openEntry(linkedLoom());}));document.addEventListener('visibilitychange',()=>{if(document.hidden&&!exportBusy)journey?.pause();});
+const atlasLink=()=>/^#atlas(?:\?|$)/.test(location.hash);
+const atlasParams=()=>new URLSearchParams(location.hash.split('?')[1]??'');
+window.addEventListener('hashchange',safe(async()=>{if(atlasLink())await openAtlas(atlasParams());else if(location.hash.startsWith('#share='))await loadShared();else {const e=await linkedLoom();if(e)await openEntry(e);}}));document.addEventListener('visibilitychange',()=>{if(document.hidden&&!exportBusy)journey?.pause();});
 try{
   const requestedView=location.hash.slice(1);
   viewer=new LoopViewer($('#viewer'));fullscreen=new ViewerFullscreen($('.scene-column'),$('#fullscreen-view'),{onResize:()=>viewer.resize()});journey=new RecursiveJourney(viewer,{onState:onJourneyState,onFrame:frame=>{$('#journey-seek').value=String(Math.round(frame.progress*1000));$('#stage-readout').textContent=`GENERATION ${frame.generation.toFixed(1)} / ${frame.zoom.toFixed(1)}×`;highlightStage(frame);}});
@@ -378,7 +429,8 @@ try{
   try{const migrated=await migrateLegacy();saved=[...migrated.records];if(migrated.migrated)notify(`Brought ${migrated.migrated} earlier discoveries into My finds.`);}catch(error){notify(error.message);try{saved=[...await loadCollection()];}catch{}}
   try{curation.load();curationReady=true;}catch(error){notify(error.message);}
   try{await sessionView.init();}catch(error){notify(error.message);}
-  renderSaved();renderCatalogue();renderFamilyPicker();renderLoomTasters();const first=looms[0];$('#featured-name').textContent=first.name;$('#featured-art').src=art(first);$('#featured').onclick=$('#start-exploring').onclick=safe(()=>openEntry(first));
-  const target=linkedLoom();
+  renderSaved();renderCatalogue();renderFamilyPicker();renderLoomTasters();const first=graphs[0];$('#featured-name').textContent=first.name;$('#featured-art').src=art(first);$('#featured').onclick=$('#start-exploring').onclick=safe(()=>openEntry(first));
+  const preset=atlasLink()?atlasParams():null,target=await linkedLoom();
   if(target)await openEntry(target);else if(!await loadShared()){await openEntry(first);go(['explore','collection'].includes(requestedView)?requestedView:'catalogue');}navigation.start();
+  if(preset)await openAtlas(preset);
 }catch(error){notify(error.message);$('#catalogue-count').textContent='Could not open the project. '+error.message;console.error(error);}

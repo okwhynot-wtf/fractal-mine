@@ -6,10 +6,12 @@ import { IDENTITY,operatorNorm } from '../engine/math.js';
 import {createFamily,familyOf,familyEntries,verifyFamilySymmetry} from '../families/catalogue.js';
 import {invalidateSourceClaims} from './provenance.js';
 import {mine as mineV2} from './search-v2.js';
+import {createGraphSearch} from './graph-discovery.js';
 import {mutateLoom,loomDistance,LOOM_EVALUATOR} from './hopf-search.js';
 import {LOOM_ID,LOOM_VERSION} from '../families/hopf-loom.js';
 import {constructionFamilies,constructionEntries} from '../families/experimental-catalogue.js';
 
+export const GRAPH_SEARCH_VERSION='persistent-mining-v5-graphs';
 export const LOOM_SEARCH_VERSION='persistent-mining-v4-loom';
 export const MINING_LIMITS = Object.freeze({ rounds: 6, population: 24, parents: 24, archive: 160, archiveEvaluations: 48, archiveInputs: 2000, symmetrySegments:512, symmetryRules:160 });
 export const MINING_EVALUATION = Object.freeze({ depth: 2, samples: 24, maxCurves: 2400, maxPoints: 80000 });
@@ -74,7 +76,7 @@ function modeOption(value='preserve'){
   return value;
 }
 function ruleModeOption(value='family'){
-  if(!['family','explore'].includes(value))throw new RangeError('ruleMode must be family or explore.');
+  if(!['family','explore','graphs'].includes(value))throw new RangeError('ruleMode must be family, explore or graphs.');
   return value;
 }
 function symmetryModeOption(value='prefer'){
@@ -171,10 +173,15 @@ function mutateSymmetricRules(original,rng,id,parentId){
 }
 
 /** Half of eligible scaffold mutations keep endpoint alignment by changing rolls. */
-export function mutateForMining(parent, rng, id, {familyMode='preserve',ruleMode='family',symmetryMode='prefer'}={}) {
+export function mutateForMining(parent, rng, id, {familyMode='preserve',ruleMode='family',symmetryMode='prefer',graphSearch,selection}={}) {
   modeOption(familyMode);ruleModeOption(ruleMode);symmetryModeOption(symmetryMode);
   const original = prepareConfig(parent, parent.id ?? 'parent');
   const family=familyOf(original),sourceSymmetry=checkedSymmetry(original),canGuide=['v2','v3'].includes(family?.version)||sourceSymmetry.verified;
+  if(ruleMode==='graphs'){
+    if(family?.id!==LOOM_ID)throw Error('Graph search needs a Hopf Loom parent');
+    const proposal=(graphSearch??createGraphSearch([parent])).propose({...parent,config:original},rng,id,symmetryMode,selection);
+    return finishMutation(proposal,symmetryMode,proposal.branch);
+  }
   if(family?.id===LOOM_ID){
     const child=mutateLoom(original,rng,id,parent.id??original.id,ruleMode,symmetryMode);
     return finishMutation(child,symmetryMode,child.branch);
@@ -345,8 +352,9 @@ function mineCurrent({parents=[],archive=[],seed=20261207,rounds=3,population=12
   if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw new RangeError('Mining seed must be an unsigned 32-bit integer.');
   if(!Array.isArray(parents))throw new TypeError('Mining parents must be an array.');
   const hasLoom=inputs=>Array.isArray(inputs)&&inputs.some(r=>(r?.config??r)?.design?.schema===LOOM_VERSION);
-  const useLoom=replayInput?replayInput.searchVersion===LOOM_SEARCH_VERSION:hasLoom(parents)||hasLoom(archive?.records??archive);
-  const searchVersion=useLoom?LOOM_SEARCH_VERSION:MINING_SEARCH_VERSION;
+  const graphMode=ruleMode==='graphs';
+  const useLoom=graphMode||(replayInput?replayInput.searchVersion===LOOM_SEARCH_VERSION:hasLoom(parents)||hasLoom(archive?.records??archive));
+  const searchVersion=graphMode?GRAPH_SEARCH_VERSION:useLoom?LOOM_SEARCH_VERSION:MINING_SEARCH_VERSION;
   const requested=useLoom&&requestedEvaluation===MINING_EVALUATION?{...requestedEvaluation,maxCurves:10000}:requestedEvaluation;
   const evaluation=evaluationOptions(requested),settings={seed,rounds,population,familyMode,ruleMode,symmetryMode,selection,evaluation};
   const counts={parentEvaluations:0,archiveEvaluations:0,archiveCurrentReevaluations:0,archiveStaleEvaluations:0,archiveReused:0,offspringEvaluations:0};
@@ -426,8 +434,10 @@ function mineCurrent({parents=[],archive=[],seed=20261207,rounds=3,population=12
     if(record){const registered=familyOf(config),familyGroup=registered?`family:${registered.id}`:`ancestry:${config.family}`;record.provenance={stage:'mine-parent',sourceId,rootParent:sourceId,familyGroup,sourceFamilyId:registered?.id??null};starters.push(record);sourceParents.push(sourceId);}
     onProgress({phase:'parents',completed:index+1,total:preparedParents.length,accepted:starters.length});
   }
+  if(graphMode&&(!starters.length||starters.some(r=>!r.metrics.loom)))throw Error('Choose Hopf Loom or a Loom find to grow new graphs.');
   memory=memory.filter(r=>!parentKeys.has(miningGeometryKey(r.config)));
   const known=[...memory,...starters],seen=new Set([...memory.map(r=>miningGeometryKey(r.config)),...parentKeys]),offspring=[],groups=[...new Set(starters.map(r=>r.provenance.familyGroup))];
+  const graphSearch=graphMode?createGraphSearch(known):null;
   const scorePool=pool=>{const scores=scoreRecords(pool,memory,{k:8});pool.forEach((r,i)=>{r.noveltyScore=scores[i];r.rankings.structuralNovelty=scores[i];});};
   for(let round=1;round<=rounds&&starters.length;round++){
     const pool=[...starters,...offspring];scorePool(pool);let accepted=0;
@@ -438,14 +448,14 @@ function mineCurrent({parents=[],archive=[],seed=20261207,rounds=3,population=12
       const parent=selection==='random'?tournament[0]:tournament.sort(compare)[0],id=`MINE-${seed}-${context}-${String(round).padStart(2,'0')}-${String(index+1).padStart(2,'0')}`;
       const ancestry={id,parent:parent.provenance.stage==='mine-parent'?parent.provenance.sourceId:parent.id,rootParent:parent.provenance.rootParent,familyGroup,sourceFamilyId:parent.provenance.sourceFamilyId,round,index:index+1,parentDrawSeed,mutationSeed};
       try{
-        const {config,kind,symmetry,symmetryBranch}=mutateForMining(parent,seededRandom(mutationSeed),id,{familyMode,ruleMode,symmetryMode});
+        const {config,kind,symmetry,symmetryBranch,remember}=mutateForMining(parent,seededRandom(mutationSeed),id,{familyMode,ruleMode,symmetryMode,graphSearch,selection});
         Object.assign(ancestry,{mutation:kind,symmetryBranch,symmetryVerified:symmetry.verified,ruleMode,sourceMechanism:familyOf(parent.config)?.id??null,mechanism:familyOf(config)?.id??null,structuralChanges:clone((config.lastMutation?.changes??[]).filter(change=>change.structural===true))});
         // Evaluate each constructed offspring before duplicate rejection: matched runs
         // receive the same bounded attempt/evaluation schedule, with exceptions reported.
         const record=evaluate(config,'offspring'),key=miningGeometryKey(config);
         if(!record)ancestry.rejected=lastRejection??'failed evaluation';
         else if(seen.has(key)){rejected.duplicateDefinition++;ancestry.rejected='duplicate definition';}
-        else{seen.add(key);record.provenance={stage:'mining',seed,...ancestry};offspring.push(record);accepted++;}
+        else{remember?.();seen.add(key);record.provenance={stage:'mining',seed,...ancestry};offspring.push(record);accepted++;}
       }catch(error){if(error.code==='symmetry-required'){rejected.symmetry++;Object.assign(ancestry,{rejected:'unverified symmetry',symmetryBranch:error.symmetryBranch,symmetryVerified:false});}else{rejected.invalid++;failures.push({stage:'mutation',id,message:error.message});ancestry.rejected=error.message;}}
       if(ancestry.rejected)rejectionReasons.push({stage:'offspring',id,reason:ancestry.rejected});
       lineage.push(ancestry);onProgress({phase:'search',round,rounds,completed:(round-1)*population+index+1,total:rounds*population,accepted:offspring.length});
@@ -473,6 +483,7 @@ function mineCurrent({parents=[],archive=[],seed=20261207,rounds=3,population=12
     selection:`Attempts are allocated across source families. ${selection==='random'?'Uniform parent selection (benchmark baseline)':'Three-way k=8 archive-relative novelty tournaments'} uses independent per-slot parent and mutation random streams. Recommendations preserve family coverage and fill by descriptor diversity. No complexity objective.`,
     deduplication:'Versioned sufficient numerical geometry/equation key only. Zero or small descriptor distance never rejects a distinct definition: finite measurements and unknown masks cannot prove equivalence. This is not complete attractor equivalence or ambient-isotopy testing.',
     familyMutation:'Registered recipes retain their compiler version. Semantic recompilation requires an actual geometry match; custom edits use inherited rules. Legacy recipes are never implicitly converted to v2.',
+    ...(graphMode?{graphSearch:{...graphSearch.stats,policy:'Grow 2–4 lattice frames, rotate the motif and attach it to the spine. Exclude rigid grid duplicates and compare wiring against the twelve reference layouts, the working archive and this batch.'}}:{}),
     ...(useLoom?{loomEvaluator:LOOM_EVALUATOR,loomPolicy:'Keep layouts locks both stages. Explore mixes port-aligned layouts with common symmetry where possible. Within Loom, use wiring, link witnesses, transport and angular distributions in stage order, reducing equivalent child rolls by the common rotation group.'}:{}),
     constructionRulePolicy:'Family mode keeps each registered v3 mechanism. Explore allows a seeded 25% switch among the three registered v3 mechanisms. Within-mechanism mutations prioritize a declared discrete structural control in 60% of attempts. V1/v2 and custom equations are never implicitly converted to v3. Lineage records source and resulting mechanisms; successful mechanisms and source families are kept visible where the shortlist budget permits. No score bonus or historical novelty claim is attached to a mechanism change.',
     symmetryPolicy:'Prefer uses a seeded 90% guided choice and 10% deliberate unrestricted choice where a group action is available. Shortlists of at least five retain one accepted exploratory result and aim for 80% verified symmetry while keeping families represented. Strict requires actual numerical group/seed/map/root verification. Novelty distances and scores have no symmetry or complexity bonus.',

@@ -29,6 +29,12 @@ export function createSessionView({getContext,flushVariation,onFinds,onComplete,
     const el=$('#mine-rule-mode');
     el.options[0].textContent=loom?'Mix layouts and alternate':'Explore new construction rules';
     el.options[1].textContent=loom?'Keep the starting layouts':'Stay within the starting family';
+    el.options[2].hidden=!loom;
+    if(!loom&&el.value==='graphs')el.value='family';
+    if(loom&&el.value==='graphs'){
+      $('#rule-mode-help').textContent='Grow linked frames on a grid. Try several placements per find and favour wiring that differs from earlier graphs. Each result starts with one layout.';
+      return;
+    }
     if(loom){
       $('#rule-mode-help').textContent=el.value==='explore'?'Try different linked layouts and pair them across generations. Every child keeps both attachment points.':'Keep the chosen layouts and vary the child rolls, turning patterns and spine lengths.';
       return;
@@ -41,7 +47,7 @@ export function createSessionView({getContext,flushVariation,onFinds,onComplete,
     for(const id of ['mine-origin','mine-rule-mode','mine-symmetry','mine-seed','mine-size','session-rename','session-name'])$('#'+id).disabled=!store||busy||remote;
     for(const id of ['session-select','session-new','session-import'])$('#'+id).disabled=!store||busy;
     $('#mine-button').disabled=!store||!session||busy||remote;
-    $('#mine-button').textContent=session?.completedRunCount?'Mine another batch ↗':'Mine new variations ↗';
+    $('#mine-button').textContent=session?.completedRunCount?'Mine another batch ↗':$('#mine-rule-mode').value==='graphs'?'Mine new graphs ↗':'Mine new variations ↗';
     $('#cancel-mining').hidden=!running;
     $('#session-export').disabled=!store||!session||operation;
     const selectedRun=session?.runs?.find(run=>run.id===$('#session-run').value);
@@ -56,7 +62,7 @@ export function createSessionView({getContext,flushVariation,onFinds,onComplete,
     const settings=session?.settings??{};
     $('#mine-origin').value=settings.origin??'family:hopf-loom';
     if(!$('#mine-origin').value)$('#mine-origin').value='families';
-    $('#mine-rule-mode').value=settings.ruleMode??(settings.origin?'family':'explore');
+    $('#mine-rule-mode').value=settings.ruleMode??(settings.origin?'family':'graphs');
     $('#mine-symmetry').value=settings.symmetryMode??'prefer';
     $('#mine-symmetry').dispatchEvent(new Event('change'));
     $('#mine-seed').value=settings.seed??104729;
@@ -126,7 +132,8 @@ export function createSessionView({getContext,flushVariation,onFinds,onComplete,
     try{
       await render({settings:true});channel?.postMessage({id:session.id});
       const finds=result.discoveries??result.candidates;
-      status(`Saved batch ${session.completedRunCount}: ${result.metadata.attemptedOffspring} attempts → ${finds.length} finds · ${result.candidates.length} recommended. Next batch uses the updated archive and seed ${session.settings.seed}.`);onComplete();
+      const summary=result.metadata.graphSearch;
+      status(summary?`Saved ${finds.length} graphs from ${summary.proposals} proposed arrangements · ${summary.scored} compared · ${result.candidates.length} recommended. Next seed ${session.settings.seed}.`:`Saved batch ${session.completedRunCount} · ${result.metadata.attemptedOffspring} attempts → ${finds.length} finds · ${result.candidates.length} recommended. Next batch uses the updated archive and seed ${session.settings.seed}.`);onComplete();
     }catch(error){status('The batch is saved. Reload to restore the display. '+error.message);throw error;}
     finally{operation=false;lock();}
   }
@@ -162,8 +169,15 @@ export function createSessionView({getContext,flushVariation,onFinds,onComplete,
   }
   $('#mine-button').onclick=guarded(()=>startSearch());
   $('#cancel-mining').onclick=guarded(()=>failed('Batch stopped. Its inputs and all earlier results are saved.','stopped'));
-  $('#mine-origin').addEventListener('change',()=>{resumedParents=null;$('#mine-rule-mode').value=['new-rules','family:hopf-loom'].includes($('#mine-origin').value)?'explore':'family';ruleContext();parentContext();});
-  $('#mine-rule-mode').onchange=ruleContext;
+  function defaultMode(){
+    const origin=$('#mine-origin').value;
+    return origin==='family:hopf-loom'?'graphs':origin==='new-rules'?'explore':'family';
+  }
+  $('#mine-origin').addEventListener('change',()=>{resumedParents=null;$('#mine-rule-mode').value=defaultMode();ruleContext();parentContext();lock();});
+  $('#mine-rule-mode').onchange=()=>{
+    if($('#mine-origin').value==='family:hopf-loom')resumedParents=null;
+    ruleContext();lock();
+  };
   $('#session-select').onchange=exclusive(()=>activate($('#session-select').value));
   $('#session-new').onclick=exclusive(()=>create(`Mining session ${headers.length+1}`));
   $('#session-rename').onclick=exclusive(async()=>{await store.rename(session.id,$('#session-name').value,{expectedRevision:session.revision});session=await store.get(session.id);await render();channel?.postMessage({id:session.id});notify('Session renamed.');});
@@ -221,8 +235,8 @@ export function createSessionView({getContext,flushVariation,onFinds,onComplete,
         else await create('First expedition');
       }catch(error){status('Mining sessions could not be opened: '+error.message);$('#session-summary').textContent='Browser storage is unavailable. Existing saved recipes are unchanged.';lock();throw error;}
     },
-    useCurrentFind(){resumedParents=null;$('#mine-origin').value='current';$('#mine-rule-mode').value='family';ruleContext();parentContext();},
-    changedOrigin(){resumedParents=null;$('#mine-rule-mode').value=['new-rules','family:hopf-loom'].includes($('#mine-origin').value)?'explore':'family';ruleContext();parentContext();},
+    useCurrentFind(){resumedParents=null;$('#mine-origin').value='current';$('#mine-rule-mode').value='family';ruleContext();parentContext();lock();},
+    changedOrigin(){resumedParents=null;$('#mine-rule-mode').value=defaultMode();ruleContext();parentContext();lock();},
     isBusy:()=>operation||!!running||!!unsaved,
   };
 }
