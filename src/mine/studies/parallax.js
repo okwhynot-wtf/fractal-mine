@@ -46,6 +46,12 @@ function cycles(coords){
   for(const a of points)for(const d of [1600,40,1])if(points.has(a+d))count++;
   return count;
 }
+// A coordinate for each (mask, old cell, new cell) move. Two layouts
+// differing in just one local choice can occupy identical coarse voxels.
+export function tipDisplacements(p){
+  const moves=new Set(p.mode==='tips'?tips.matches[p.match-1][0]:[]);
+  return tips.moves.map((_,i)=>Number(moves.has(i)));
+}
 function shiftedTips(anchors,match){
   const [moves,witness]=tips.matches[match-1];
   const masks=[digits(anchors,0),digits(anchors,1)];

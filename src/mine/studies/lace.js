@@ -1,3 +1,4 @@
+import {matMul,rotation} from '../../engine/math.js';
 import {patterns} from './catalogue.js';
 
 import {I,C,O,frames,map,compose} from './similarities.js';
@@ -35,16 +36,22 @@ export function loom(m){
   edges.sort((a,b)=>a.start[0]-b.start[0]||a.start[1]-b.start[1]||a.start[2]-b.start[2]||b.axis-a.axis);
   return edges.map(({start,axis,group})=>map(start.map(x=>x/m),1/m,frames[axis],-1,group));
 }
+// Rotate the child frame about its own spine. Both attachment points stay fixed.
+function rolled(rows,degrees,include){
+  if(!degrees)return rows;
+  const R=rotation([1,0,0],degrees*Math.PI/180);
+  return rows.map(m=>include(m)?{...m,Q:matMul(m.Q,R)}:m);
+}
 export function mapsFor({kind,params}){
-  if(kind==='borromean')return loom(params.span);
-  if(kind==='compass')return wheel(5,.2);
+  if(kind==='borromean')return rolled(loom(params.span),params.roll,m=>m.group>=2);
+  if(kind==='compass')return rolled(wheel(params.spokes,params.radius/1000),params.roll,m=>m.edge>=0);
   const {edges}=patterns[params.pattern-1],inner=loom(10);
-  return wheel(6,5/21).flatMap(m=>edges.includes(m.edge)?inner.map(sub=>compose(m,sub)):[m]);
+  return rolled(wheel(6,5/21),params.roll,m=>edges.includes(m.edge)).flatMap(m=>edges.includes(m.edge)?inner.map(sub=>compose(m,sub)):[m]);
 }
 function include(m,kind,p){
   if(p.part==='all')return true;
   const {edge,group}=m;
-  if(kind==='compass')return p.part==='axis'?edge<0:p.part==='rim'?edge>=5:edge>=0&&edge<5;
+  if(kind==='compass')return p.part==='axis'?edge<0:p.part==='rim'?edge>=p.spokes:edge>=0&&edge<p.spokes;
   if(p.part==='single')return edge===patterns[p.pattern-1].edges[0];
   if(p.part==='rings')return group>=2;
   if(p.part==='frame')return group<2;
@@ -52,8 +59,8 @@ function include(m,kind,p){
   return group===['','','gold','teal','purple'].indexOf(p.part);
 }
 const palette=[[.46,.65,.79],[1,.94,.74],[1,.65,.24],[.2,.94,.85],[.75,.57,1]];
-function colour(m,kind){
-  if(kind==='compass')return m.edge<0?[.63,.73,.76]:m.edge<5?palette[2]:palette[3];
+function colour(m,kind,p){
+  if(kind==='compass')return m.edge<0?[.63,.73,.76]:m.edge<p.spokes?palette[2]:palette[3];
   return palette[m.group];
 }
 export function laceLines(data){
@@ -76,7 +83,7 @@ export function laceLines(data){
       offset+=6;
     }
   }
-  for(const m of outer)add(m,p.depth,colour(m,kind));
+  for(const m of outer)add(m,p.depth,colour(m,kind,p));
   // The film uses the 31st map in the rim configuration, a gold edge.
   const route=kind==='compass'?maps[2]:kind==='sixfold'?maps[2+patterns[p.pattern-1].edges[0]+22]:maps.find(m=>m.group===2);
   return {positions,colors,segments,route,maps};

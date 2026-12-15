@@ -1,12 +1,18 @@
-# Six spatial studies in Fractal Mine
+# Mining six spatial families
 
-Start with [Sixfold Lace](../#study-sixfold). Turn it sideways, choose **Zoom 42×** and watch a whole wheel emerge on a gold edge. Try Spokes next. In [Parallax](../#study-parallax) turn the two shapes, then press X, Y or Z to compare their shadows.
+In **Discover**, choose a family and start with **Explore the whole family**. Open a find, adjust **Shape**, then choose **Mine around this** for closer relatives. **Inspect** changes depth and isolates parts. Those display choices do not count as new shapes.
 
-**Share** keeps the study, settings, level and component selection in the URL. **Download recipe** saves those choices for Import recipe in Fractal Mine. **Download map data** gives numerical data for a separate implementation. The two short films show specific examples, Rim and seed 17. Zoom in the live viewer follows the current network.
+**Difference** is the average distance to up to five nearby designs from the same family. The search compares the batch with itself, starting recipes, saved finds and recent results from this session. It uses samples of the spatial distribution together with family-specific features such as relative spoke positions, tip contacts or occupied cells. Scores help compare siblings. They cannot establish mathematical novelty, and a similar score in another family has a different meaning.
+
+**Sixfold Lace** offers symmetry preferences when exploring all placements. A close search fixes the starting placement. In the other five families the construction itself determines which symmetries are possible. A close search can exhaust a finite selection, such as the 37 heights of the original Sixfold contact curve. Switch back to the whole family for more options.
+
+Start with [Sixfold Lace](../#study-sixfold). Turn it sideways, choose **Recursive journey** for a 42× zoom and watch a whole wheel emerge on a gold edge. Try Spokes next. In [Parallax](../#study-parallax) turn the two shapes, then press X, Y or Z in **Inspect** to compare their shadows.
+
+**Share** keeps the study, settings, level and component selection in the URL. **Download exact recipe** saves those choices for Import recipe in Fractal Mine. **Download map data** gives numerical data for a separate implementation. The two short films show specific examples, Rim and seed 17. Zoom in the live viewer follows the current network.
 
 ## [Sixfold · alternating lobes](../#study-lobes)
 
-Start with **Copper Sixfold**. Choose **Twin passages** to look through two opposite lobes. **Dive 4 levels** follows the first map four times. At each step the camera undoes that map's scale, translation and rotation. The display fades neighbouring material and resamples the next copy to keep its details visible.
+Start with **Copper Sixfold**. Choose **Journey → Viewpoint → Twin passages** to look through two opposite lobes. **Recursive journey** follows the first map four times. At each step the camera undoes that map's scale, translation and rotation. The display fades neighbouring material and resamples the next copy to keep its details visible.
 
 This sculpture and Sixfold Lace use different rules. The sculpture repeats the whole set around a ring. There is no input curve, solid ball or connecting mesh. The render places a lit sample at the centre of each selected finite address. The level and the apparent thickness of the samples are display settings. Use **Mark joins** to see one particular contact for each neighbouring pair. This need not be a complete list of contacts.
 
@@ -45,6 +51,8 @@ This argument concerns the ideal formulas. The viewer evaluates the two addresse
 Begin with the unit segment from O = (0,0,0) to E = (1,0,0). At each level replace every segment with an oriented copy of the whole first graph. A map record gives a translation t, a positive scale r and a rotation Q in row-major order. Apply **F(x) = t + r Qx** to column vectors. Thus the endpoints of any image are t and t + rQE. Use the full map list at every level. The filters isolate descendants of selected outer edges.
 
 ### [Compass Lace](../#study-compass)
+
+The following counts and dimensions refer to the reference designs. Compass Lace can use 3–10 spokes and a radius of 0.120–0.300. Child roll in degrees replaces Q by Q Rₓ(roll) on the spokes and rim. In Borromean Loom it acts on ring segments only. In Sixfold Lace it acts on each selected wheel edge before composition with the inserted Loom. Both endpoints on the local x axis stay fixed. This does not rule out new intersections elsewhere.
 
 Divide the unit segment in half at C. On the perpendicular plane draw a regular pentagon around C with radius 1/5. Connect every corner to C and keep the rim. This gives twelve maps. For the spine halves use Q = I. For each other edge a → b, set t = a, r = |b − a|, d = (b − a)/r and use the three columns d, E and d × E for Q.
 
@@ -92,4 +100,4 @@ For each of the twelve records reshape A as a 3 × 3 row-major matrix. Use
 
 The scale varies within each image. Start from the origin and compose one map per level. The whole bloom has twelve separated lobes. Isolating lobe i adds its map to the outside of the composition, then frames that image. The renderer shows all addresses up to level four and a repeatable stratified sample of 180,000 beyond that. The working dimension estimate of about 2.291 comes from the varying contraction rates.
 
-The six studies have dedicated controls. Their records are saved with the main collection and can be shared or exported. They are separate from the general novelty miner and its scoring archive.
+In Bloom variations, scale each h by the bend percentage and replace A by the copy size multiplier times Rᵥ(roll) A, rotating around the axis through v. At zero bend the maps are similarities. The dimension estimate above is specific to the original Bloom. Download map data for the adjusted matrices. Bloom and Parallax use turntable playback. The other four families also support zooming through a recursive copy when viewing the full design.

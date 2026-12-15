@@ -1,4 +1,5 @@
-import maps from './bloom.json' with {type:'json'};
+import {matMul,rotation} from '../../engine/math.js';
+import reference from './bloom.json' with {type:'json'};
 
 export function bend([x,y,z],{v,A,h}){
   const r=x*x+y*y+z*z;
@@ -11,9 +12,19 @@ export function bend([x,y,z],{v,A,h}){
   ];
 }
 
+// Same radial spin at all twelve vertices, with independently scaled bend.
+export function bloomMaps({roll=0,size=100,curve=100}={}){
+  if(!roll&&size===100&&curve===100)return reference;
+  return reference.map(({v,A,h})=>({
+    v,A:matMul(rotation(v,roll*Math.PI/180),A).map(x=>x*size/100),
+    h:h.map(x=>x*curve/100)
+  }));
+}
+
 // Evenly stratified addresses in base 12. An isolated lobe adds one outer map.
-export function bloom({depth,part}){
-  const total=12**depth,count=Math.min(total,180000);
+export function bloom(p,budget=180000){
+  const {depth,part}=p,maps=bloomMaps(p);
+  const total=12**depth,count=Math.min(total,budget);
   const positions=new Float32Array(count*3),colors=new Float32Array(count*3);
   let state=8801;
   for(let i=0;i<count;i++){

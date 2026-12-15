@@ -3,7 +3,7 @@ import {lobeModel} from './lobes.js';
 // Use one sample per address when feasible. For larger levels, stratify
 // by *outer* address prefix, keeping every sector equally represented.
 const copper=[[.94,.4,.105],[.2,.4,.365],[.12,.26,.32],[.026,.46,.41],[.22,.33,.39],[.6,.32,.15]];
-export function lobeCloud(p,budget=345600){
+export function lobeCloud(p,budget=345600,lighting=true){
   const model=lobeModel(p),{maps,n,r,h}=model;
   const sectors=p.part==='single'?1:p.part==='adjacent'?2:n;
   const total=sectors*n**(p.depth-1);
@@ -26,6 +26,7 @@ export function lobeCloud(p,budget=345600){
     positions[j]=x;positions[j+1]=y;positions[j+2]=z;
     colors[j]=ink[0];colors[j+1]=ink[1];colors[j+2]=ink[2];
   }
+  if(!lighting)return {positions,colors,model,count,total};
   // Estimate local relief from the density of nearby samples. This affects
   // light only. Every vertex stays at its actual finite address centre.
   const extent=Math.hypot(1,h)/(1-r);

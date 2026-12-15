@@ -1,3 +1,4 @@
+import {readRecipe,studySchema} from './studies/catalogue.js';
 /** Bounded JSON and portable-session integrity. Imported history is data, not code. */
 import {canonicalStringify,sanitizeConfig,importRecord,RECORD_SCHEMA} from './records.js';
 import {gzipText,ungzipText,toBase64,fromBase64} from './session-codec.js';
@@ -54,9 +55,9 @@ export async function checkedData(input,options={}){
   const data=jsonData(input,options),seenConfigs=new Set(),savedRecords=[];let configurations=0;
   function visit(value){
     if(!value||typeof value!=='object')return;
-    if(plain(value)&&Array.isArray(value.components)&&Array.isArray(value.rules)){
+    if(plain(value)&&(value.schema===studySchema||Array.isArray(value.components)&&Array.isArray(value.rules))){
       if(++configurations>SESSION_LIMITS.configurations)fail('data-limit','A session may contain at most 50,000 configuration occurrences.');
-      const key=canonicalStringify(value);if(!seenConfigs.has(key)){sanitizeConfig(value);seenConfigs.add(key);}
+      const key=canonicalStringify(value);if(!seenConfigs.has(key)){if(value.schema===studySchema)readRecipe(value);else sanitizeConfig(value);seenConfigs.add(key);}
       return;
     }
     if(value.schema===RECORD_SCHEMA)savedRecords.push(value);
@@ -68,7 +69,7 @@ export async function checkedData(input,options={}){
 
 export function configurationCount(value){
   if(!value||typeof value!=='object')return 0;
-  if(plain(value)&&Array.isArray(value.components)&&Array.isArray(value.rules))return 1;
+  if(plain(value)&&(value.schema===studySchema||Array.isArray(value.components)&&Array.isArray(value.rules)))return 1;
   return Object.values(value).reduce((n,v)=>n+configurationCount(v),0);
 }
 

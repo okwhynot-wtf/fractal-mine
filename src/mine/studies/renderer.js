@@ -164,7 +164,11 @@ export class StudyRenderer{
   }
   stop(){
     cancelAnimationFrame(this.frame);this.frame=null;
-    this.controls.autoRotate=false;this.controls.enabled=true;
+    this.controls.autoRotate=false;this.controls.enabled=true;this.animateAt=null;
+    if(this.turning){
+      for(const o of this.objects){o.rotation.z=0;o.position.setScalar(0);}
+      this.turning=false;this.draw();
+    }
     if(this.child){
       const parent=this.objects[0];
       parent.remove(this.child);this.child.material.dispose();this.child=null;
@@ -175,31 +179,51 @@ export class StudyRenderer{
     }
     this.onMotion('');
   }
-  spin(){
-    this.stop();this.controls.autoRotate=true;
-    let last=performance.now();
-    const tick=now=>{
-      this.controls.update(Math.min(.05,(now-last)/1000));last=now;
-      this.frame=requestAnimationFrame(tick);
-    };
-    this.frame=requestAnimationFrame(tick);this.onMotion('Turning');
+  pause(){
+    cancelAnimationFrame(this.frame);this.frame=null;
   }
-  dive(){
-    if(!this.route)return;
-    this.view('tilt');
+  play(seconds){
+    this.pause();
+    const start=performance.now()-this.progress*seconds*1000;
+    const tick=now=>{
+      this.progress=clamp((now-start)/(seconds*1000));
+      this.animateAt(this.progress);
+      if(this.progress<1)this.frame=requestAnimationFrame(tick);
+      else this.stop();
+    };
+    this.frame=requestAnimationFrame(tick);
+  }
+  seek(t){
+    this.pause();this.progress=clamp(t);this.animateAt(this.progress);
+  }
+  prepare(turn,generations,viewpoint){
+    this.stop();this.progress=0;
+    this.controls.enabled=false;
+    if(turn||!this.route){
+      this.turning=true;
+      this.animateAt=t=>{
+        for(const o of this.objects){
+          o.rotation.z=2*Math.PI*t;
+          o.position.copy(this.center).applyQuaternion(o.quaternion).negate().add(this.center);
+        }
+        this.draw();this.onMotion('Rotation · '+Math.round(360*t)+'°',t);
+      };
+      return;
+    }
+    this.view(viewpoint);
     const {Q,r}=this.route,root=this.objects[0];
     const rotation=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().set(
       Q[0],Q[1],Q[2],0,Q[3],Q[4],Q[5],0,Q[6],Q[7],Q[8],0,0,0,0,1));
-    const lobes=this.kind==='lobes',generations=lobes?4:1;
+    const lobes=this.kind==='lobes';
     const offset=lobes?xyz(...this.route.t):xyz(...apply(this.route,[.5,0,0])).sub(xyz(.5,0,0));
     this.opacity=root.material.opacity;
     const Child=lobes?THREE.Points:THREE.LineSegments;
     const child=this.child=new Child(root.geometry,root.material.clone());
     child.position.copy(offset);child.quaternion.copy(rotation);child.scale.setScalar(r);
     root.add(child);this.controls.enabled=false;
-    const inverse=rotation.clone().invert(),start=performance.now();
-    const tick=now=>{
-      const progress=clamp((now-start)/(lobes?24000:11000))*generations;
+    const inverse=rotation.clone().invert();
+    this.animateAt=t=>{
+      const progress=t*generations;
       const level=Math.min(generations-1,Math.floor(progress)),u=smooth(progress-level),scale=r**(-u);
       // At u=1 the parent transform is exactly the inverse of the selected map.
       root.quaternion.identity().slerp(inverse,u);root.scale.setScalar(scale);
@@ -211,10 +235,7 @@ export class StudyRenderer{
         child.material.opacity=this.opacity*smooth(clamp(4*u));
         root.material.opacity=this.opacity*(1-smooth(clamp((u-.42)/.45)));
       }
-      this.draw();this.onMotion('Following one copy · '+(r**(-level)*scale).toFixed(1)+'×');
-      if(progress<generations)this.frame=requestAnimationFrame(tick);
-      else{this.stop();this.onMotion('Whole pattern recovered · '+(r**(-generations)).toFixed(1)+'×');}
+      this.draw();this.onMotion('Following one copy · '+(r**(-level)*scale).toFixed(1)+'×',t);
     };
-    this.frame=requestAnimationFrame(tick);
   }
 }

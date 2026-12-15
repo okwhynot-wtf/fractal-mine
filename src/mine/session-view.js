@@ -1,6 +1,7 @@
 import {openSessionStore} from './sessions.js';
 import {SESSION_LIMITS} from './session-data.js';
-import {bootstrapArchive,sessionFinds,nextBatchSettings} from './session-results.js';
+import {studySchema,studies} from './studies/catalogue.js';
+import {searchArchive,sessionFinds,nextBatchSettings} from './session-results.js';
 
 const ACTIVE_KEY='fractal-mine-active-session-v1';
 const $=selector=>document.querySelector(selector);
@@ -9,7 +10,7 @@ const compact=records=>records.map(({id,name,config})=>({id,name,config:structur
 const parentsFrom=options=>options?.parents??options?.replayInput?.parents?.map(config=>({id:config.id,name:config.name,config}));
 
 /** All durable writes happen before a worker starts or a completed batch is announced. */
-export function createSessionView({getContext,flushVariation,onFinds,onComplete,onBusy,notify,download,dialog}) {
+export function createSessionView({getContext,onOrigin,onBrowse,flushVariation,onFinds,onComplete,onBusy,notify,download,dialog}) {
   let store,session,headers=[],worker,operation=false,running=null,unsaved=null,resumedParents=null,backedUpRunId=null,activationEpoch=0;
   const status=message=>{$('#mining-status').textContent=message;};
   const guarded=fn=>async(...args)=>{try{await fn(...args);}catch(error){notify(error.message);console.error(error);}};
@@ -21,16 +22,41 @@ export function createSessionView({getContext,flushVariation,onFinds,onComplete,
   $('#mine-origin').closest('label').insertAdjacentHTML('afterend','<p id="mine-parent-context" class="small" hidden></p>');
   function parentContext(){
     const current=$('#mine-origin').value==='current',label=$('#mine-parent-context');label.hidden=!current;
-    label.textContent=resumedParents?.length?`Continuing around ${resumedParents[0].name??resumedParents[0].config?.name??'the saved starting recipe'}. Use “Mine around this” in Explore to switch finds.`:'The next batch starts from the find currently open in Explore.';
+    label.textContent=resumedParents?.length?`Continuing around ${resumedParents[0].name??resumedParents[0].config?.name??'the saved starting recipe'}. Use “Mine around this” in Explore to switch finds.`:'Starting from '+(getContext('current').parents[0]?.name??'the current find')+' in Explore.';
   }
   function ruleContext(){
     const origin=$('#mine-origin').value;
-    const loom=origin==='family:hopf-loom'||(origin==='current'&&(resumedParents?.[0]?.config??getContext(origin).parents[0]?.config)?.family==='hopf-loom');
+    const current=origin==='current'?(resumedParents?.[0]?.config??getContext(origin).parents[0]?.config):null;
+    const family=current?.schema===studySchema?current.kind:current?.design?.familyId??(origin.startsWith('family:')?origin.slice(7):'');
+    const loom=family==='hopf-loom'||current?.family==='hopf-loom';
+    const spatial=Object.hasOwn(studies,family),symmetry=$('#mine-symmetry');
+    onOrigin?.(family);
     const el=$('#mine-rule-mode');
     el.options[0].textContent=loom?'Mix layouts and alternate':'Explore new construction rules';
     el.options[1].textContent=loom?'Keep the starting layouts':'Stay within the starting family';
     el.options[2].hidden=!loom;
     if(!loom&&el.value==='graphs')el.value='family';
+    symmetry.closest('label').hidden=$('#symmetry-help').hidden=spatial&&(family!=='sixfold'||el.value!=='explore');
+    if(spatial){
+      el.options[0].textContent='Explore the whole family';
+      el.options[1].textContent='Vary the starting design';
+      const [wide,near]={
+        lobes:['Try joined tips, varying heights and free arrangements.','Keep the lobe rule and count. The original follows its height curve.'],
+        sixfold:['Explore 160 placements and turn the inserts.','Keep the starting placements and vary the insert roll.'],
+        parallax:['Try seeded routes, cycle counts and matching tips.','Keep the route type and mask order. Original masks vary by matching tips.'],
+        compass:['Change the spoke count, radius and child roll.','Keep the spoke count and vary the radius and roll.'],
+        borromean:['Change spine length and turn the ring copies.','Keep the spine length and vary the ring roll.'],
+        bloom:['Change copy size, bend and rotation at all twelve vertices.','Make smaller changes to size, bend and rotation.']
+      }[family];
+      $('#rule-mode-help').textContent=(el.value==='explore'?wide:near)+' Compare shapes with previous finds in this family.';
+      if(family==='sixfold')$('#symmetry-help').textContent=symmetry.value==='strict'?'Use only the ten placements with rotational symmetry.':symmetry.value==='prefer'?'Favour the ten symmetric placements.':'Use all 160 placements without preference.';
+      return;
+    }
+    $('#symmetry-help').textContent={
+      prefer:'Mostly balanced arrangements, with room for unexpected departures.',
+      strict:'Only candidates that pass the rotational symmetry checks enter the results.',
+      unrestricted:'Explore freely, with no symmetry requirement.'
+    }[symmetry.value];
     if(loom&&el.value==='graphs'){
       $('#rule-mode-help').textContent='Grow linked frames on a grid. Try several placements per find and favour wiring that differs from earlier graphs. Each result starts with one layout.';
       return;
@@ -64,7 +90,6 @@ export function createSessionView({getContext,flushVariation,onFinds,onComplete,
     if(!$('#mine-origin').value)$('#mine-origin').value='families';
     $('#mine-rule-mode').value=settings.ruleMode??(settings.origin?'family':'graphs');
     $('#mine-symmetry').value=settings.symmetryMode??'prefer';
-    $('#mine-symmetry').dispatchEvent(new Event('change'));
     $('#mine-seed').value=settings.seed??104729;
     $('#mine-size').value=settings.rounds??3;
     const prior=session?.runs.at(-1),parents=parentsFrom(prior?.replayOptions);
@@ -104,6 +129,7 @@ export function createSessionView({getContext,flushVariation,onFinds,onComplete,
     session=await store.get(id);$('#session-run').value='';
     try{localStorage.setItem(ACTIVE_KEY,id);}catch{/* Only this convenience pointer uses localStorage. */}
     await render({settings:true});
+    if(session.completedRunCount)onBrowse();
     status(session.completedRunCount?'Session restored. Continue with the saved archive and next search seed.':session.activeRunId?'This session has a running batch. It will unlock after completion or recovery.':'Ready. Each batch is saved automatically in this session.');
   }
   async function create(name,settings={}) {
@@ -133,6 +159,10 @@ export function createSessionView({getContext,flushVariation,onFinds,onComplete,
       await render({settings:true});channel?.postMessage({id:session.id});
       const finds=result.discoveries??result.candidates;
       const summary=result.metadata.graphSearch;
+      if(!finds.length&&result.metadata.evaluation?.kind){
+        status('No unseen variations found here. Choose “Explore the whole family” or a different starting design.');
+        return;
+      }
       status(summary?`Saved ${finds.length} graphs from ${summary.proposals} proposed arrangements · ${summary.scored} compared · ${result.candidates.length} recommended. Next seed ${session.settings.seed}.`:`Saved batch ${session.completedRunCount} · ${result.metadata.attemptedOffspring} attempts → ${finds.length} finds · ${result.candidates.length} recommended. Next batch uses the updated archive and seed ${session.settings.seed}.`);onComplete();
     }catch(error){status('The batch is saved. Reload to restore the display. '+error.message);throw error;}
     finally{operation=false;lock();}
@@ -144,9 +174,10 @@ export function createSessionView({getContext,flushVariation,onFinds,onComplete,
       await flushVariation();
       const seed=Number($('#mine-seed').value);
       if(!Number.isInteger(seed)||seed<0||seed>4294967295)throw new Error('Use a search seed from 0 to 4,294,967,295.');
-      const origin=$('#mine-origin').value,{catalogue,saved,parents}=getContext(origin);
+      const origin=$('#mine-origin').value,{catalogue,saved,parents,spatialSaved}=getContext(origin);
+      const sources=resumedParents??compact(parents);
       const settings={origin,seed,symmetryMode:$('#mine-symmetry').value,ruleMode:$('#mine-rule-mode').value,rounds:+$('#mine-size').value};
-      const options=replayOptions??{parents:resumedParents??compact(parents),familyMode:'preserve',ruleMode:settings.ruleMode,symmetryMode:settings.symmetryMode,archive:session.archiveCheckpoint??bootstrapArchive(catalogue,saved),seed,rounds:settings.rounds,population:12,evaluation:catalogue.metadata.evaluation};
+      const options=replayOptions??{parents:sources,familyMode:'preserve',ruleMode:settings.ruleMode,symmetryMode:settings.symmetryMode,archive:searchArchive(session,sources[0]?.config,catalogue,saved,spatialSaved),seed,rounds:settings.rounds,population:12,evaluation:catalogue.metadata.evaluation};
       if(!replayOptions&&[...options.parents,...(options.archive?.records??[])].some(r=>r.config?.family==='hopf-loom'))
         options.evaluation={...options.evaluation,maxCurves:10000};
       if(replayOptions)Object.assign(settings,{seed:options.seed,rounds:options.rounds,symmetryMode:options.symmetryMode,ruleMode:options.ruleMode??'family'});
@@ -171,9 +202,10 @@ export function createSessionView({getContext,flushVariation,onFinds,onComplete,
   $('#cancel-mining').onclick=guarded(()=>failed('Batch stopped. Its inputs and all earlier results are saved.','stopped'));
   function defaultMode(){
     const origin=$('#mine-origin').value;
-    return origin==='family:hopf-loom'?'graphs':origin==='new-rules'?'explore':'family';
+    return origin==='family:hopf-loom'?'graphs':origin==='new-rules'||origin.startsWith('family:')&&Object.hasOwn(studies,origin.slice(7))?'explore':'family';
   }
   $('#mine-origin').addEventListener('change',()=>{resumedParents=null;$('#mine-rule-mode').value=defaultMode();ruleContext();parentContext();lock();});
+  $('#mine-symmetry').onchange=ruleContext;
   $('#mine-rule-mode').onchange=()=>{
     if($('#mine-origin').value==='family:hopf-loom')resumedParents=null;
     ruleContext();lock();
@@ -190,7 +222,7 @@ export function createSessionView({getContext,flushVariation,onFinds,onComplete,
       const restored=await store.import(await file.text());await activate(restored.id);
       notify('Session restored. Earlier sessions and My finds are unchanged.');channel?.postMessage({id:session.id});
   });
-  $('#session-run').onchange=guarded(showRuns);
+  $('#session-run').onchange=guarded(async()=>{await showRuns();onBrowse();});
   $('#session-receipt').onclick=()=>{const run=session.runs.find(item=>item.id===$('#session-run').value);download(run.result.receipt,`mining-batch-${run.sequence}-receipt.json`);};
   $('#session-repeat').onclick=guarded(async()=>{
     if(operation||running||unsaved)return;
@@ -235,7 +267,7 @@ export function createSessionView({getContext,flushVariation,onFinds,onComplete,
         else await create('First expedition');
       }catch(error){status('Mining sessions could not be opened: '+error.message);$('#session-summary').textContent='Browser storage is unavailable. Existing saved recipes are unchanged.';lock();throw error;}
     },
-    useCurrentFind(){resumedParents=null;$('#mine-origin').value='current';$('#mine-rule-mode').value='family';ruleContext();parentContext();lock();},
+    useCurrentFind(){resumedParents=compact(getContext('current').parents);$('#mine-origin').value='current';$('#mine-rule-mode').value='family';ruleContext();parentContext();lock();},
     changedOrigin(){resumedParents=null;$('#mine-rule-mode').value=defaultMode();ruleContext();parentContext();lock();},
     isBusy:()=>operation||!!running||!!unsaved,
   };
