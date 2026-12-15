@@ -1,0 +1,59 @@
+# Five spatial studies in Fractal Mine
+
+Start with [Sixfold Lace](../#study-sixfold). Turn it sideways, choose **Zoom 42×** and watch a whole wheel emerge on a gold edge. Try Spokes next. In [Parallax](../#study-parallax) turn the two shapes, then press X, Y or Z to compare their shadows.
+
+**Share** keeps the study, settings, level and component selection in the URL. **Download recipe** saves those choices for Import recipe in Fractal Mine. **Download map data** gives numerical data for a separate implementation. The two short films show specific examples, Rim and seed 17. Zoom in the live viewer follows the current network.
+
+## Three networks of straight edges
+
+Begin with the unit segment from O = (0,0,0) to E = (1,0,0). At each level replace every segment with an oriented copy of the whole first graph. A map record gives a translation t, a positive scale r and a rotation Q in row-major order. Apply **F(x) = t + r Qx** to column vectors. Thus the endpoints of any image are t and t + rQE. Use the full map list at every level. The filters isolate descendants of selected outer edges.
+
+### [Compass Lace](../#study-compass)
+
+Divide the unit segment in half at C. On the perpendicular plane draw a regular pentagon around C with radius 1/5. Connect every corner to C and keep the rim. This gives twelve maps. For the spine halves use Q = I. For each other edge a → b, set t = a, r = |b − a|, d = (b − a)/r and use the three columns d, E and d × E for Q.
+
+### [Borromean Loom](../#study-borromean)
+
+Use a spine of even length m, initially 8. Centre the rectangle with corners (±2, ±1, 0) and its two cyclic coordinate permutations at (m/2, 0, 0). Join that centre to (m/2, 0, 1). Divide all lines into positive unit edges. For an edge starting at p use t = p/m, r = 1/m and one of these rotations.
+
+- Along x use (x,y,z).
+- Along y use (−y,x,z).
+- Along z use (−z,y,x).
+
+There are m + 37 maps. The three rings illustrate collective linking when considered on their own. The spine and bridge also connect the full graph.
+
+### [Sixfold Lace](../#study-sixfold)
+
+Change the Compass polygon to a hexagon of radius 5/21. All twelve non-axial edges now have the same length. Choose exactly six. On each chosen edge replace F by the 47 compositions F ∘ L, using the Loom above with m = 10. The numbers 0–5 denote spokes and 6–11 denote successive sides. Group 0 denotes the plain edges or spine, 1 the short bridge, and 2–4 the rectangles.
+
+Each resulting wheel has 290 maps, with scales 1/2 twice, 5/21 six times and 1/42 another 282 times. Their squared scales sum to 1. The dimension 2 result uses separation as well as that equation. One can enclose the maps in a double cone of slope 4/7 about the spine. Its two ends taper to the endpoints. Neighbours at a wheel junction make angles of at least 60°, more than twice the half-angle of the cone. The ten-unit Loom also fits inside this cone along each edge.
+
+The 924 possible placements reduce to 160 when rotations of the wheel are identified. This counts arrangements, with no claim that all 160 differ topologically. The first graph has 255 vertices and 36 independent cycles. The live viewer expands up to 84,100 edges at once. The zoom reveals the chosen child in more detail and fades its neighbours as the camera enters it.
+
+## [Parallax](../#study-parallax)
+
+The gold and teal structures differ in space but give identical counts along each coordinate axis. The viewer measures the number of unequal bins from integer positions before projecting the points to a screen. Colour, overlap and antialiasing can affect the display.
+
+The map data contains two binary words. At level j the bit selects one of two shift lists. For each anchor g and each of the four shifts b in that list, form a digit d = g + b. Its map is **F(x) = (d + x) / 39**. Each bit chooses 612 maps.
+
+- At level one plot the centres (d + 0.5)/39, adding 0.5 to every coordinate.
+- At level two, for each first digit use the next bit to choose the shifts for a second digit e. Plot (39d + e + 0.5)/1521.
+- When repeatRoot is true, use the same 153 anchors twice. Otherwise use childAnchors[i] for children of anchor i. The four shifted copies share the same child layout, even across different mask choices.
+
+Original uses the fixed construction. Choose cycle count uses one fixed pair of rerouted paths per count, from 8 to 67. These are independent cycles of the first face-contact graph for each mask. A new cycle need not wind around the opposite colour. In this search the rank of the first-level linking matrix stays four.
+
+[Matched tips](../#study-parallax?mode=tips) explores a different change. Move terminal cells on the two original masks together. Among the menus of 25 movable tips per colour, 480 joint choices preserve matching projections between the two colours. The projections can change from the original. Match 1 is the original pair. Every other choice gives an example of a 3D displacement with different ordered-pair counts. For example, match 2 contains nine pairs in mask 0 with displacement (3, −1, 2) and eight in mask 1. Here the download provides masks directly. Use the word bits to select a list of digits at each level.
+
+Seeded routes use a coupled random variation. A reproducible draw uses SHA-256 of the UTF-8 decimal seed, a slash and the preceding anchor coordinates as bytes in order, with no shift or mask labels. Interpret the digest as a big-endian integer, reduce modulo the product of the two path counts (196190806422 and 87359641609), then take quotient and remainder by the second count. The path tables in the generator select the corresponding two monotone routes. A two-level map download already contains all resulting anchors.
+
+Matching shadows do not settle the topology of an infinite component. In particular the distinction proved for the original binary sequences is not assumed to extend to rerouted examples.
+
+## [Spatial Bloom](../#study-bloom)
+
+For each of the twelve records reshape A as a 3 × 3 row-major matrix. Use
+
+    F(x) = v + A(x + h |x|²) / (1 + 2 h·x + |h|² |x|²).
+
+The scale varies within each image. Start from the origin and compose one map per level. The whole bloom has twelve separated lobes. Isolating lobe i adds its map to the outside of the composition, then frames that image. The renderer shows all addresses up to level four and a repeatable stratified sample of 180,000 beyond that. The working dimension estimate of about 2.291 comes from the varying contraction rates.
+
+The five studies have dedicated controls. Their records are saved with the main collection and can be shared or exported. They are separate from the general novelty miner and its scoring archive.
