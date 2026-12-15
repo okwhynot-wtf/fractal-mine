@@ -1,11 +1,13 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {laceLines,apply} from './lace.js';
+import {lobeCloud} from './lobe-cloud.js';
+import {lobeObject} from './lobe-light.js';
 import {bloom} from './bloom.js';
 import {parallax,shadowDifference} from './parallax.js';
 
 const xyz=(...v)=>new THREE.Vector3(...v);
-const directions={X:[1,0,0],Y:[0,1,0],Z:[0,0,1],tilt:[.64,.75,.98]};
+const directions={ring:[.19,-.33,.91],passages:[-1,0,1],portrait:[.546,-.674,.497],X:[1,0,0],Y:[0,1,0],Z:[0,0,1],tilt:[.64,.75,.98]};
 const smooth=t=>t*t*(3-2*t);
 const clamp=t=>Math.min(1,Math.max(0,t));
 
@@ -43,7 +45,7 @@ export class StudyRenderer{
   }
   clear(){
     this.stop();
-    for(const o of this.objects){o.material.dispose();o.geometry.dispose();}
+    for(const o of this.objects)o.traverse(part=>{part.material.dispose();part.geometry.dispose();});
     this.scene.clear();this.objects=[];this.px=null;this.route=null;
   }
   dispose(){
@@ -66,6 +68,12 @@ export class StudyRenderer{
         this.objects.push(points({positions},i?0x3ce0cf:0xffb14b,p.depth===1?4:1.1,p.depth===1?.96:.08));
       });
       detail={tip:px.tip,cycles:px.cycles,pair:px.pair,words:px.words,count:612**p.depth};
+    }else if(kind==='lobes'){
+      this.lobeView=p.mode==='tips'?'ring':'portrait';
+      const cloud=lobeCloud(p);
+      this.objects.push(lobeObject(cloud,p.part==='contacts'));
+      if(p.part==='all')this.route=cloud.model.maps[0];
+      detail={...cloud.model,count:cloud.count,total:cloud.total,zoom:1/cloud.model.r};
     }else if(kind==='bloom'){
       const cloud=bloom(p);
       this.objects.push(points(cloud,0xffffff,[0,9,6,3.7,2,1.25,1.25,1.25,1.25][p.depth],p.depth<=4?.92:.29));
@@ -81,13 +89,14 @@ export class StudyRenderer{
     for(const o of this.objects)if(o.isPoints)o.userData.alpha=o.material.opacity;
     this.scene.add(...this.objects);
     this.center=xyz();
-    if(kind==='bloom'&&p.part||kind==='sixfold'&&p.part==='single')this.objects[0].geometry.boundingBox.getCenter(this.center);
+    if(kind==='bloom'&&p.part||kind==='sixfold'&&p.part==='single'||kind==='lobes'&&['single','adjacent'].includes(p.part))this.objects[0].geometry.boundingBox.getCenter(this.center);
     if(!keep||p.part==='single'||!this.halfWidth)this.view(['compass','sixfold'].includes(kind)&&p.part!=='single'?'X':'tilt');
     else this.resize();
     return detail;
   }
   view(name){
     if(!this.objects.length)return;
+    if(name==='tilt'&&this.kind==='lobes')name=this.lobeView;
     this.stop();
     const cam=this.camera;
     this.controls.target.copy(this.center);cam.zoom=1;
@@ -96,7 +105,7 @@ export class StudyRenderer{
     this.controls.update();
     // Snap after OrbitControls' polar-angle clamp. On Z choose an explicit up vector.
     cam.position.copy(this.center).addScaledVector(dir,50);
-    if(name==='Z')cam.up.set(0,1,0);
+    if(name==='Z'||name==='passages')cam.up.set(0,1,0);
     cam.lookAt(this.center);cam.up.set(0,0,1);
     cam.updateMatrixWorld();
     const basis=cam.matrixWorldInverse.elements;
@@ -134,7 +143,11 @@ export class StudyRenderer{
     if(!this.w||!this.objects.length)return;
     const r=this.renderer;r.clear();
     // Increase contrast on zoom without burning dense regions to white on small screens.
-    for(const o of this.objects)if(o.isPoints){
+    for(const o of this.objects)if(o.isPoints&&this.kind==='lobes'){
+      const size=Math.max(1.3,o.userData.baseSize*Math.pow(Math.min(this.w,this.h)*r.getPixelRatio()/460,.7)*Math.sqrt(this.camera.zoom));
+      o.material.uniforms.size.value=Math.min(size,18);
+      if(this.child)this.child.material.uniforms.size.value=o.material.uniforms.size.value;
+    }else if(o.isPoints){
       const density=Math.max(.65,Math.min(this.w,this.h)/390*r.getPixelRatio());
       o.material.opacity=Math.min(.98,o.userData.alpha*density*Math.max(1,this.camera.zoom));
     }
@@ -156,7 +169,9 @@ export class StudyRenderer{
       const parent=this.objects[0];
       parent.remove(this.child);this.child.material.dispose();this.child=null;
       parent.position.set(0,0,0);parent.quaternion.identity();parent.scale.setScalar(1);
-      parent.material.opacity=this.opacity;this.draw();
+      if(this.kind==='lobes')parent.material.uniforms.reveal.value=1;
+      else parent.material.opacity=this.opacity;
+      this.draw();
     }
     this.onMotion('');
   }
@@ -175,22 +190,30 @@ export class StudyRenderer{
     const {Q,r}=this.route,root=this.objects[0];
     const rotation=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().set(
       Q[0],Q[1],Q[2],0,Q[3],Q[4],Q[5],0,Q[6],Q[7],Q[8],0,0,0,0,1));
-    const offset=xyz(...apply(this.route,[.5,0,0])).sub(xyz(.5,0,0));
+    const lobes=this.kind==='lobes',generations=lobes?4:1;
+    const offset=lobes?xyz(...this.route.t):xyz(...apply(this.route,[.5,0,0])).sub(xyz(.5,0,0));
     this.opacity=root.material.opacity;
-    const child=this.child=new THREE.LineSegments(root.geometry,root.material.clone());
+    const Child=lobes?THREE.Points:THREE.LineSegments;
+    const child=this.child=new Child(root.geometry,root.material.clone());
     child.position.copy(offset);child.quaternion.copy(rotation);child.scale.setScalar(r);
     root.add(child);this.controls.enabled=false;
     const inverse=rotation.clone().invert(),start=performance.now();
     const tick=now=>{
-      const t=clamp((now-start)/11000),u=smooth(t),scale=r**(-u);
+      const progress=clamp((now-start)/(lobes?24000:11000))*generations;
+      const level=Math.min(generations-1,Math.floor(progress)),u=smooth(progress-level),scale=r**(-u);
       // At u=1 the parent transform is exactly the inverse of the selected map.
       root.quaternion.identity().slerp(inverse,u);root.scale.setScalar(scale);
       root.position.copy(offset).applyQuaternion(root.quaternion).multiplyScalar(-scale*smooth(clamp(1.6*u)));
-      child.material.opacity=this.opacity*smooth(clamp(4*u));
-      root.material.opacity=this.opacity*(1-smooth(clamp((u-.42)/.45)));
-      this.draw();this.onMotion('Following one copy · '+scale.toFixed(1)+'×');
-      if(t<1)this.frame=requestAnimationFrame(tick);
-      else{this.stop();this.onMotion('Whole pattern recovered · '+(1/r).toFixed(1)+'×');}
+      if(lobes){
+        child.material.uniforms.reveal.value=smooth(clamp(2*u));
+        root.material.uniforms.reveal.value=1-smooth(clamp((u-.38)/.55));
+      }else{
+        child.material.opacity=this.opacity*smooth(clamp(4*u));
+        root.material.opacity=this.opacity*(1-smooth(clamp((u-.42)/.45)));
+      }
+      this.draw();this.onMotion('Following one copy · '+(r**(-level)*scale).toFixed(1)+'×');
+      if(progress<generations)this.frame=requestAnimationFrame(tick);
+      else{this.stop();this.onMotion('Whole pattern recovered · '+(r**(-generations)).toFixed(1)+'×');}
     };
     this.frame=requestAnimationFrame(tick);
   }

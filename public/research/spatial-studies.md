@@ -1,8 +1,44 @@
-# Five spatial studies in Fractal Mine
+# Six spatial studies in Fractal Mine
 
 Start with [Sixfold Lace](../#study-sixfold). Turn it sideways, choose **Zoom 42×** and watch a whole wheel emerge on a gold edge. Try Spokes next. In [Parallax](../#study-parallax) turn the two shapes, then press X, Y or Z to compare their shadows.
 
 **Share** keeps the study, settings, level and component selection in the URL. **Download recipe** saves those choices for Import recipe in Fractal Mine. **Download map data** gives numerical data for a separate implementation. The two short films show specific examples, Rim and seed 17. Zoom in the live viewer follows the current network.
+
+## [Sixfold · alternating lobes](../#study-lobes)
+
+Start with **Copper Sixfold**. Choose **Twin passages** to look through two opposite lobes. **Dive 4 levels** follows the first map four times. At each step the camera undoes that map's scale, translation and rotation. The display fades neighbouring material and resamples the next copy to keep its details visible.
+
+This sculpture and Sixfold Lace use different rules. The sculpture repeats the whole set around a ring. There is no input curve, solid ball or connecting mesh. The render places a lit sample at the centre of each selected finite address. The level and the apparent thickness of the samples are display settings. Use **Mark joins** to see one particular contact for each neighbouring pair. This need not be a complete list of contacts.
+
+### Construction
+
+For even n let φ = 2πk/n and σ = (−1)^k for k from 0 to n−1. Use the tangent a = (−sin φ, cos φ, 0) and let Q rotate by σα about a.
+
+    G_k(x) = (cos φ, sin φ, σh) + r Qx
+    K = union of G_k(K)
+
+In a map download, t is the translation and Q is a row-major rotation. The limit is self-similar for every setting because these same shrinking maps repeat. For even n, a turn by one sector combined with reflection in z = 0 advances the pattern by one sector. A pure turn by two sectors also works. Six lobes need not mean sixfold rotation about the vertical axis.
+
+- **Original** uses the supplied Phase 07 parameters. With n = 6 and h = 1/√2, r ≈ 0.4761783861615477 and α ≈ 29.965238°. The reference equations make the infinitely repeating addresses 01153513 and 10024204 reach the same point. The project's interval argument applies to the exact root. The browser uses rounded coefficients. The source's Phase 09 passage axes are parallel to (−1, 0, 1).
+- **Vary height** follows that pair of addresses to 37 heights from 0.48 through 1.20. At each step a numerical solve varies r and α together to place the fixed point of 01153513 on the horizontal bisector. These are experimental continuations outside the source interval [0.7070, 0.7072]. The original passage claims do not carry over automatically.
+- **Join tips** uses a shorter route to a shared point, described below. The 2,194 slider settings count parameter choices. Some give congruent forms, for instance by reflection.
+- **Free settings** allows independent changes of even lobe count, tilt, height and scale. There is no guarantee of contact here.
+
+### Making tips meet
+
+Choose an even index j (2 or 4) smaller than n/2. Let P be the fixed point of map j. Set the scale and height so that G₀(P) lies on the horizontal bisector of sectors 0 and 1. The following formulas give one such family.
+
+    β = π/n,  θ = 2πj/n,  A = cos θ,  B = sin θ / tan β
+    c = cos α,  s = sin α
+    r = 1 / (B + c(1 − A))
+    ρ = 1 / (1 − rc + r²s²(1 − A))
+    h = rsρ (A + rc(1 − A))
+
+For the allowed settings 0 < r < 1. In the vertical plane of sector j, the radial and vertical coordinates of P are ρ and z = −rsρ(1 − A). Substituting in the fixed point equations gives ρ = 1 + r(cρ + sz) and z = h + r(−sρ + cz).
+
+Now G₀(P) has vertical coordinate h + r(−sρA + cz) = 0. Its horizontal coordinates are ρ[1 − rc(1 − A)] and rρ sin θ, so it lies on the bisector at angle β. A half-turn about that bisector sends map k to map 1−k modulo n. It fixes this point. Thus the two addresses 0 followed forever by j, and 1 followed forever by 1−j modulo n, reach the same location. Symmetry supplies contacts all around the ring. Starting from a sufficiently large invariant ball, every successive union of copies stays connected through these shared points. The nested compact intersection is connected.
+
+This argument concerns the ideal formulas. The viewer evaluates the two addresses separately in floating point. It does not establish uniqueness of the contacts, a count of tunnels or historical novelty.
 
 ## Three networks of straight edges
 
@@ -56,4 +92,4 @@ For each of the twelve records reshape A as a 3 × 3 row-major matrix. Use
 
 The scale varies within each image. Start from the origin and compose one map per level. The whole bloom has twelve separated lobes. Isolating lobe i adds its map to the outside of the composition, then frames that image. The renderer shows all addresses up to level four and a repeatable stratified sample of 180,000 beyond that. The working dimension estimate of about 2.291 comes from the varying contraction rates.
 
-The five studies have dedicated controls. Their records are saved with the main collection and can be shared or exported. They are separate from the general novelty miner and its scoring archive.
+The six studies have dedicated controls. Their records are saved with the main collection and can be shared or exported. They are separate from the general novelty miner and its scoring archive.

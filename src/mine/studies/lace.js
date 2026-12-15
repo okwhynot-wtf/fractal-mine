@@ -1,19 +1,7 @@
 import {patterns} from './catalogue.js';
 
-const I=[1,0,0,0,1,0,0,0,1],C=[.5,0,0],O=[0,0,0];
-const frames=[I,[0,-1,0,1,0,0,0,0,1],[0,0,-1,0,1,0,1,0,0]];
-const map=(t,r,Q=I,edge=-1,group=0)=>({t,r,Q,edge,group});
-export function apply({t,r,Q},[x,y,z]){
-  return t.map((a,i)=>a+r*(Q[3*i]*x+Q[3*i+1]*y+Q[3*i+2]*z));
-}
-export function compose(outer,inner){
-  const a=outer.Q,b=inner.Q;
-  const Q=a.map((_,k)=>{
-    const i=k-k%3,j=k%3;
-    return a[i]*b[j]+a[i+1]*b[j+3]+a[i+2]*b[j+6];
-  });
-  return map(apply(outer,inner.t),outer.r*inner.r,Q,outer.edge,inner.group);
-}
+import {I,C,O,frames,map,compose} from './similarities.js';
+export {apply,compose} from './similarities.js';
 export function wheel(n,r){
   const rim=Array.from({length:n},(_,i)=>[.5,r*Math.cos(2*Math.PI*i/n),r*Math.sin(2*Math.PI*i/n)]);
   const maps=[map(O,.5),map(C,.5)];

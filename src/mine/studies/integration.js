@@ -3,7 +3,7 @@ import {parseStudy,recipe,studies,studyHash,StudyCollection} from './catalogue.j
 
 export function studyStrip(asset){
   return `<section class="study-strip" aria-labelledby="study-title">
-    <div><p class="eyebrow">Spatial studies</p><h2 id="study-title">Five new ways in.</h2><button id="study-list">All studies ↓</button></div>
+    <div><p class="eyebrow">Spatial studies</p><h2 id="study-title">Choose a study.</h2><button id="study-list">All studies ↓</button></div>
     ${Object.entries(studies).map(([key,s])=>`<button data-study="${key}">
       <img src="${asset('studies/'+key+'.webp')}" alt=""><strong>${s.name}</strong><span>${s.feature}</span></button>`).join('')}
     </section>`;

@@ -1,8 +1,14 @@
+import {lobeDefaults,lobeChecks,canonicalLobes,lobePresets,presetIndex} from './lobes.js';
 import placements from './placements.json' with {type:'json'};
 
 export const studySchema='fractal-mine-study-v1';
 export const studyKey='fractal-mine-saved-studies-v1';
 export const studies={
+  lobes:{
+    name:'Sixfold',feature:'Alternating lobes',tags:['rotational symmetry','tilted lobes','self-similar sets'],
+    description:'Copies tilt up and down around a ring. Fly into the copper lobe to see the whole sculpture return, or try a new arrangement below.',
+    defaults:lobeDefaults
+  },
   sixfold:{
     name:'Sixfold Lace',feature:'42× recursive zoom',tags:['linked loops','rotational symmetry','Brunnian triple','connected scaffold'],
     description:'Six of the wheel’s twelve edges carry a group of three rings. Move the rings from rim to spokes and see which patterns survive a turn.',
@@ -39,6 +45,7 @@ export function placementName(n){
 }
 const between=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b;
 const checks={
+  lobes:lobeChecks,
   sixfold:{pattern:x=>between(x,1,160),depth:x=>between(x,1,2),part:x=>['all','rings','frame','single'].includes(x)},
   parallax:{mode:x=>['original','census','field','tips'].includes(x),seed:x=>between(x,0,4294967295),cycles:x=>between(x,8,67),match:x=>between(x,1,480),depth:x=>between(x,1,2),word:x=>['00','01','10','11'].includes(x),part:x=>['pair','both','first','second'].includes(x)},
   compass:{depth:x=>between(x,1,5),part:x=>['all','rim','spokes','axis'].includes(x)},
@@ -53,6 +60,7 @@ export function recipe(kind,options={}){
     if(!Object.hasOwn(params,key)||!checks[kind][key](value))throw Error('Invalid study setting for '+spec.name+'.');
     params[key]=value;
   }
+  if(kind==='lobes')return {schema:studySchema,kind,params:canonicalLobes(params)};
   if(kind==='parallax'){
     if(params.mode!=='tips')params.match=spec.defaults.match;
     if(params.mode!=='field')params.seed=spec.defaults.seed;
@@ -75,27 +83,30 @@ export function parseStudy(hash){
   const [kind,query]=hash.slice(7).split('?'),defaults=recipe(kind).params,params=Object.create(null);
   for(const [key,text] of new URLSearchParams(query)){
     if(Object.hasOwn(params,key))throw Error('Repeated study setting.');
-    params[key]=typeof defaults[key]==='number'&&/^\d{1,10}$/.test(text)?Number(text):text;
+    params[key]=typeof defaults[key]==='number'&&/^-?\d{1,10}$/.test(text)?Number(text):text;
   }
   return recipe(kind,params);
 }
 export function studyEntry(data){
   const {kind,params:p}=readRecipe(data),s=studies[kind];
+  const index=kind==='lobes'?presetIndex(p):-1;
   const variant={
+    lobes:index<0?p.n+' lobes · '+(p.mode==='trace'?'height '+p.rise/1000:p.angle+'°'):lobePresets[index][0],
     sixfold:kind==='sixfold'?placementName(p.pattern):'',
     parallax:p.mode==='tips'?'Tip match '+p.match:p.mode==='field'?'Seed '+p.seed:p.mode==='original'?'Original':p.cycles+' cycles',
     borromean:p.span+' units',bloom:p.part?'Lobe '+p.part:'Whole bloom',compass:'Five spokes'
   }[kind];
   const part=typeof p.part==='string'&&!['all','pair'].includes(p.part)?' · '+p.part:'';
-  const image=kind==='sixfold'&&[2,3].includes(p.pattern)?placementName(p.pattern).toLowerCase():
+  const image=kind==='lobes'&&index>0?'lobes-'+index:kind==='sixfold'&&[2,3].includes(p.pattern)?placementName(p.pattern).toLowerCase():
     p.mode==='original'||p.mode==='tips'?'original':p.mode==='census'?'cycles':kind;
-  return {id:studyHash(data).slice(1),study:data,name:s.name+' · '+variant,
-    detail:(kind==='parallax'?p.word.slice(0,p.depth)+' / '+complement(p.word).slice(0,p.depth)+' · ':'')+'Level '+p.depth+part,
+  return {id:studyHash(data).slice(1),study:data,name:index===0?variant:s.name+' · '+variant,
+    detail:(kind==='parallax'?p.word.slice(0,p.depth)+' / '+complement(p.word).slice(0,p.depth)+' · ':'')+'Level '+p.depth+part+(kind==='lobes'&&p.mode==='free'?' · r '+p.scale/1000+' · h '+p.rise/1000:''),
     preview:'studies/'+image+'.webp',tags:s.tags};
 }
 export const complement=word=>[...word].map(d=>d==='0'?'1':'0').join('');
 export const startingPoints=[
-  recipe('sixfold'),recipe('parallax'),recipe('compass'),recipe('borromean'),recipe('bloom'),
+  recipe('lobes'),recipe('sixfold'),recipe('parallax'),recipe('compass'),recipe('borromean'),recipe('bloom'),
+  ...lobePresets.slice(1).map(([,opts])=>recipe('lobes',opts)),
   recipe('sixfold',{pattern:2}),recipe('sixfold',{pattern:3}),
   recipe('parallax',{mode:'original'}),recipe('parallax',{mode:'census'})
 ].map(studyEntry);

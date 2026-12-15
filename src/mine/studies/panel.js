@@ -1,3 +1,4 @@
+import {lobePresets,presetIndex,changeLobes,lobeModel,tiltLimit} from './lobes.js';
 import {ViewerFullscreen} from '../../viewer-fullscreen.js';
 import bloomMaps from './bloom.json' with {type:'json'};
 import {mapsFor} from './lace.js';
@@ -16,6 +17,20 @@ function settings({kind,params:p}){
   const part=opts=>input('part','Show',opts);
   const depth=limit=>input('depth','Level',range(limit));
   switch(kind){
+    case 'lobes':{
+      const number=(key,title,min,max,step=1)=>'<label>'+title+'<input type="number" required data-setting="'+key+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+p[key]+'"></label>';
+      let controls=input('mode','Rule',[['original','Original'],['trace','Vary height'],['tips','Join tips'],['free','Free settings']]);
+      if(p.mode==='trace')controls+=input('rise','Height',range(37,0).map(i=>[480+i*20,((480+i*20)/1000).toFixed(2)]));
+      if(p.mode==='tips'||p.mode==='free'){
+        controls+=input('n','Lobes',p.mode==='free'?[4,6,8,10,12,14,16]:[6,8,10,12,14,16]);
+        if(p.mode==='tips'&&p.n>=10)controls+=input('reach','Tip index',[2,4]);
+        controls+=number('angle','Tilt (degrees)',-tiltLimit(p),tiltLimit(p));
+        if(p.mode==='free')controls+=number('scale','Scale × 1000',160,560)+number('rise','Height × 1000',-1200,1200);
+      }
+      const parts=[['all','Whole form'],['single','First lobe'],['adjacent','Neighbours']];
+      if(p.mode!=='free')parts.push(['contacts','Mark joins']);
+      return controls+depth(12)+part(parts);
+    }
     case 'sixfold':return input('pattern','Placement · 160 wheels',patterns.map(({turns},i)=>
       [i+1,placementName(i+1)+' · '+(turns===1?'asymmetric':turns+'-fold')]))+
       '<button data-step="pattern">Next wheel →</button>'+depth(2)+part([['all','Whole wheel'],['rings','Ring groups'],['single','One insertion'],['frame','Supporting frame']]);
@@ -35,6 +50,18 @@ function settings({kind,params:p}){
 function notes({kind,params:p},d){
   const count=d.count.toLocaleString();
   switch(kind){
+    case 'lobes':{
+      const name=lobePresets[presetIndex(p)]?.[0]??(p.n+' lobes');
+      const hint={
+        original:'Look through the twin passages, then try Low vault. Both start with the same six directions. The new height changes the tilt of every smaller copy.',
+        trace:'The program adjusts tilt and scale to keep the original pair of paths together. These joins are numerical estimates outside the reference proof.',
+        tips:'Each tip meets the matching tip of its neighbour by construction. Change the tilt and the height and scale follow. Mark joins to see one contact per neighbouring pair.',
+        free:'Height, tilt and scale move independently. A visible overlap of samples does not establish a connection in the infinite shape.'
+      }[p.mode];
+      const formula='Place '+d.n+' copies at equal angles φ around the unit circle, alternating signs σ = +1, −1. Each map sends x to (cos φ, sin φ, σh) + r Qx. Q rotates around the tangent (−sin φ, cos φ, 0) by σ times the tilt. Here h ≈ '+d.h.toFixed(6)+' and r ≈ '+d.r.toFixed(8)+'. The same maps repeat at every level.';
+      return [d.n+' copies · scale '+d.r.toFixed(4)+' · tilt '+(d.alpha*180/Math.PI).toFixed(2)+'°',hint,formula+' Lighting comes from nearby samples. Surface thickness and colour are display choices.',
+        name+' · '+count+(d.count===d.total?' centres':' samples')];
+    }
     case 'sixfold':{
       const {edges,turns}=patterns[p.pattern-1];
       return [turns+' of 6 turns preserve this placement · 36 independent cycles in the first graph',
@@ -92,6 +119,7 @@ export function mountStudy(root,initial,{back,backName,change,save,share,downloa
       </div>
       <div class="study-actions button-row">
         <button id="study-spin">Turn</button><button id="study-dive" class="primary" hidden></button>
+        ${kind==='lobes'?'<button data-axis="passages" id="study-passage">Twin passages</button>':''}
         <button data-axis="tilt">Fit</button>${['X','Y','Z'].map(a=>'<button data-axis="'+a+'">'+a+'</button>').join('')}
         <button id="study-full"></button>
       </div>
@@ -104,6 +132,7 @@ export function mountStudy(root,initial,{back,backName,change,save,share,downloa
     </aside>
   </div>
   <div class="study-settings"><div id="study-options"></div><button id="study-reset" class="quiet">Reset study</button></div>
+  ${kind==='lobes'?'<div class="study-variations" aria-label="Sixfold variations">'+lobePresets.map(([name],i)=>'<button data-preset="'+i+'"><img src="'+asset('studies/lobes'+(i?'-'+i:'')+'.webp')+'" alt="">'+name+'</button>').join('')+'</div>':''}
   <details class="study-rule"><summary>How it repeats</summary>
     <p id="study-formula"></p>
     ${kind==='compass'||kind==='sixfold'?'<p>'+frames+'</p>':''}
@@ -134,7 +163,16 @@ export function mountStudy(root,initial,{back,backName,change,save,share,downloa
   video.onended=closeFilm;
   async function refresh(next,focusKey){
     closeFilm();
-    const ticket=++serial,keep=!!focusKey&&data.params.part===next.params.part;
+    const ticket=++serial;
+    const samePart=data.params.part===next.params.part;
+    const whole=part=>['all','contacts'].includes(part);
+    const keep=kind==='lobes'?focusKey==='depth'||(focusKey==='part'&&whole(data.params.part)&&whole(next.params.part)):
+      !!focusKey&&samePart;
+    if(kind==='lobes'){
+      find('.study-notes p').textContent=next.params.mode==='tips'?'The whole ring repeats inside each lobe. Choose Neighbours to isolate two of them, or mark the points where they meet.':s.description;
+      find('#study-passage').hidden=next.params.mode!=='original';
+      root.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.preset)===presetIndex(next.params))));
+    }
     data=next;change(next);
     const form=find('#study-options');
     form.innerHTML=settings(data);
@@ -150,7 +188,7 @@ export function mountStudy(root,initial,{back,backName,change,save,share,downloa
     const pair=find('.study-pair');pair.hidden=!viewer.split;
     if(viewer.split)info.words.forEach((word,i)=>pair.children[i].textContent=word);
     if(viewer.route){
-      dive.hidden=false;dive.dataset.name=dive.textContent='Zoom '+Number(info.zoom.toFixed(1))+'×';
+      dive.hidden=false;dive.dataset.name=dive.textContent=kind==='lobes'?'Dive 4 levels':'Zoom '+Number(info.zoom.toFixed(1))+'×';
     }
   }
   root.onchange=safe(async e=>{
@@ -159,7 +197,7 @@ export function mountStudy(root,initial,{back,backName,change,save,share,downloa
     if(key==='kind')return change(recipe(e.target.value));
     if(!e.target.checkValidity()){e.target.reportValidity();return;}
     const value=typeof data.params[key]==='number'?Number(e.target.value):e.target.value;
-    await refresh(recipe(kind,{...data.params,[key]:value}),key);
+    await refresh(recipe(kind,kind==='lobes'?changeLobes(data.params,key,value):{...data.params,[key]:value}),key);
   });
   find('#study-options').onclick=safe(async e=>{
     const key=e.target.dataset.step;
@@ -167,13 +205,19 @@ export function mountStudy(root,initial,{back,backName,change,save,share,downloa
     const v=key==='seed'?crypto.getRandomValues(new Uint32Array(1))[0]:1+data.params[key]%(key==='pattern'?160:key==='match'?480:12);
     await refresh(recipe(kind,{...data.params,[key]:v}),key);
   });
+  root.querySelectorAll('[data-preset]').forEach(b=>b.onclick=safe(async()=>{
+    await refresh(recipe(kind,changeLobes(data.params,'preset',Number(b.dataset.preset))));
+    // Keep the selected variation in sight even below the mobile gallery.
+    const scene=find('.study-scene');
+    if(scene&&scene.getBoundingClientRect().top<0)scene.scrollIntoView({block:'start'});
+  }));
   find('#study-back').onclick=back;
   find('#study-reset').onclick=safe(()=>refresh(recipe(kind)));
   find('#study-share').onclick=safe(()=>share(data));
   find('#study-save').onclick=safe(()=>save(data,viewer.renderer.domElement));
   find('#study-json').onclick=()=>download(data,kind+'.json');
   find('#study-data').onclick=safe(async()=>{
-    const source=kind==='bloom'?{maps:bloomMaps}:kind==='parallax'?viewer.px.reproduction:{maps:mapsFor(data)};
+    const source=kind==='bloom'?{maps:bloomMaps}:kind==='parallax'?viewer.px.reproduction:kind==='lobes'?lobeModel(data.params):{maps:mapsFor(data)};
     download({recipe:data,...source},kind+'-maps.json');
   });
   find('#study-picture').onclick=()=>{
